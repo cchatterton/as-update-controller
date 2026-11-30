@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-11-23T06:16:24.597323+00:00",
+  "published_at": "2026-11-30T12:31:23.662902+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -204,6 +204,29 @@
       "controller_api": 1,
       "body": "- Align WordPress 7.0 / PHP 7.4 metadata, GPL/readme packaging and project-authored CSS units with current Codex standards.\n- Remove independent GitHub update checks and delegate updates to AlphaSys Update Controller. Keep Beta readiness and existing feature settings, package identity and domain restrictions.\n- Standardise update headers and controller-aware Install/Activate/Check links.\n\n\nReadiness remains Beta. Update through the matching author controller.\n",
       "sha256": "40f64d18d0f692ba70d52cd059520d354ffc7ba73f2d6c40f9444eaca5438055"
+    },
+    {
+      "id": "as-qs-gf-relay",
+      "owner": "cchatterton",
+      "repo": "as-qs-gf-relay",
+      "file": "as-qs-gf-relay/as-qs-gf-relay.php",
+      "slug": "as-qs-gf-relay",
+      "asset": "as-qs-gf-relay.zip",
+      "author": "AlphaSys",
+      "name": "AS QS GF Relay",
+      "description": "Captures selected request attributes and populates Gravity Forms fields from first or latest values.",
+      "beta": true,
+      "exclusive": false,
+      "allowed_domains": [],
+      "include_subdomains": false,
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "requires": "7.0",
+      "requires_php": "7.4",
+      "dependencies": [],
+      "controller_api": 1,
+      "body": "# Changelog\n\nAll notable changes to AS QS GF Relay are recorded here.\n\n## 0.1.0 - 2026-11-30\n\n- Added ordered query-string and selected server attribute capture in a first-party cookie.\n- Added first and latest value population for Gravity Forms fields by Admin Field Label.\n- Added a native WordPress settings page for capture choices.\n",
+      "sha256": "abe155e91ac336ead89c5f33421138f4eab75b232472f3fe3f0f4334fda089a8"
     },
     {
       "id": "as-qs-relay",
