@@ -4,6 +4,7 @@ import concurrent.futures
 import datetime
 import json
 import subprocess
+import time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -16,7 +17,14 @@ def releases(repo, cutoff):
     records = []
     for page in range(1, 6):
         endpoint = f"repos/{OWNER}/{quote(repo, safe='')}/releases?per_page=100&page={page}"
-        result = subprocess.run(["gh", "api", endpoint], check=True, capture_output=True, text=True, timeout=45)
+        for attempt in range(3):
+            result = subprocess.run(["gh", "api", endpoint], capture_output=True, text=True, timeout=45)
+            if result.returncode == 0:
+                break
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+        else:
+            raise RuntimeError(f"GitHub release request failed for {repo}: {result.stderr.strip()}")
         batch = json.loads(result.stdout)
         if not isinstance(batch, list):
             raise ValueError(f"Invalid GitHub releases response for {repo}")

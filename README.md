@@ -6,7 +6,7 @@ WordPress 6.5+ and PHP 7.4+ are required. On multisite, network activate it. Ope
 
 Each selected collection has **Health check**, **Updates available** and **Catalog** tabs. An authorised **Check for updates** fetches this repository's collection registry, AlphaSys release feed and published activity snapshot, plus the Techn and Fusion feeds when selected. Package metadata comes from the owning published source. The health view shows releases in the last 12 completed weeks, their average per week, this week so far and the latest release; Fusion release activity describes mirrors, not upstream development. Ordinary page rendering uses local state and makes no metadata HTTP requests. New plugin installs remain inactive, updates preserve activation state, and the controller updates itself last. Checks are manual; no discovery or publication scan is scheduled on the site.
 
-The Collections page has an opt-in checkbox to hide installed plugins in selected collections from native WordPress plugin lists and update counts. The controller itself stays visible for recovery. This changes display only; collection management and manual checks remain available.
+At the bottom of any selected collection's **Catalog** tab, an opt-in checkbox hides installed plugins in selected collections from native WordPress plugin lists and update counts. **Save visibility** applies it across all selected collections. The controller itself stays visible for recovery. This changes display only; collection management and manual checks remain available.
 
 ## Independence and crossover
 

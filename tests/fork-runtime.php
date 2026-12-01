@@ -67,6 +67,12 @@ try {
     $_GET['page'] = 'asuc-alphasys';
     ob_start(); asuc_hub_render_admin(); $html = ob_get_clean();
     fork_assert(strpos($html, 'Health check') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
+    $_GET['tab'] = 'catalog';
+    ob_start(); asuc_hub_render_admin(); $catalog_html = ob_get_clean();
+    fork_assert(strpos($catalog_html, 'name="hide_native_plugins"') !== false && strpos($catalog_html, 'Save visibility') !== false && strpos($catalog_html, 'name="action" value="asuc_native_visibility"') !== false, 'visibility setting appears at the bottom of the collection Catalog tab');
+    ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
+    fork_assert(strpos($collections_html, 'name="hide_native_plugins"') === false, 'visibility setting is no longer buried in the Collections page');
+    $_GET['tab'] = 'health';
     $real_activity = asuc_get('hub_activity');
     $local = (new DateTimeImmutable('@' . time()))->setTimezone(wp_timezone());
     $days_back = ((int) $local->format('w') - (int) get_option('start_of_week', 1) + 7) % 7;

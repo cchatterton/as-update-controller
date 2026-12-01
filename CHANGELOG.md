@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 - 2026-12-01
+
+- Move the native plugin visibility checkbox to the bottom of each collection's Catalog tab, where collection managers expect it.
+- Save visibility independently from the selected release choices and return to the same Catalog tab with confirmation.
+
 ## 1.1.1 - 2026-12-01
 
 - Align the Health check tiles with the chart's 12 completed weeks: total releases, average releases per week, this week so far, and latest release.
