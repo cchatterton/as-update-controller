@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-01
+
+- Add a primary Health check tab with collection-level stable release counts, cadence, latest release, a weekly timeline and a cautious next-release estimate. Manual checks refresh a published activity snapshot.
+- Add a red count badge to Updates available and a declaration on AlphaSys and Techn collection pages.
+- Add an opt-in setting to hide managed collection plugins from native WordPress installed-plugin lists and update counts while preserving the controller's recovery path.
+- Show owned collection cards as feature names without redundant TN, Techn, AS or AlphaSys prefixes.
+
 ## 1.0.0 - 2026-12-01
 
 - Replace the older AlphaSys controller implementation with the TN 0.10.9 Collections engine adapted for AlphaSys ownership.

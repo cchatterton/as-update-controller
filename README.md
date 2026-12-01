@@ -4,7 +4,9 @@ The AlphaSys-led fork of [TN Update Controller](https://github.com/cchatterton/t
 
 WordPress 6.5+ and PHP 7.4+ are required. On multisite, network activate it. Open **Plugins → Collections** to choose releases; **Plugins → AlphaSys Plugins** is the default collection. AlphaSys 26 is selected on a new site. Techn 25, 26 and 27 and Fusion 26 are also available. At least one AlphaSys release containing this controller must remain selected.
 
-Each selected collection has **Updates available** and **Catalog** tabs. An authorised **Check for updates** fetches this repository's collection registry and AlphaSys release feed, plus the Techn and Fusion feeds when selected. Package metadata comes from the owning published source. Ordinary page rendering uses local state and makes no metadata HTTP requests. New plugin installs remain inactive, updates preserve activation state, and the controller updates itself last. Checks are manual; no discovery or publication scan is scheduled on the site.
+Each selected collection has **Health check**, **Updates available** and **Catalog** tabs. An authorised **Check for updates** fetches this repository's collection registry, AlphaSys release feed and published activity snapshot, plus the Techn and Fusion feeds when selected. Package metadata comes from the owning published source. The health view shows collection release activity; Fusion release activity describes mirrors, not upstream development. Ordinary page rendering uses local state and makes no metadata HTTP requests. New plugin installs remain inactive, updates preserve activation state, and the controller updates itself last. Checks are manual; no discovery or publication scan is scheduled on the site.
+
+The Collections page has an opt-in checkbox to hide installed plugins in selected collections from native WordPress plugin lists and update counts. The controller itself stays visible for recovery. This changes display only; collection management and manual checks remain available.
 
 ## Independence and crossover
 
@@ -14,6 +16,6 @@ Only one controller should lead a site in normal operation. During a brief cross
 
 ## Publishing
 
-Every stable AlphaSys plugin release must refresh this repository's `catalogue.json` after its ZIP is verified. Run `python3 scripts/publish-catalogue.py --repo <repo> --expect-version <version>`, commit and push the result, then verify the public raw JSON. Collection membership is edited independently in `catalogue-registry.json`; run `python3 scripts/render-catalogs.py` and commit the generated readable lists. Registry and catalogue publication are manual.
+Every stable AlphaSys plugin release must refresh this repository's `catalogue.json` after its ZIP is verified. Run `python3 scripts/publish-catalogue.py --repo <repo> --expect-version <version>`, then `python3 scripts/publish-activity.py`; commit and push both results, then verify the public raw JSON. Collection membership is edited independently in `catalogue-registry.json`; run `python3 scripts/render-catalogs.py` and commit the generated readable lists. Registry and catalogue publication are manual.
 
 For controller releases, update the plugin header, readme and changelog version, run `bash scripts/build-plugin-zip.sh`, commit the root ZIP, publish the matching tagged GitHub release asset, then publish its verified catalogue entry. See [validation](docs/VALIDATION.md), [collection registry](docs/CATALOGUE-REGISTRY.md), and [client integration](docs/CLIENT-API.md).

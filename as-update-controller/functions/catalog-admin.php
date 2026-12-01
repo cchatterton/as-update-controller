@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
-function asuc_hub_url(string $tab = 'installed', string $screen = 'asuc'): string {
+function asuc_hub_url(string $tab = 'health', string $screen = 'asuc'): string {
     $args = ['page' => $screen];
     if ($screen !== 'asuc') { $args['tab'] = $tab; }
     return add_query_arg($args, is_multisite() ? network_admin_url('plugins.php') : admin_url('plugins.php'));
@@ -26,7 +26,7 @@ function asuc_hub_assets(string $hook): void {
     if (!$screen) { return; }
     wp_enqueue_script('asuc-admin', plugins_url('scripts/catalog-admin.js', ASUC_FILE), [], ASUC_VERSION, true);
     $names = [];
-    foreach (asuc_hub_items() as $key => $item) { if ($item['catalog'] === $screen['id'] || ($screen['id'] === 'other' && $item['catalog'] === 'controller')) { $names[$key] = $item['entry']['name']; } }
+    foreach (asuc_hub_items() as $key => $item) { if ($item['catalog'] === $screen['id'] || ($screen['id'] === 'other' && $item['catalog'] === 'controller')) { $names[$key] = asuc_hub_card_name($item); } }
     wp_localize_script('asuc-admin', 'asucAdmin', ['url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('asuc_hub'), 'screen' => sanitize_key(wp_unslash($_GET['page'] ?? '')), 'names' => $names]);
 }
 
@@ -50,6 +50,8 @@ function asuc_hub_render_registry(): void {
         echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html(asuc_collection_name($catalog['collection'], $catalogs) . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
     }
     echo '</tbody></table></div>';
+    echo '<p class="asuc-hide-native"><label><input type="checkbox" name="hide_native_plugins" value="1"' . checked((bool) asuc_get('hide_native_plugins', false), true, false) . ($can_select ? '' : ' disabled') . '> Hide plugins managed by selected collections from native WordPress plugin lists and update counts</label></p>';
+    echo '<p class="description">The controller remains visible in WordPress so it can be deactivated if needed. This setting does not remove plugins or stop their updates here.</p>';
     if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
     echo '</form><p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
 }
@@ -58,6 +60,7 @@ function asuc_hub_save_subscriptions_form(): void {
     if (!asuc_authorised() || !check_admin_referer('asuc_catalog_selection')) { wp_die('You cannot change plugin collections.'); }
     $input = isset($_POST['catalogs']) && is_array($_POST['catalogs']) ? array_filter(array_map('sanitize_key', wp_unslash($_POST['catalogs']))) : [];
     $result = asuc_save_catalog_selection($input);
+    if (!is_wp_error($result)) { asuc_put('hide_native_plugins', !empty($_POST['hide_native_plugins'])); }
     set_transient('asuc_notice_' . get_current_user_id(), ['error' => is_wp_error($result), 'message' => is_wp_error($result) ? $result->get_error_message() : $result['message']], 60);
     wp_safe_redirect(asuc_hub_url()); exit;
 }
@@ -66,9 +69,9 @@ function asuc_hub_render_admin(): void {
     if (!asuc_authorised()) { wp_die('You cannot manage plugin updates.'); }
     $screen = asuc_hub_screen();
     if (!$screen) { wp_safe_redirect(asuc_hub_url()); return; }
-    $tab = sanitize_key(wp_unslash($_GET['tab'] ?? 'installed'));
+    $tab = sanitize_key(wp_unslash($_GET['tab'] ?? 'health'));
     if ($tab === 'catalogue') { $tab = 'catalog'; }
-    if (!in_array($tab, ['installed', 'catalog'], true)) { $tab = 'installed'; }
+    if (!in_array($tab, ['health', 'installed', 'catalog'], true)) { $tab = 'health'; }
     $catalogs = asuc_catalogs();
     $items = array_filter(asuc_hub_items(), static function ($item) use ($screen) { return $item['catalog'] === $screen['id'] || ($screen['id'] === 'other' && $item['catalog'] === 'controller'); });
     $available = array_filter($items, static function ($item) { return !empty($item['update']); });
@@ -76,21 +79,29 @@ function asuc_hub_render_admin(): void {
     $count = count(array_filter($items, static function ($item) { return !empty($item['match']); }));
     $checked = (int) asuc_get('hub_checked_at', 0);
     $batch = asuc_hub_batch();
-    echo '<div class="wrap asuc-wrap"><h1>' . esc_html($screen['title']) . '</h1><div id="asuc-view">';
+    echo '<div class="wrap asuc-wrap"><h1>' . esc_html($screen['name']) . '</h1><div id="asuc-view">';
     $notice = get_transient('asuc_notice_' . get_current_user_id());
     if (is_array($notice)) {
         delete_transient('asuc_notice_' . get_current_user_id());
         echo '<div class="notice ' . (!empty($notice['error']) ? 'notice-error' : 'notice-success') . ' is-dismissible"><p>' . esc_html($notice['message'] ?? '') . '</p></div>';
     }
-    echo '<header class="asuc-header"><span class="asuc-version" aria-label="Version ' . esc_attr(ASUC_VERSION) . '">v' . esc_html(ASUC_VERSION) . '</span><p class="asuc-eyebrow">' . esc_html($screen['name']) . '</p><h2>Selected plugins. Simple updates.</h2><p>' . esc_html($screen['id'] === 'other' ? 'Manage installed plugins outside your selected collections.' : 'Discover and update plugins from this collection.') . '</p><div class="asuc-header-bottom"><span>' . esc_html($count) . ' installed · ' . esc_html(count($available)) . ' updates available</span><button type="button" class="button asuc-primary" data-check>Check for updates</button></div></header>';
+    $declaration = in_array($screen['id'], ['alphasys', 'techn'], true);
+    $header_title = $declaration ? 'Built in the open. Maintained with care.' : 'Selected plugins. Simple updates.';
+    $header_copy = $declaration ? 'Plugins in this collection are designed, developed and maintained by AlphaSys and its partners. They are open source and may be copied, cloned or forked under their respective licences. Each includes release notes and documentation covering its use, functions and features.' : ($screen['id'] === 'fusion' ? 'Manage mirrored packages from their respective publishers. Availability and licensing vary by plugin.' : 'Manage installed plugins outside your selected collections.');
+    echo '<header class="asuc-header"><h2>' . esc_html($header_title) . '</h2><p>' . esc_html($header_copy) . '</p><div class="asuc-header-bottom"><span>' . esc_html($count) . ' installed · ' . esc_html(count($available)) . ' updates available</span><button type="button" class="button asuc-primary" data-check>Check for updates</button></div></header>';
     $errors = (array) asuc_get('hub_check_errors');
     echo '<div class="asuc-status"><span>' . ($checked ? 'Last checked ' . esc_html(wp_date('j M Y, H:i', $checked)) : 'Never checked. Check for updates to load current releases.') . ($errors ? ' · Some sources could not be checked.' : '') . '</span></div>';
     echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr($screen['title']) . '">';
-    foreach (['installed' => 'Updates available', 'catalog' => 'Catalog'] as $key => $label) { echo '<a class="nav-tab ' . ($tab === $key ? 'nav-tab-active' : '') . '" href="' . esc_url(asuc_hub_url($key, sanitize_key(wp_unslash($_GET['page'])))) . '">' . esc_html($label) . '</a>'; }
+    foreach (['health' => 'Health check', 'installed' => 'Updates available', 'catalog' => 'Catalog'] as $key => $label) {
+        $has_badge = $key === 'installed' && $available;
+        $badge = $has_badge ? ' <span class="asuc-update-badge" aria-hidden="true">' . esc_html(count($available)) . '</span>' : '';
+        echo '<a class="nav-tab ' . ($tab === $key ? 'nav-tab-active' : '') . '" href="' . esc_url(asuc_hub_url($key, sanitize_key(wp_unslash($_GET['page'])))) . '"' . ($has_badge ? ' aria-label="Updates available: ' . esc_attr(count($available)) . '"' : '') . '>' . esc_html($label) . $badge . '</a>';
+    }
     echo '</nav><div id="asuc-feedback" role="status" aria-live="polite"></div>';
     if (($batch['status'] ?? '') === 'running') { echo '<p class="asuc-resume"><button type="button" class="button" data-resume="' . esc_attr($batch['id']) . '">Resume updates</button></p>'; }
     elseif (($batch['status'] ?? '') === 'partial') { echo '<p class="asuc-resume">Some plugins could not be updated. <button type="button" class="button-link" data-results>View results</button></p>'; }
     if ($tab === 'catalog') { asuc_hub_render_catalogue($screen, $catalogs, $items); }
+    elseif ($tab === 'health') { asuc_hub_render_health($screen, $items); }
     else { asuc_hub_render_updates($available, $catalogs); }
     echo '</div>';
     asuc_render_dialog();
@@ -105,7 +116,7 @@ function asuc_hub_render_updates(array $updates, array $catalogs): void {
         $name = $item['entry']['name']; $current = $item['match']['data']['Version'] ?? '';
         echo '<tr><th class="check-column">';
         if ($eligible) { echo '<input type="checkbox" name="asuc-selected" value="' . esc_attr($key) . '" aria-label="Update ' . esc_attr($name) . '">'; }
-        echo '</th><td><strong>' . esc_html($name) . '</strong><br><span class="description">' . esc_html($item['catalog'] === 'other' ? 'Other' : ($item['catalog'] === 'controller' ? 'Controller' : asuc_collection_name($item['catalog'], $catalogs))) . '</span></td><td>' . esc_html($current) . '</td><td>';
+        echo '</th><td><strong>' . esc_html($name) . '</strong></td><td>' . esc_html($current) . '</td><td>';
         if (!empty($release['notes'])) { echo '<a href="' . esc_url($release['notes']) . '" target="_blank" rel="noopener noreferrer">' . esc_html($release['version']) . '<span class="screen-reader-text"> release notes (opens in a new tab)</span></a>'; }
         else { echo esc_html($release['version']); }
         $issue = $item['issue'] ?: asuc_hub_compatibility($release);
@@ -121,8 +132,6 @@ function asuc_hub_render_updates(array $updates, array $catalogs): void {
 
 function asuc_hub_render_catalogue(array $screen, array $catalogs, array $items): void {
     $catalog_id = $screen['id'];
-    echo '<div class="asuc-catalogue-toolbar"><div><h2>' . esc_html($catalog_id === 'other' ? 'Other Plugins' : $screen['name'] . ' Plugins') . '</h2>';
-    echo '</div></div>';
     $groups = ['active' => [], 'installed' => [], 'available' => [], 'beta' => [], 'licensed' => []];
     foreach ($items as $key => $item) {
         if ($item['catalog'] !== $catalog_id && !($catalog_id === 'other' && $item['catalog'] === 'controller')) { continue; }
@@ -144,7 +153,7 @@ function asuc_hub_render_card(array $item): void {
     $entry = $item['entry']; $match = $item['match']; $release = $item['release']; $update = $item['update']; $key = $item['key'];
     echo '<article class="asuc-card"><div class="asuc-card-content">';
     if (!empty($entry['role'])) { echo '<p class="asuc-role">' . esc_html($entry['role']) . '</p>'; }
-    echo '<h3>' . esc_html($entry['name']) . '</h3><p class="asuc-card-description">' . esc_html($entry['description']) . '</p>';
+    echo '<h3>' . esc_html(asuc_hub_card_name($item)) . '</h3><p class="asuc-card-description">' . esc_html($entry['description']) . '</p>';
     $latest = $release['version'] ?? ($update['version'] ?? ($match['data']['Version'] ?? ''));
     $details = ($match ? 'Installed ' . ($match['data']['Version'] ?? '') : 'Not installed') . ($latest !== '' ? ' · Latest ' . $latest : '');
     echo '<p class="description">' . esc_html($details) . '</p>';
@@ -200,7 +209,7 @@ function asuc_hub_dispatch(string $operation, array $input) {
     if (!asuc_authorised()) { return new WP_Error('permission', 'You cannot manage plugin updates.'); }
     if ($operation === 'view') {
         $previous_tab = $_GET['tab'] ?? null; $previous_page = $_GET['page'] ?? null;
-        $_GET['tab'] = sanitize_key($input['tab'] ?? 'installed');
+        $_GET['tab'] = sanitize_key($input['tab'] ?? 'health');
         $requested = sanitize_key($input['screen'] ?? '');
         if ($requested === '') {
             $legacy_catalog = sanitize_key($input['catalog'] ?? '');

@@ -66,7 +66,7 @@
     };
     const refresh = async (targetTab = '') => {
         const url = new URL(window.location.href);
-        const tab = targetTab || url.searchParams.get('tab') || 'installed';
+        const tab = targetTab || url.searchParams.get('tab') || 'health';
         const result = await call('view', { tab, screen: asucAdmin.screen });
         if (result.screen && result.screen !== asucAdmin.screen) {
             asucAdmin.screen = result.screen;
@@ -138,7 +138,7 @@
         progress.max = 1;
         progress.value = 1;
         const complete = ['complete', 'controller_update'].includes(scan.status);
-        await refresh(complete ? 'installed' : '');
+        await refresh('health');
         area.hidden = true;
         title.textContent = scan.status === 'controller_update' ? 'Controller update available' : (scan.status === 'complete' ? 'Check complete' : 'Check incomplete');
         message.textContent = scan.message;

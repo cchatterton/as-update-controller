@@ -95,6 +95,8 @@ function asuc_hub_check() {
         if (is_wp_error($feed)) { $errors[] = $feed->get_error_message(); }
         else { asuc_put('fusion_mirror', $feed); }
     }
+    $activity = asuc_hub_activity_refresh();
+    if (is_wp_error($activity)) { $errors[] = $activity->get_error_message(); }
     // Other and native fallback use the site's existing providers.
     wp_update_plugins(['manual_check' => 'plugin-catalogue']);
     asuc_hub_refresh_other_details();
@@ -104,7 +106,9 @@ function asuc_hub_check() {
 }
 
 function asuc_hub_native_updates(): array {
-    $state = get_site_transient('update_plugins');
+    $GLOBALS['asuc_reading_native_updates'] = true;
+    try { $state = get_site_transient('update_plugins'); }
+    finally { unset($GLOBALS['asuc_reading_native_updates']); }
     return is_object($state) && is_array($state->response ?? null) ? $state->response : [];
 }
 

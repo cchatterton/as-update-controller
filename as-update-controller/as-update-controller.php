@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AS Update Controller
  * Description: Select curated plugin collections and manage their updates in one place.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: AlphaSys
  * Author URI: https://alphasys.com.au
  * Update URI: https://github.com/cchatterton/as-update-controller
@@ -14,12 +14,12 @@
  * Text Domain: as-update-controller
  */
 if (!defined('ABSPATH')) { exit; }
-define('ASUC_VERSION', '1.0.0');
+define('ASUC_VERSION', '1.1.0');
 define('ASUC_API_VERSION', 1);
 define('ASUC_FILE', __FILE__);
 define('ASUC_DIR', __DIR__ . '/');
 define('ASUC_CATALOGUE_URL', 'https://raw.githubusercontent.com/cchatterton/as-update-controller/main/catalogue.json');
-foreach (['state', 'catalogue', 'shared-github', 'discovery', 'legacy', 'updates', 'operations', 'actions', 'admin', 'catalog-registry', 'catalog-sources', 'catalog-batch', 'catalog-admin', 'catalog-legacy'] as $asuc_module) {
+foreach (['state', 'catalogue', 'shared-github', 'discovery', 'legacy', 'updates', 'operations', 'actions', 'admin', 'catalog-registry', 'catalog-sources', 'catalog-batch', 'catalog-health', 'native-visibility', 'catalog-admin', 'catalog-legacy'] as $asuc_module) {
     require_once ASUC_DIR . 'functions/' . $asuc_module . '.php';
 }
 unset($asuc_module);
@@ -50,6 +50,8 @@ function asuc_boot(): void {
     add_action('admin_init', 'asuc_hub_suppress_tn_legacy', -999);
     add_filter('site_transient_update_plugins', 'asuc_project_updates', PHP_INT_MAX);
     add_filter('pre_set_site_transient_update_plugins', 'asuc_project_updates', PHP_INT_MAX);
+    add_filter('site_transient_update_plugins', 'asuc_hide_native_update_notices', PHP_INT_MAX);
+    add_filter('all_plugins', 'asuc_hide_native_plugin_rows', PHP_INT_MAX);
     add_filter('plugins_api', 'asuc_plugin_information', PHP_INT_MAX, 3);
     add_filter('plugin_row_meta', 'asuc_row_meta', PHP_INT_MAX, 4);
     add_filter('plugin_row_meta', 'asuc_hub_tn_row_meta', PHP_INT_MAX, 2);

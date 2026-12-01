@@ -21,6 +21,7 @@ $registry = json_decode((string) file_get_contents($root . '/catalogue-registry.
 $alpha = json_decode((string) file_get_contents($root . '/catalogue.json'), true);
 $techn = json_decode((string) file_get_contents($techn_repo . '/catalogue.json'), true);
 $fusion = json_decode((string) file_get_contents($root . '/tests/fixtures/fusion-index-v3.json'), true);
+$activity = json_decode((string) file_get_contents($root . '/collection-activity.json'), true);
 $validated = asuc_catalog_registry_validate($registry);
 fork_assert(!is_wp_error($validated) && count($validated['catalogs']) === 5, 'independent AlphaSys registry has five valid collections');
 fork_assert(isset($validated['catalogs']['alphasys-26']['plugins']['as-update-controller']) && !isset($validated['catalogs']['techn-27']['plugins']['tn-update-controller']), 'AlphaSys is the required controller in its own registry');
@@ -32,12 +33,12 @@ fork_assert(is_wp_error(asuc_hub_validate_tn_feed($invalid_feed, $validated['cat
 fork_assert(is_wp_error(asuc_save_catalog_selection(['techn-27'])), 'a site cannot remove the AS controller collection');
 
 $saved = [];
-foreach (['catalogue', 'check', 'catalog_registry', 'catalog_selection', 'tn_catalogue', 'fusion_mirror', 'hub_checked_at', 'hub_check_errors', 'hub_batch'] as $key) { $saved[$key] = asuc_get($key, null); }
+foreach (['catalogue', 'check', 'catalog_registry', 'catalog_selection', 'tn_catalogue', 'fusion_mirror', 'hub_activity', 'hide_native_plugins', 'hub_checked_at', 'hub_check_errors', 'hub_batch'] as $key) { $saved[$key] = asuc_get($key, null); }
 $calls = [];
-$intercept = static function ($pre, $args, $url) use (&$calls, $registry, $alpha, $techn, $fusion) {
+$intercept = static function ($pre, $args, $url) use (&$calls, $registry, $alpha, $techn, $fusion, $activity) {
     $base = strtok($url, '?');
     $calls[] = $base;
-    $feeds = [ASUC_REGISTRY_URL => $registry, ASUC_CATALOGUE_URL => $alpha, ASUC_TN_FEED_URL => $techn, ASUC_FUSION_FEED_URL => $fusion];
+    $feeds = [ASUC_REGISTRY_URL => $registry, ASUC_CATALOGUE_URL => $alpha, ASUC_TN_FEED_URL => $techn, ASUC_FUSION_FEED_URL => $fusion, ASUC_ACTIVITY_URL => $activity];
     if (!isset($feeds[$base])) { return new WP_Error('test_http', 'Other HTTP blocked in disposable test.'); }
     return ['response' => ['code' => 200], 'headers' => [], 'body' => wp_json_encode($feeds[$base])];
 };
@@ -46,7 +47,7 @@ try {
     asuc_put('catalog_selection', ['alphasys-26', 'techn-27', 'fusion-26']);
     $result = asuc_hub_check();
     fork_assert(!is_wp_error($result) && $result['status'] === 'complete', 'one explicit AlphaSys check refreshes selected collections');
-    foreach ([ASUC_REGISTRY_URL, ASUC_CATALOGUE_URL, ASUC_TN_FEED_URL, ASUC_FUSION_FEED_URL] as $url) {
+    foreach ([ASUC_REGISTRY_URL, ASUC_CATALOGUE_URL, ASUC_TN_FEED_URL, ASUC_FUSION_FEED_URL, ASUC_ACTIVITY_URL] as $url) {
         fork_assert(count(array_filter($calls, static function ($called) use ($url) { return $called === $url; })) === 1, 'one request to ' . $url);
     }
     $items = asuc_hub_items();
@@ -65,9 +66,29 @@ try {
     $before = count($calls);
     $_GET['page'] = 'asuc-alphasys';
     ob_start(); asuc_hub_render_admin(); $html = ob_get_clean();
-    fork_assert(strpos($html, 'AlphaSys Plugins') !== false && count($calls) === $before, 'normal AlphaSys page rendering performs zero HTTP requests');
+    fork_assert(strpos($html, 'Health check') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
+    fork_assert(asuc_hub_card_name(['catalog' => 'techn', 'entry' => ['name' => 'TN Authenticator']]) === 'Authenticator', 'collection cards show feature names without internal prefixes');
+    $fixture_dir = WP_PLUGIN_DIR . '/menubot'; $fixture_file = $fixture_dir . '/menubot.php';
+    if (file_exists($fixture_file)) { throw new RuntimeException('Disposable menubot fixture path is already occupied.'); }
+    wp_mkdir_p($fixture_dir);
+    file_put_contents($fixture_file, "<?php\n/*\nPlugin Name: Menubot\nVersion: 1.0.0\nAuthor: Techn\nUpdate URI: https://github.com/cchatterton/menubot\n*/\n");
+    wp_clean_plugins_cache(true);
+    set_current_screen('plugins');
+    asuc_put('hide_native_plugins', true);
+    $hidden = asuc_native_hidden_files();
+    fork_assert(isset($hidden['menubot/menubot.php']), 'trusted installed collection plugin is hidden from native lists');
+    fork_assert(!isset($hidden[plugin_basename(ASUC_FILE)]), 'controller remains visible in native WordPress lists');
+    $listed = apply_filters('all_plugins', get_plugins());
+    fork_assert(!isset($listed['menubot/menubot.php']) && isset($listed[plugin_basename(ASUC_FILE)]), 'native installed list and its counts exclude managed feature plugins');
+    $notice = (object) ['response' => array_fill_keys(array_keys($hidden), (object) ['new_version' => '9.9.9'])];
+    $visible = asuc_hide_native_update_notices($notice);
+    fork_assert(count($visible->response) === 0 && count($notice->response) === count($hidden), 'native update counts hide only managed collection plugins without mutating stored notices');
+    $_GET['page'] = 'asuc-techn'; $_GET['tab'] = 'health';
+    ob_start(); asuc_hub_render_admin(); $techn_html = ob_get_clean();
+    fork_assert(strpos($techn_html, 'asuc-update-badge') !== false && strpos($techn_html, '1</span>') !== false, 'Updates available tab shows a count badge when a collection update exists');
 } finally {
     remove_filter('pre_http_request', $intercept, 10);
+    if (isset($fixture_file) && is_file($fixture_file)) { unlink($fixture_file); rmdir($fixture_dir); wp_clean_plugins_cache(true); }
     foreach ($saved as $key => $value) { if ($value === null) { delete_site_option('asuc_' . $key); } else { asuc_put($key, $value); } }
     unset($_GET['page']);
 }
