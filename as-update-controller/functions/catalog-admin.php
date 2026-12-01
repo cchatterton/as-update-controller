@@ -50,17 +50,24 @@ function asuc_hub_render_registry(): void {
         echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html(asuc_collection_name($catalog['collection'], $catalogs) . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
     }
     echo '</tbody></table></div>';
-    echo '<p class="asuc-hide-native"><label><input type="checkbox" name="hide_native_plugins" value="1"' . checked((bool) asuc_get('hide_native_plugins', false), true, false) . ($can_select ? '' : ' disabled') . '> Hide plugins managed by selected collections from native WordPress plugin lists and update counts</label></p>';
-    echo '<p class="description">The controller remains visible in WordPress so it can be deactivated if needed. This setting does not remove plugins or stop their updates here.</p>';
+    $mode = asuc_get('hide_native_plugins', false) ? 'production' : 'development';
+    echo '<fieldset class="asuc-mode-setting"><legend>Native WordPress plugin screens</legend><div class="asuc-mode-options">';
+    foreach (['development' => 'Dev/Staging', 'production' => 'Production'] as $value => $label) {
+        echo '<label><input type="radio" name="visibility_mode" value="' . esc_attr($value) . '"' . checked($mode, $value, false) . ($can_select ? '' : ' disabled') . '><span>' . esc_html($label) . '</span></label>';
+    }
+    echo '</div><p class="description"><strong>Plugins managed by selected collections hidden in Production native WordPress plugin lists and update counts</strong></p></fieldset>';
     if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
     echo '</form><p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
 }
 
 function asuc_hub_save_subscriptions_form(): void {
     if (!asuc_authorised() || !check_admin_referer('asuc_catalog_selection')) { wp_die('You cannot change plugin collections.'); }
+    $raw_mode = $_POST['visibility_mode'] ?? (!empty($_POST['hide_native_plugins']) ? 'production' : 'development');
+    $mode = is_string($raw_mode) ? sanitize_key(wp_unslash($raw_mode)) : '';
+    if (!in_array($mode, ['development', 'production'], true)) { wp_die('Choose a valid native plugin screen mode.'); }
     $input = isset($_POST['catalogs']) && is_array($_POST['catalogs']) ? array_filter(array_map('sanitize_key', wp_unslash($_POST['catalogs']))) : [];
     $result = asuc_save_catalog_selection($input);
-    if (!is_wp_error($result)) { asuc_put('hide_native_plugins', !empty($_POST['hide_native_plugins'])); }
+    if (!is_wp_error($result)) { asuc_put('hide_native_plugins', $mode === 'production'); }
     set_transient('asuc_notice_' . get_current_user_id(), ['error' => is_wp_error($result), 'message' => is_wp_error($result) ? $result->get_error_message() : $result['message']], 60);
     wp_safe_redirect(asuc_hub_url()); exit;
 }

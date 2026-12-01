@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4 - 2026-12-01
+
+- Replace the native plugin visibility checkbox with a two-option Dev/Staging or Production control on Plugins → Collections.
+- Production hides plugins managed by selected collections from native WordPress plugin lists and update counts; Dev/Staging shows them. Existing saved checkbox choices map to the corresponding mode.
+
 ## 1.1.3 - 2026-12-01
 
 - Restore the native plugin visibility checkbox to the bottom of Plugins → Collections after the unnecessary move in 1.1.2.

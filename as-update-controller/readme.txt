@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Colle
 
 Each selected collection has Health check, Updates available and Catalog tabs. An explicit Check for updates reads the AlphaSys registry, release and activity feeds, selected Techn and Fusion feeds, and WordPress's existing plugin update providers. The activity snapshot shows releases across 12 completed weeks, the average per week, this week so far and the latest release; Fusion shows mirror package releases rather than upstream development. Normal page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and ZIP root before installation. New installs remain inactive; updates preserve activation state. Checks are manual only.
 
-The checkbox at the bottom of Plugins > Collections can hide plugins in selected collections from native WordPress plugin lists and update counts. Save collections applies it. The controller remains visible there for recovery. This presentation option does not uninstall plugins or stop collection updates.
+The Dev/Staging and Production control at the bottom of Plugins > Collections sets whether plugins in selected collections appear in native WordPress plugin lists and update counts. Production hides them; Dev/Staging shows them. Save collections applies the choice. The controller remains visible for recovery. This presentation option does not uninstall plugins or stop collection updates.
 
 On a short crossover with both controllers active, TN retains the collection menus and update hooks. AS does not add duplicate screens or update projections. When TN is deactivated, AS takes over with its own saved collection selection. The controllers have separate state and published registries.
 
@@ -37,6 +37,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.4 =
+* Replace the native plugin visibility checkbox with a Dev/Staging or Production control and clarify the Production behaviour.
 
 = 1.1.3 =
 * Restore the native plugin visibility checkbox to the bottom of Plugins > Collections.

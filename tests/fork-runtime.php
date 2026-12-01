@@ -69,9 +69,10 @@ try {
     fork_assert(strpos($html, 'Health check') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
     $_GET['tab'] = 'catalog';
     ob_start(); asuc_hub_render_admin(); $catalog_html = ob_get_clean();
-    fork_assert(strpos($catalog_html, 'name="hide_native_plugins"') === false, 'collection Catalog tab has no duplicate visibility setting');
+    fork_assert(strpos($catalog_html, 'name="visibility_mode"') === false, 'collection Catalog tab has no duplicate visibility setting');
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
-    fork_assert(strpos($collections_html, 'name="hide_native_plugins"') !== false && strpos($collections_html, 'Save collections') !== false, 'visibility setting stays below the Collections table');
+    fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
+    fork_assert(strpos($collections_html, 'Plugins managed by selected collections hidden in Production native WordPress plugin lists and update counts') !== false, 'Production visibility explanation matches the requested copy');
     $_GET['tab'] = 'health';
     $real_activity = asuc_get('hub_activity');
     $local = (new DateTimeImmutable('@' . time()))->setTimezone(wp_timezone());
@@ -93,6 +94,8 @@ try {
     wp_clean_plugins_cache(true);
     set_current_screen('plugins');
     asuc_put('hide_native_plugins', true);
+    ob_start(); asuc_hub_render_registry(); $production_html = ob_get_clean();
+    fork_assert(strpos($production_html, 'name="visibility_mode" value="production" checked') !== false, 'previously enabled hiding maps to Production');
     $hidden = asuc_native_hidden_files();
     fork_assert(isset($hidden['menubot/menubot.php']), 'trusted installed collection plugin is hidden from native lists');
     fork_assert(!isset($hidden[plugin_basename(ASUC_FILE)]), 'controller remains visible in native WordPress lists');
