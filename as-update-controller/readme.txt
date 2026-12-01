@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -37,6 +37,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.6 =
+* Show elapsed days since the last update in the Other Plugins health table and omit unavailable next-release forecast messages.
 
 = 1.1.5 =
 * Limit Production native-screen hiding to hosted collection plugins and clarify the mode explanation. Mirrored and Other plugins remain visible.

@@ -63,14 +63,21 @@ function asuc_hub_activity_times(array $items, array $activity): array {
     return $times;
 }
 
+function asuc_hub_days_since_update(string $date): string {
+    $updated = $date !== '' ? strtotime($date) : false;
+    if (!$updated || $updated > time()) { return 'Not available'; }
+    $days = (int) floor((time() - $updated) / DAY_IN_SECONDS);
+    return $days . ' ' . ($days === 1 ? 'day' : 'days');
+}
+
 function asuc_hub_render_health(array $screen, array $items): void {
     if ($screen['id'] === 'other') {
-        echo '<section class="asuc-health"><h2>Publisher activity</h2><p>Other plugins come from separate publishers, so there is no combined release pace.</p><div class="asuc-table-scroll"><table class="widefat striped"><thead><tr><th scope="col">Plugin</th><th scope="col">Last published update</th></tr></thead><tbody>';
+        echo '<section class="asuc-health"><h2>Publisher activity</h2><p>Other plugins come from separate publishers, so there is no combined release pace.</p><div class="asuc-table-scroll"><table class="widefat striped"><thead><tr><th scope="col">Plugin</th><th scope="col">Days since last update</th></tr></thead><tbody>';
         $found = false;
         foreach ($items as $item) {
             if ($item['catalog'] !== 'other' || !$item['match']) { continue; }
             $details = ((array) asuc_get('hub_other_details'))[$item['match']['file']] ?? [];
-            echo '<tr><td>' . esc_html($item['entry']['name']) . '</td><td>' . esc_html($details['last_updated'] ?? 'Not available from this source') . '</td></tr>';
+            echo '<tr><td>' . esc_html($item['entry']['name']) . '</td><td>' . esc_html(asuc_hub_days_since_update((string) ($details['last_updated'] ?? ''))) . '</td></tr>';
             $found = true;
         }
         if (!$found) { echo '<tr><td colspan="2">No other plugins are installed.</td></tr>'; }
@@ -131,7 +138,7 @@ function asuc_hub_render_health(array $screen, array $items): void {
     $gaps = [];
     $window = array_values(array_filter($times, static function ($time) use ($now) { return $time >= $now - 90 * DAY_IN_SECONDS && $time <= $now; }));
     for ($i = 1; $i < count($window); $i++) { if ($window[$i] > $window[$i - 1]) { $gaps[] = ($window[$i] - $window[$i - 1]) / DAY_IN_SECONDS; } }
-    if (count($gaps) >= 7 && $last) {
+    if (!$stale && count($gaps) >= 7 && $last) {
         sort($gaps, SORT_NUMERIC);
         $low = $gaps[(int) floor((count($gaps) - 1) * .25)];
         $high = $gaps[(int) ceil((count($gaps) - 1) * .75)];
@@ -139,7 +146,7 @@ function asuc_hub_render_health(array $screen, array $items): void {
         if ($high > $age && $high <= max(1, $low) * 4) {
             $from = max(0, (int) floor($low - $age)); $to = max(1, (int) ceil($high - $age));
             echo '<p class="asuc-health-estimate">Historical next-release window: about ' . esc_html($from) . '–' . esc_html($to) . ' days from now.</p>';
-        } else { echo '<p class="asuc-health-estimate">No reliable next-release window from recent history.</p>'; }
-    } else { echo '<p class="asuc-health-estimate">More release history is needed for a next-release estimate.</p>'; }
-    echo '<p class="description">Estimates describe past release timing, not a publisher schedule or commitment.</p></section>';
+        }
+    }
+    echo '</section>';
 }

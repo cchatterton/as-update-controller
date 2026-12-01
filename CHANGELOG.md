@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.6 - 2026-12-01
+
+- Show elapsed days since last update in the Other Plugins health table instead of a date.
+- Omit the unavailable next-release window and estimate disclaimer text; show a historical window only when recent release timing supports one.
+
 ## 1.1.5 - 2026-12-01
 
 - Limit Production native-screen hiding to trusted installed plugins in selected hosted collections. Mirrored and Other plugins remain visible in native plugin lists and update counts.

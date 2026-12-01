@@ -33,7 +33,7 @@ fork_assert(is_wp_error(asuc_hub_validate_tn_feed($invalid_feed, $validated['cat
 fork_assert(is_wp_error(asuc_save_catalog_selection(['techn-27'])), 'a site cannot remove the AS controller collection');
 
 $saved = [];
-foreach (['catalogue', 'check', 'catalog_registry', 'catalog_selection', 'tn_catalogue', 'fusion_mirror', 'hub_activity', 'hide_native_plugins', 'hub_checked_at', 'hub_check_errors', 'hub_batch'] as $key) { $saved[$key] = asuc_get($key, null); }
+foreach (['catalogue', 'check', 'catalog_registry', 'catalog_selection', 'tn_catalogue', 'fusion_mirror', 'hub_activity', 'hub_other_details', 'hide_native_plugins', 'hub_checked_at', 'hub_check_errors', 'hub_batch'] as $key) { $saved[$key] = asuc_get($key, null); }
 $calls = [];
 $intercept = static function ($pre, $args, $url) use (&$calls, $registry, $alpha, $techn, $fusion, $activity) {
     $base = strtok($url, '?');
@@ -85,7 +85,12 @@ try {
     asuc_put('hub_activity', ['published_at' => time(), 'repositories' => ['cchatterton/as-update-controller' => $events]]);
     ob_start(); asuc_hub_render_health(['id' => 'alphasys'], [['entry' => ['source' => 'github', 'owner' => 'cchatterton', 'repo' => 'as-update-controller']]]); $health_html = ob_get_clean();
     fork_assert(strpos($health_html, '12 releases') !== false && strpos($health_html, '1.0 releases') !== false && strpos($health_html, 'This week so far') !== false && strpos($health_html, '2 releases') !== false, 'health tiles align with twelve completed chart weeks and the current partial week');
+    fork_assert(strpos($health_html, 'No reliable next-release window') === false && strpos($health_html, 'Estimates describe past release timing') === false, 'health view omits unsupported forecast copy');
     asuc_put('hub_activity', $real_activity);
+    $other_date = gmdate('Y-m-d H:i:s', time() - 2 * DAY_IN_SECONDS - HOUR_IN_SECONDS) . ' UTC';
+    asuc_put('hub_other_details', ['other-fixture/plugin.php' => ['last_updated' => $other_date]]);
+    ob_start(); asuc_hub_render_health(['id' => 'other'], [['catalog' => 'other', 'entry' => ['name' => 'Other Fixture'], 'match' => ['file' => 'other-fixture/plugin.php']]]); $other_html = ob_get_clean();
+    fork_assert(strpos($other_html, 'Days since last update') !== false && strpos($other_html, '>2 days</td>') !== false && strpos($other_html, $other_date) === false, 'Other table shows elapsed days rather than a date');
     fork_assert(asuc_hub_card_name(['catalog' => 'techn', 'entry' => ['name' => 'TN Authenticator']]) === 'Authenticator', 'collection cards show feature names without internal prefixes');
     $fixture_dir = WP_PLUGIN_DIR . '/menubot'; $fixture_file = $fixture_dir . '/menubot.php';
     $mirror_dir = WP_PLUGIN_DIR . '/disable-comments'; $mirror_file = $mirror_dir . '/disable-comments.php';
