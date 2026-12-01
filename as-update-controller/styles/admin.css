@@ -70,8 +70,6 @@
 .asuc-wrap .asuc-update-badge { display: inline-block; min-width: 1.1rem; padding: .05rem .28rem; margin-left: .3rem; border-radius: 2rem; background: #b32d2e; color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.25rem; text-align: center; }
 .asuc-hide-native { margin: 1.5rem 0 .5rem; }
 .asuc-hide-native label { font-weight: 600; }
-.asuc-visibility-setting { margin: 2rem 0; padding-top: 1rem; border-top: .0625rem solid #c3c4c7; }
-.asuc-visibility-setting h2 { margin: 0; }
 .asuc-health { margin-top: 1.5rem; }
 .asuc-health h2 { margin-bottom: .3rem; }
 .asuc-health-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.3rem 0 1.8rem; }

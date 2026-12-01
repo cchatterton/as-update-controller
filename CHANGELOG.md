@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 - 2026-12-01
+
+- Restore the native plugin visibility checkbox to the bottom of Plugins → Collections after the unnecessary move in 1.1.2.
+- Keep the 12-week health summary introduced in 1.1.1.
+
 ## 1.1.2 - 2026-12-01
 
 - Move the native plugin visibility checkbox to the bottom of each collection's Catalog tab, where collection managers expect it.

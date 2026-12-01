@@ -69,9 +69,9 @@ try {
     fork_assert(strpos($html, 'Health check') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
     $_GET['tab'] = 'catalog';
     ob_start(); asuc_hub_render_admin(); $catalog_html = ob_get_clean();
-    fork_assert(strpos($catalog_html, 'name="hide_native_plugins"') !== false && strpos($catalog_html, 'Save visibility') !== false && strpos($catalog_html, 'name="action" value="asuc_native_visibility"') !== false, 'visibility setting appears at the bottom of the collection Catalog tab');
+    fork_assert(strpos($catalog_html, 'name="hide_native_plugins"') === false, 'collection Catalog tab has no duplicate visibility setting');
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
-    fork_assert(strpos($collections_html, 'name="hide_native_plugins"') === false, 'visibility setting is no longer buried in the Collections page');
+    fork_assert(strpos($collections_html, 'name="hide_native_plugins"') !== false && strpos($collections_html, 'Save collections') !== false, 'visibility setting stays below the Collections table');
     $_GET['tab'] = 'health';
     $real_activity = asuc_get('hub_activity');
     $local = (new DateTimeImmutable('@' . time()))->setTimezone(wp_timezone());

@@ -50,6 +50,8 @@ function asuc_hub_render_registry(): void {
         echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html(asuc_collection_name($catalog['collection'], $catalogs) . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
     }
     echo '</tbody></table></div>';
+    echo '<p class="asuc-hide-native"><label><input type="checkbox" name="hide_native_plugins" value="1"' . checked((bool) asuc_get('hide_native_plugins', false), true, false) . ($can_select ? '' : ' disabled') . '> Hide plugins managed by selected collections from native WordPress plugin lists and update counts</label></p>';
+    echo '<p class="description">The controller remains visible in WordPress so it can be deactivated if needed. This setting does not remove plugins or stop their updates here.</p>';
     if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
     echo '</form><p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
 }
@@ -58,30 +60,9 @@ function asuc_hub_save_subscriptions_form(): void {
     if (!asuc_authorised() || !check_admin_referer('asuc_catalog_selection')) { wp_die('You cannot change plugin collections.'); }
     $input = isset($_POST['catalogs']) && is_array($_POST['catalogs']) ? array_filter(array_map('sanitize_key', wp_unslash($_POST['catalogs']))) : [];
     $result = asuc_save_catalog_selection($input);
+    if (!is_wp_error($result)) { asuc_put('hide_native_plugins', !empty($_POST['hide_native_plugins'])); }
     set_transient('asuc_notice_' . get_current_user_id(), ['error' => is_wp_error($result), 'message' => is_wp_error($result) ? $result->get_error_message() : $result['message']], 60);
     wp_safe_redirect(asuc_hub_url()); exit;
-}
-
-function asuc_hub_save_visibility_form(): void {
-    if (!asuc_authorised() || !current_user_can(is_multisite() ? 'manage_network_options' : 'manage_options') || !check_admin_referer('asuc_native_visibility')) {
-        wp_die('You cannot change plugin visibility.');
-    }
-    $collection = sanitize_key(wp_unslash($_POST['collection'] ?? ''));
-    if (!isset(asuc_selected_collections()[$collection])) { wp_die('This collection is no longer selected.'); }
-    asuc_put('hide_native_plugins', !empty($_POST['hide_native_plugins']));
-    set_transient('asuc_notice_' . get_current_user_id(), ['error' => false, 'message' => 'Native plugin visibility saved.'], 60);
-    wp_safe_redirect(asuc_hub_url('catalog', 'asuc-' . $collection)); exit;
-}
-
-function asuc_hub_render_visibility_setting(array $screen): void {
-    if ($screen['id'] === 'other') { return; }
-    $can_manage = current_user_can(is_multisite() ? 'manage_network_options' : 'manage_options');
-    echo '<section class="asuc-visibility-setting"><h2>Native WordPress visibility</h2><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="asuc_native_visibility"><input type="hidden" name="collection" value="' . esc_attr($screen['id']) . '">';
-    wp_nonce_field('asuc_native_visibility');
-    echo '<p class="asuc-hide-native"><label><input type="checkbox" name="hide_native_plugins" value="1"' . checked((bool) asuc_get('hide_native_plugins', false), true, false) . ($can_manage ? '' : ' disabled') . '> Hide plugins managed by selected collections from native WordPress plugin lists and update counts</label></p>';
-    echo '<p class="description">This setting applies to all selected collections. The controller remains visible in WordPress for recovery. Plugins stay installed and continue to receive updates here.</p>';
-    if ($can_manage) { echo '<p><button type="submit" class="button button-primary">Save visibility</button></p>'; }
-    echo '</form></section>';
 }
 
 function asuc_hub_render_admin(): void {
@@ -166,7 +147,6 @@ function asuc_hub_render_catalogue(array $screen, array $catalogs, array $items)
         echo '</div></section>';
     }
     if (!array_filter($groups)) { echo '<p>No plugins to show here.</p>'; }
-    asuc_hub_render_visibility_setting($screen);
 }
 
 function asuc_hub_render_card(array $item): void {
