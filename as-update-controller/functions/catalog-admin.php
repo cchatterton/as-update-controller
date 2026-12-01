@@ -55,7 +55,7 @@ function asuc_hub_render_registry(): void {
     foreach (['development' => 'Dev/Staging', 'production' => 'Production'] as $value => $label) {
         echo '<label><input type="radio" name="visibility_mode" value="' . esc_attr($value) . '"' . checked($mode, $value, false) . ($can_select ? '' : ' disabled') . '><span>' . esc_html($label) . '</span></label>';
     }
-    echo '</div><p class="description"><strong>Plugins managed by selected collections hidden in Production native WordPress plugin lists and update counts</strong></p></fieldset>';
+    echo '</div><p class="description"><strong>In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.</strong></p></fieldset>';
     if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
     echo '</form><p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
 }

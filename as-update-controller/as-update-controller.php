@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AS Update Controller
  * Description: Select curated plugin collections and manage their updates in one place.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author: AlphaSys
  * Author URI: https://alphasys.com.au
  * Update URI: https://github.com/cchatterton/as-update-controller
@@ -14,7 +14,7 @@
  * Text Domain: as-update-controller
  */
 if (!defined('ABSPATH')) { exit; }
-define('ASUC_VERSION', '1.1.4');
+define('ASUC_VERSION', '1.1.5');
 define('ASUC_API_VERSION', 1);
 define('ASUC_FILE', __FILE__);
 define('ASUC_DIR', __DIR__ . '/');

@@ -1,12 +1,14 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 
-/** Only exact, trusted installed collection members are hidden. Keep the controller visible. */
+/** Hide only exact, trusted hosted members. Mirrored, Other and the controller stay visible. */
 function asuc_native_hidden_files(): array {
     if (!asuc_get('hide_native_plugins', false)) { return []; }
     $installed = asuc_plugins(); $hidden = [];
     foreach (asuc_selected_catalogs() as $catalog) {
+        if (($catalog['type'] ?? '') !== 'hosted') { continue; }
         foreach ($catalog['plugins'] as $entry) {
+            if (($entry['source'] ?? '') !== 'github') { continue; }
             if (($entry['file'] ?? '') === plugin_basename(ASUC_FILE)) { continue; }
             $match = asuc_hub_match($entry, $installed);
             if (!$match || !asuc_hub_match_trusted($entry, $match, $catalog['collection'])) { continue; }

@@ -72,7 +72,7 @@ try {
     fork_assert(strpos($catalog_html, 'name="visibility_mode"') === false, 'collection Catalog tab has no duplicate visibility setting');
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
     fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
-    fork_assert(strpos($collections_html, 'Plugins managed by selected collections hidden in Production native WordPress plugin lists and update counts') !== false, 'Production visibility explanation matches the requested copy');
+    fork_assert(strpos($collections_html, 'In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.') !== false, 'Production visibility explanation identifies hosted plugins clearly');
     $_GET['tab'] = 'health';
     $real_activity = asuc_get('hub_activity');
     $local = (new DateTimeImmutable('@' . time()))->setTimezone(wp_timezone());
@@ -88,28 +88,37 @@ try {
     asuc_put('hub_activity', $real_activity);
     fork_assert(asuc_hub_card_name(['catalog' => 'techn', 'entry' => ['name' => 'TN Authenticator']]) === 'Authenticator', 'collection cards show feature names without internal prefixes');
     $fixture_dir = WP_PLUGIN_DIR . '/menubot'; $fixture_file = $fixture_dir . '/menubot.php';
+    $mirror_dir = WP_PLUGIN_DIR . '/disable-comments'; $mirror_file = $mirror_dir . '/disable-comments.php';
+    $other_dir = WP_PLUGIN_DIR . '/asuc-test-other'; $other_file = $other_dir . '/asuc-test-other.php';
     if (file_exists($fixture_file)) { throw new RuntimeException('Disposable menubot fixture path is already occupied.'); }
+    if (file_exists($mirror_file) || file_exists($other_file)) { throw new RuntimeException('Disposable visibility fixture path is already occupied.'); }
     wp_mkdir_p($fixture_dir);
+    wp_mkdir_p($mirror_dir); wp_mkdir_p($other_dir);
     file_put_contents($fixture_file, "<?php\n/*\nPlugin Name: Menubot\nVersion: 1.0.0\nAuthor: Techn\nUpdate URI: https://github.com/cchatterton/menubot\n*/\n");
+    file_put_contents($mirror_file, "<?php\n/*\nPlugin Name: Disable Comments\nVersion: 1.0.0\n*/\n");
+    file_put_contents($other_file, "<?php\n/*\nPlugin Name: Other Test Plugin\nVersion: 1.0.0\n*/\n");
     wp_clean_plugins_cache(true);
     set_current_screen('plugins');
     asuc_put('hide_native_plugins', true);
     ob_start(); asuc_hub_render_registry(); $production_html = ob_get_clean();
     fork_assert(strpos($production_html, 'name="visibility_mode" value="production" checked') !== false, 'previously enabled hiding maps to Production');
     $hidden = asuc_native_hidden_files();
-    fork_assert(isset($hidden['menubot/menubot.php']), 'trusted installed collection plugin is hidden from native lists');
+    fork_assert(isset($hidden['menubot/menubot.php']), 'trusted hosted collection plugin is hidden from native lists');
+    fork_assert(!isset($hidden['disable-comments/disable-comments.php']) && !isset($hidden['asuc-test-other/asuc-test-other.php']), 'mirrored and Other plugins stay visible in Production');
     fork_assert(!isset($hidden[plugin_basename(ASUC_FILE)]), 'controller remains visible in native WordPress lists');
     $listed = apply_filters('all_plugins', get_plugins());
-    fork_assert(!isset($listed['menubot/menubot.php']) && isset($listed[plugin_basename(ASUC_FILE)]), 'native installed list and its counts exclude managed feature plugins');
-    $notice = (object) ['response' => array_fill_keys(array_keys($hidden), (object) ['new_version' => '9.9.9'])];
+    fork_assert(!isset($listed['menubot/menubot.php']) && isset($listed['disable-comments/disable-comments.php'], $listed['asuc-test-other/asuc-test-other.php'], $listed[plugin_basename(ASUC_FILE)]), 'native installed list and counts exclude only hosted plugins');
+    $notice = (object) ['response' => array_fill_keys(['menubot/menubot.php', 'disable-comments/disable-comments.php', 'asuc-test-other/asuc-test-other.php'], (object) ['new_version' => '9.9.9'])];
     $visible = asuc_hide_native_update_notices($notice);
-    fork_assert(count($visible->response) === 0 && count($notice->response) === count($hidden), 'native update counts hide only managed collection plugins without mutating stored notices');
+    fork_assert(!isset($visible->response['menubot/menubot.php']) && isset($visible->response['disable-comments/disable-comments.php'], $visible->response['asuc-test-other/asuc-test-other.php']) && count($notice->response) === 3, 'native update counts hide only hosted plugins without mutating stored notices');
     $_GET['page'] = 'asuc-techn'; $_GET['tab'] = 'health';
     ob_start(); asuc_hub_render_admin(); $techn_html = ob_get_clean();
     fork_assert(strpos($techn_html, 'asuc-update-badge') !== false && strpos($techn_html, '1</span>') !== false, 'Updates available tab shows a count badge when a collection update exists');
 } finally {
     remove_filter('pre_http_request', $intercept, 10);
     if (isset($fixture_file) && is_file($fixture_file)) { unlink($fixture_file); rmdir($fixture_dir); wp_clean_plugins_cache(true); }
+    if (isset($mirror_file) && is_file($mirror_file)) { unlink($mirror_file); rmdir($mirror_dir); wp_clean_plugins_cache(true); }
+    if (isset($other_file) && is_file($other_file)) { unlink($other_file); rmdir($other_dir); wp_clean_plugins_cache(true); }
     foreach ($saved as $key => $value) { if ($value === null) { delete_site_option('asuc_' . $key); } else { asuc_put($key, $value); } }
     unset($_GET['page']);
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5 - 2026-12-01
+
+- Limit Production native-screen hiding to trusted installed plugins in selected hosted collections. Mirrored and Other plugins remain visible in native plugin lists and update counts.
+- Clarify the Production mode explanation on the Collections page.
+
 ## 1.1.4 - 2026-12-01
 
 - Replace the native plugin visibility checkbox with a two-option Dev/Staging or Production control on Plugins → Collections.
