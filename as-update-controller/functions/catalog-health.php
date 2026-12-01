@@ -90,22 +90,39 @@ function asuc_hub_render_health(array $screen, array $items): void {
         $repo = $source === 'mirror' ? 'cchatterton/fusion-controller' : $entry['owner'] . '/' . $entry['repo'];
         if (isset($activity['repositories'][$repo])) { $covered++; }
     }
-    $times = asuc_hub_activity_times($items, $activity);
-    $now = time(); $recent = array_values(array_filter($times, static function ($time) use ($now) { return $time >= $now - 30 * DAY_IN_SECONDS && $time <= $now; }));
-    $count = count($recent); $pace = $count ? number_format_i18n(30 / $count, 1) : '—';
+    $now = time(); $anchor = min($now, (int) $activity['published_at']);
+    $times = array_values(array_filter(asuc_hub_activity_times($items, $activity), static function ($time) use ($anchor) { return $time <= $anchor; }));
     $last = $times ? end($times) : 0;
+    $timezone = wp_timezone();
+    $local = (new DateTimeImmutable('@' . $anchor))->setTimezone($timezone);
+    $start_day = (int) get_option('start_of_week', 1);
+    $days_back = ((int) $local->format('w') - $start_day + 7) % 7;
+    $week_start = $local->setTime(0, 0)->modify('-' . $days_back . ' days');
+    $window_start = $week_start->modify('-12 weeks');
+    $weeks = array_fill(0, 12, 0); $labels = [];
+    foreach ($weeks as $index => $_) {
+        $begin = $window_start->modify('+' . $index . ' weeks')->getTimestamp();
+        $end = $window_start->modify('+' . ($index + 1) . ' weeks');
+        $labels[$index] = wp_date('j M', $end->modify('-1 day')->getTimestamp());
+        foreach ($times as $time) { if ($time >= $begin && $time < $end->getTimestamp()) { $weeks[$index]++; } }
+    }
+    $count = array_sum($weeks); $pace = number_format_i18n($count / 12, 1);
+    $this_week = count(array_filter($times, static function ($time) use ($week_start) { return $time >= $week_start->getTimestamp(); }));
+    $current_local = (new DateTimeImmutable('@' . $now))->setTimezone($timezone);
+    $current_days_back = ((int) $current_local->format('w') - $start_day + 7) % 7;
+    $current_week_start = $current_local->setTime(0, 0)->modify('-' . $current_days_back . ' days');
+    $current_week = $current_week_start->getTimestamp() === $week_start->getTimestamp();
     $kind = $screen['id'] === 'fusion' ? 'Published mirror packages' : 'Published stable releases';
     echo '<p class="description">' . esc_html($kind) . ' · ' . esc_html($covered) . ' of ' . esc_html($supported) . ' source-backed plugins covered · activity snapshot ' . esc_html(wp_date('j M Y, H:i', $activity['published_at'])) . '</p>';
     if ($covered < $supported) { echo '<p class="asuc-warning">Some plugin sources are missing from this activity snapshot; counts may be incomplete.</p>'; }
-    echo '<div class="asuc-health-stats"><div><span>Last 30 days</span><strong>' . esc_html($count) . ' releases</strong></div><div><span>Average pace</span><strong>' . esc_html($count ? '1 every ' . $pace . ' days' : 'No releases') . '</strong></div><div><span>Latest release</span><strong>' . esc_html($last ? human_time_diff($last, $now) . ' ago' : 'Not available') . '</strong></div></div>';
-    $weeks = array_fill(0, 12, 0); $start = $now - 84 * DAY_IN_SECONDS;
-    foreach ($times as $time) { if ($time >= $start && $time <= $now) { $bucket = min(11, (int) floor(($time - $start) / (7 * DAY_IN_SECONDS))); $weeks[$bucket]++; } }
+    $latest_label = $last ? ($current_week ? human_time_diff($last, $now) . ' ago' : wp_date('j M Y', $last)) : 'Not available';
+    echo '<div class="asuc-health-stats"><div><span>Last 12 completed weeks</span><strong>' . esc_html($count) . ' releases</strong></div><div><span>Average per week</span><strong>' . esc_html($pace) . ' releases</strong></div><div><span>' . esc_html($current_week ? 'This week so far' : 'Week at snapshot') . '</span><strong>' . esc_html($this_week) . ' releases</strong></div><div><span>Latest release</span><strong>' . esc_html($latest_label) . '</strong></div></div>';
     $max = max(1, max($weeks));
     $weekly_summary = [];
-    foreach ($weeks as $index => $value) { $weekly_summary[] = wp_date('j M', $start + ($index + 1) * 7 * DAY_IN_SECONDS) . ': ' . $value; }
-    echo '<h3>Releases by week</h3><div class="asuc-health-chart" role="img" aria-label="' . esc_attr('Published releases by week ending: ' . implode(', ', $weekly_summary)) . '">';
+    foreach ($weeks as $index => $value) { $weekly_summary[] = $labels[$index] . ': ' . $value; }
+    echo '<h3>Last 12 completed weeks</h3><div class="asuc-health-chart" role="img" aria-label="' . esc_attr('Published releases by week ending: ' . implode(', ', $weekly_summary)) . '">';
     foreach ($weeks as $index => $value) {
-        $label = wp_date('j M', $start + ($index + 1) * 7 * DAY_IN_SECONDS);
+        $label = $labels[$index];
         echo '<div class="asuc-health-week" aria-label="Week ending ' . esc_attr($label . ': ' . $value . ' releases') . '"><span class="asuc-health-count">' . esc_html($value) . '</span><span class="asuc-health-bar" style="height:' . esc_attr((string) max(2, (int) round(100 * $value / $max))) . '%"></span><span class="asuc-health-label">' . esc_html($label) . '</span></div>';
     }
     echo '</div>';

@@ -67,6 +67,18 @@ try {
     $_GET['page'] = 'asuc-alphasys';
     ob_start(); asuc_hub_render_admin(); $html = ob_get_clean();
     fork_assert(strpos($html, 'Health check') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
+    $real_activity = asuc_get('hub_activity');
+    $local = (new DateTimeImmutable('@' . time()))->setTimezone(wp_timezone());
+    $days_back = ((int) $local->format('w') - (int) get_option('start_of_week', 1) + 7) % 7;
+    $week_start = $local->setTime(0, 0)->modify('-' . $days_back . ' days');
+    $events = [];
+    for ($i = 1; $i <= 12; $i++) { $events[] = ['tag' => 'week-' . $i, 'time' => $week_start->modify('-' . $i . ' weeks')->modify('+1 day')->getTimestamp()]; }
+    $events[] = ['tag' => 'this-week-1', 'time' => $week_start->getTimestamp() + 1];
+    $events[] = ['tag' => 'this-week-2', 'time' => $week_start->getTimestamp() + 2];
+    asuc_put('hub_activity', ['published_at' => time(), 'repositories' => ['cchatterton/as-update-controller' => $events]]);
+    ob_start(); asuc_hub_render_health(['id' => 'alphasys'], [['entry' => ['source' => 'github', 'owner' => 'cchatterton', 'repo' => 'as-update-controller']]]); $health_html = ob_get_clean();
+    fork_assert(strpos($health_html, '12 releases') !== false && strpos($health_html, '1.0 releases') !== false && strpos($health_html, 'This week so far') !== false && strpos($health_html, '2 releases') !== false, 'health tiles align with twelve completed chart weeks and the current partial week');
+    asuc_put('hub_activity', $real_activity);
     fork_assert(asuc_hub_card_name(['catalog' => 'techn', 'entry' => ['name' => 'TN Authenticator']]) === 'Authenticator', 'collection cards show feature names without internal prefixes');
     $fixture_dir = WP_PLUGIN_DIR . '/menubot'; $fixture_file = $fixture_dir . '/menubot.php';
     if (file_exists($fixture_file)) { throw new RuntimeException('Disposable menubot fixture path is already occupied.'); }

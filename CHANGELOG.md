@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-12-01
+
+- Align the Health check tiles with the chart's 12 completed weeks: total releases, average releases per week, this week so far, and latest release.
+- Use the WordPress site's week start and timezone for weekly counts so a partial current week does not lower the 12-week average.
+
 ## 1.1.0 - 2026-12-01
 
 - Add a primary Health check tab with collection-level stable release counts, cadence, latest release, a weekly timeline and a cautious next-release estimate. Manual checks refresh a published activity snapshot.
