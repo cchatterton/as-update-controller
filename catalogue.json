@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-11-30T12:31:23.662902+00:00",
+  "published_at": "2026-12-01T00:39:51.686824+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -327,19 +327,19 @@
       "asset": "as-update-controller.zip",
       "author": "AlphaSys",
       "name": "AS Update Controller",
-      "description": "One catalogue, manual update checks and guided updates for AlphaSys plugins.",
+      "description": "Select curated plugin collections and manage their updates in one place.",
       "beta": false,
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.9.5",
-      "tag": "v0.9.5",
+      "version": "1.0.0",
+      "tag": "v1.0.0",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Remove the redundant Manual checks only label from the status line.",
-      "sha256": "ee5e9f35887f8e455064245376d5d8c90881e2c5a869e97bea82219e2c0c9444"
+      "body": "AS Update Controller 1.0.0\n\n- Replace the previous AlphaSys controller with an AlphaSys-owned fork of TN Update Controller 0.10.9's Collections engine.\n- Publish a separate AS collection registry with the same initial AlphaSys, Techn and Fusion choices. AS Update Controller replaces TN Update Controller as the required controller in this registry.\n- Keep the AS namespace, settings, release feed and package independent. During a short crossover, TN keeps the collection menus and update hooks. AS takes over when TN is deactivated.\n\nExisting 0.9.5 installations can update to 1.0.0 through the AS controller after its catalogue is refreshed. After updating, open Plugins \u2192 Collections and select the releases for the site.\n",
+      "sha256": "8b02ad53a09879164d0bce83602bf62d759a1546ce255d60ae7da8c012c8170a"
     },
     {
       "id": "as-utm-relay",
