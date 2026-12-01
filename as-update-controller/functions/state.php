@@ -8,12 +8,15 @@ function asuc_available(): bool {
 function asuc_get(string $key, $default = []) { return get_site_option('asuc_' . $key, $default); }
 function asuc_put(string $key, $value): void { update_site_option('asuc_' . $key, $value); }
 function asuc_settings(): array { return ['mode' => 'manual']; }
-function asuc_url(string $tab = 'installed'): string { return add_query_arg(['page' => 'asuc', 'tab' => $tab], network_admin_url('plugins.php')); }
+function asuc_url(string $tab = 'installed'): string {
+    return asuc_hub_url($tab, 'asuc-alphasys');
+}
 function asuc_authorised(string $cap = 'update_plugins'): bool {
     return current_user_can($cap) && (!is_multisite() || current_user_can('manage_network_plugins'));
 }
 function asuc_activate(bool $network_wide = false): void {
     if (is_multisite() && !$network_wide) { wp_die(esc_html__('Network activate the controller to manage shared plugin files.', 'as-update-controller')); }
+    if (asuc_get('catalog_selection', null) === null) { asuc_put('catalog_selection', asuc_default_catalog_selection()); }
     asuc_put('setup_pending', true);
     asuc_schedule();
 }

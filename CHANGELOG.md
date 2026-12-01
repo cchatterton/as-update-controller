@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 - 2026-12-01
+
+- Replace the older AlphaSys controller implementation with the TN 0.10.9 Collections engine adapted for AlphaSys ownership.
+- Publish a separate AlphaSys collection registry with the same initial Techn, AlphaSys and Fusion choices, replacing the TN controller entry with the AS controller entry.
+- Keep AlphaSys release metadata, namespace, state, ZIP and publication independent. During crossover, yield collection menus and update hooks to an active TN controller until it is deactivated.
+
 ## 0.9.5 - 2026-11-14
 
 - Remove the redundant Manual checks only label from the controller status line.

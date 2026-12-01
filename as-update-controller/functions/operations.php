@@ -97,9 +97,17 @@ function asuc_dispatch(string $op, array $input) {
     }
     return new WP_Error('operation', 'Unknown action.');
 }
+function asuc_clean_ajax_output(): void {
+    if (!defined('ASUC_AJAX_BUFFER_LEVEL')) { return; }
+    while (ob_get_level() >= ASUC_AJAX_BUFFER_LEVEL) { ob_end_clean(); }
+}
 function asuc_handle_ajax(): void {
-    check_ajax_referer('asuc_action', 'nonce');
+    if (!check_ajax_referer('asuc_action', 'nonce', false)) {
+        asuc_clean_ajax_output();
+        wp_send_json_error(['message' => 'Your session expired. Reload this page and try again.'], 403);
+    }
     $result = asuc_dispatch(sanitize_key($_POST['operation'] ?? ''), wp_unslash($_POST));
+    asuc_clean_ajax_output();
     if (is_wp_error($result)) { wp_send_json_error(['message' => $result->get_error_message()], 400); }
     wp_send_json_success($result);
 }
@@ -108,8 +116,8 @@ function asuc_handle_form(): void {
     $input = wp_unslash($_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET);
     $op = sanitize_key($input['operation'] ?? '');
     if (!in_array($op, ['check', 'settings', 'dismiss'], true)) { wp_die('Unsupported form action.'); }
-    $result = asuc_dispatch($op, $input);
+    $result = $op === 'check' ? asuc_hub_check() : asuc_dispatch($op, $input);
     if ($op === 'check' && !is_wp_error($result) && ($result['status'] ?? '') === 'running') { $result = asuc_scan_step($result['id']); if (!is_wp_error($result) && $result['status'] === 'running') { set_transient('asuc_continue_' . get_current_user_id(), $result['id'], 120); } }
     set_transient('asuc_notice_' . get_current_user_id(), ['error' => is_wp_error($result), 'message' => is_wp_error($result) ? $result->get_error_message() : ($result['message'] ?? 'Action completed.')], 120);
-    wp_safe_redirect(asuc_url($op === 'settings' ? 'settings' : 'installed')); exit;
+    wp_safe_redirect(asuc_url()); exit;
 }

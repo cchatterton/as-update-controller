@@ -52,5 +52,18 @@
 .asuc-catalogue-group > h2 { margin-bottom: .75rem; }
 .asuc-catalogue-group[hidden] { display: none; }
 
+.asuc-subscriptions { background: #fff; border: .0625rem solid #c3c4c7; padding: 1.25rem; margin-top: 1.5rem; }
+.asuc-subscriptions h2 { margin: 0 0 .5rem; }
+.asuc-subscriptions p { margin: 0 0 1rem; }
+.asuc-subscription-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.asuc-subscription-fields label { display: flex; flex-direction: column; gap: .35rem; font-weight: 600; }
+.asuc-subscription-fields select { min-width: 10rem; max-width: 100%; }
+.asuc-catalogue-toolbar { display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.asuc-catalogue-toolbar h2 { margin: 0; }
+.asuc-catalogue-toolbar form { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.asuc-catalogue-notice { margin: .5rem 0 0; }
+.asuc-role { color: #50575e; font-size: .75rem; font-weight: 600; margin: 0 0 .4rem; text-transform: uppercase; letter-spacing: .025rem; }
+.asuc-wrap select:focus-visible { outline: .15rem solid #2271b1; outline-offset: .15rem; }
+
 .asuc-card-content { position: relative; padding-bottom: 2.25rem; }
 .asuc-card-content > .asuc-beta { position: absolute; bottom: 0.5rem; right: 0.75rem; font-size: 0.625rem; padding: 0 0.3rem; }

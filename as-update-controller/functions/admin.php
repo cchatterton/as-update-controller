@@ -2,9 +2,54 @@
 if (!defined('ABSPATH')) { exit; }
 function asuc_menu(): void {
     if (is_multisite() && !is_network_admin()) { return; }
-    add_submenu_page('plugins.php', 'AlphaSys Plugins', 'AlphaSys Plugins', 'update_plugins', 'asuc', 'asuc_render_admin');
+    foreach (asuc_selected_collections() as $collection => $name) {
+        $label = $name . ' Plugins';
+        add_submenu_page('plugins.php', $label, $label, 'update_plugins', 'asuc-' . $collection, 'asuc_hub_render_admin');
+    }
+    add_submenu_page('plugins.php', 'Other Plugins', 'Other Plugins', 'update_plugins', 'asuc-other', 'asuc_hub_render_admin');
+    add_submenu_page('plugins.php', 'Collections Catalog', 'Collections', 'update_plugins', 'asuc', 'asuc_hub_render_registry');
 }
-function asuc_settings_link(array $links): array { array_unshift($links, '<a href="' . esc_url(asuc_url()) . '">AlphaSys Plugins</a>'); return $links; }
+function asuc_finalize_plugin_menus(): void {
+    if (is_multisite() && !is_network_admin()) { return; }
+    foreach (['fusion-plugins', 'tn-other-plugins'] as $slug) { remove_submenu_page('plugins.php', $slug); }
+    global $submenu;
+    if (empty($submenu['plugins.php'])) { return; }
+    $last = [];
+    foreach (asuc_selected_collections() as $collection => $name) { $last[] = 'asuc-' . $collection; }
+    $last[] = 'asuc-other'; $last[] = 'asuc';
+    $items = $submenu['plugins.php']; $submenu['plugins.php'] = [];
+    foreach ($items as $item) { if (!in_array((string) ($item[2] ?? ''), $last, true)) { $submenu['plugins.php'][] = $item; } }
+    foreach ($last as $slug) { foreach ($items as $item) { if (($item[2] ?? '') === $slug) { $submenu['plugins.php'][] = $item; break; } } }
+}
+function asuc_disable_legacy_plugin_menu_order(): void {
+    remove_action('admin_menu', 'fpl_order_plugin_menu', PHP_INT_MAX);
+    remove_action('network_admin_menu', 'fpl_order_plugin_menu', PHP_INT_MAX);
+    remove_action('admin_menu', 'tnop_register_menu', PHP_INT_MAX);
+    remove_action('network_admin_menu', 'tnop_register_menu', PHP_INT_MAX);
+}
+function asuc_legacy_catalog_target(string $page): string {
+    if ($page === 'asuc' || $page === 'asuc-other') { return ''; }
+    if ($page === 'tn-other-plugins') { return 'asuc-other'; }
+    $selected_collections = asuc_selected_collections();
+    if (strpos($page, 'asuc-') === 0 && isset($selected_collections[substr($page, 5)])) { return ''; }
+    $collections = ['asuc-alphasys' => 'alphasys', 'asuc-techn' => 'techn', 'asuc-fusion' => 'fusion', 'fusion-plugins' => 'fusion'];
+    if (!isset($collections[$page])) {
+        if (strpos($page, 'asuc-') !== 0) { return ''; }
+        $id = substr($page, 5);
+        $collections[$page] = asuc_catalogs()[$id]['collection'] ?? '';
+        if ($collections[$page] === '') { return 'asuc'; }
+    }
+    return isset($selected_collections[$collections[$page]]) ? 'asuc-' . $collections[$page] : 'asuc';
+}
+function asuc_redirect_legacy_catalog_page(): void {
+    global $pagenow;
+    if ($pagenow !== 'plugins.php' || !isset($_GET['page']) || !is_string($_GET['page']) || !asuc_authorised()) { return; }
+    $target = asuc_legacy_catalog_target(sanitize_key(wp_unslash($_GET['page'])));
+    if ($target === '') { return; }
+    $tab = isset($_GET['tab']) && is_string($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'installed';
+    wp_safe_redirect(asuc_hub_url($tab, $target)); exit;
+}
+function asuc_settings_link(array $links): array { array_unshift($links, '<a href="' . esc_url(asuc_hub_url()) . '">Collections</a>'); return $links; }
 function asuc_assets(string $hook): void {
     if ($hook !== 'plugins_page_asuc') { return; }
     wp_enqueue_style('asuc-admin', plugins_url('styles/admin.css', ASUC_FILE), [], ASUC_VERSION);
@@ -76,13 +121,10 @@ function asuc_render_dialog(): void {
 function asuc_details_link(array $entry): void { echo '<a href="' . esc_url(asuc_release_url($entry)) . '" target="_blank" rel="noopener noreferrer">Release notes<span class="screen-reader-text"> (opens in a new tab)</span></a>'; }
 function asuc_catalogue_version_label(array $entry, array $plugins, bool $installed): string {
     $requirements = 'WordPress ' . $entry['requires'] . '+ · PHP ' . $entry['requires_php'] . '+';
-    if (!$installed || !isset($plugins[$entry['file']]['Version'])) {
-        return 'Version ' . $entry['version'] . ' · ' . $requirements;
+    if (!$installed || !isset($plugins[$entry['file']])) {
+        return 'Latest ' . $entry['version'] . ' · ' . $requirements;
     }
-    $installed_version = (string) $plugins[$entry['file']]['Version'];
-    if (version_compare($entry['version'], $installed_version, '>')) {
-        return 'Installed ' . $installed_version . ' · Latest ' . $entry['version'] . ' · ' . $requirements;
-    }
+    $installed_version = $plugins[$entry['file']]['Version'] ?: 'unknown';
     return 'Installed ' . $installed_version . ' · Latest ' . $entry['version'] . ' · ' . $requirements;
 }
 function asuc_render_catalogue(array $registry, array $releases, array $plugins): void {
