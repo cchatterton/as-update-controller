@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T03:21:13.486029Z",
+  "published_at": "2026-12-01T03:22:09.619059Z",
   "window_days": 365,
   "repositories": {
     "cchatterton/AS-Relevansi": [
@@ -1042,6 +1042,10 @@
       }
     ],
     "cchatterton/as-update-controller": [
+      {
+        "tag": "v1.1.2",
+        "published_at": "2026-12-01T03:21:47Z"
+      },
       {
         "tag": "v1.1.1",
         "published_at": "2026-12-01T03:03:47Z"

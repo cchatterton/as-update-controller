@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T03:04:06.441469+00:00",
+  "published_at": "2026-12-01T03:22:09.529376+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.1",
-      "tag": "v1.1.1",
+      "version": "1.1.2",
+      "tag": "v1.1.2",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AS Update Controller 1.1.1\n\n- Align the Health check summary with the chart's 12 completed weeks: total releases and average releases per week.\n- Show releases this week so far and the latest release as separate tiles.\n- Use the WordPress site's week start and timezone so a partial current week does not lower the 12-week average.\n",
-      "sha256": "ec7d6eb6c4eb9c7c521d93c89f4cbc4927310428ba15b77c704d5ad55e4d5db8"
+      "body": "## AS Update Controller 1.1.2\n\n- Moves the native plugin visibility checkbox to the bottom of each selected collection's Catalog tab.\n- Saves visibility with a separate button and returns to the same tab with confirmation.\n- Keeps the Health check's 12 completed week total, weekly average, current week count and latest release from 1.1.1.\n",
+      "sha256": "a44cfea1a06bb4b98a3b77acf60590b87d95ec385277641c6d3fdf1cd2c6bdc5"
     },
     {
       "id": "as-utm-relay",
