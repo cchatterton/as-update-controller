@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T00:39:51.686824+00:00",
+  "published_at": "2026-12-01T02:53:09.561376+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.1.0",
+      "tag": "v1.1.0",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AS Update Controller 1.0.0\n\n- Replace the previous AlphaSys controller with an AlphaSys-owned fork of TN Update Controller 0.10.9's Collections engine.\n- Publish a separate AS collection registry with the same initial AlphaSys, Techn and Fusion choices. AS Update Controller replaces TN Update Controller as the required controller in this registry.\n- Keep the AS namespace, settings, release feed and package independent. During a short crossover, TN keeps the collection menus and update hooks. AS takes over when TN is deactivated.\n\nExisting 0.9.5 installations can update to 1.0.0 through the AS controller after its catalogue is refreshed. After updating, open Plugins \u2192 Collections and select the releases for the site.\n",
-      "sha256": "8b02ad53a09879164d0bce83602bf62d759a1546ce255d60ae7da8c012c8170a"
+      "body": "## AS Update Controller 1.1.0\n\n- Adds a primary Health check tab with collection release activity, cadence, a 12-week chart and a cautious historical next-release estimate. Check for updates refreshes the published activity snapshot.\n- Adds an update-count badge and the collection declaration on AlphaSys and Techn pages.\n- Adds optional hiding of managed collection plugins from native WordPress plugin lists and update counts. The controller stays visible for recovery.\n- Shows feature names on owned collection cards without repeated TN, Techn, AS or AlphaSys prefixes.\n- Preserves independent AlphaSys catalogue and update state; TN remains unchanged.\n",
+      "sha256": "04e398f2a6f9031b1bf922dfa63b10853d3d05f90b681449c1f31ebe4c982dbb"
     },
     {
       "id": "as-utm-relay",
