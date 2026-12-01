@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T03:29:32.935933+00:00",
+  "published_at": "2026-12-01T03:36:47.825924+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.4",
-      "tag": "v1.1.4",
+      "version": "1.1.5",
+      "tag": "v1.1.5",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AS Update Controller 1.1.4\n\n- Replaces the native plugin visibility checkbox with a Dev/Staging or Production control on Plugins > Collections.\n- Production hides plugins managed by selected collections from native WordPress plugin lists and update counts. Dev/Staging shows them.\n- Preserves the existing visibility choice when upgrading.\n",
-      "sha256": "0210b59ee4b0bc8e416ad68ac0c2e577524d7e666e8fbe8573a8fc29e0578ebc"
+      "body": "## AS Update Controller 1.1.5\n\n- Limits Production native-screen hiding to trusted installed plugins in selected hosted collections.\n- Keeps mirrored and Other plugins visible in native WordPress plugin lists and update counts.\n- Clarifies the Production mode explanation on Plugins > Collections.\n",
+      "sha256": "60f8a556d6167309feb31f22f50890c31ddfd2c78a7f5e25fa089ad3755bb1fa"
     },
     {
       "id": "as-utm-relay",
