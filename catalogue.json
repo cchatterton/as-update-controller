@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T02:53:09.561376+00:00",
+  "published_at": "2026-12-01T03:04:06.441469+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.0",
-      "tag": "v1.1.0",
+      "version": "1.1.1",
+      "tag": "v1.1.1",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AS Update Controller 1.1.0\n\n- Adds a primary Health check tab with collection release activity, cadence, a 12-week chart and a cautious historical next-release estimate. Check for updates refreshes the published activity snapshot.\n- Adds an update-count badge and the collection declaration on AlphaSys and Techn pages.\n- Adds optional hiding of managed collection plugins from native WordPress plugin lists and update counts. The controller stays visible for recovery.\n- Shows feature names on owned collection cards without repeated TN, Techn, AS or AlphaSys prefixes.\n- Preserves independent AlphaSys catalogue and update state; TN remains unchanged.\n",
-      "sha256": "04e398f2a6f9031b1bf922dfa63b10853d3d05f90b681449c1f31ebe4c982dbb"
+      "body": "## AS Update Controller 1.1.1\n\n- Align the Health check summary with the chart's 12 completed weeks: total releases and average releases per week.\n- Show releases this week so far and the latest release as separate tiles.\n- Use the WordPress site's week start and timezone so a partial current week does not lower the 12-week average.\n",
+      "sha256": "ec7d6eb6c4eb9c7c521d93c89f4cbc4927310428ba15b77c704d5ad55e4d5db8"
     },
     {
       "id": "as-utm-relay",
