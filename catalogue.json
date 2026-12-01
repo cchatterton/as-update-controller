@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T03:23:34.839631+00:00",
+  "published_at": "2026-12-01T03:29:32.935933+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.3",
-      "tag": "v1.1.3",
+      "version": "1.1.4",
+      "tag": "v1.1.4",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AS Update Controller 1.1.3\n\n- Restores the native plugin visibility checkbox to the bottom of Plugins > Collections, below the collection table. Save collections applies the setting.\n- Retains the 12 completed week health total and average, this week so far, and latest release from 1.1.1.\n",
-      "sha256": "fc78d04ad3ccf433c77cf7c059a4af57a4f2ed2548b288a925b30ae208db54ad"
+      "body": "## AS Update Controller 1.1.4\n\n- Replaces the native plugin visibility checkbox with a Dev/Staging or Production control on Plugins > Collections.\n- Production hides plugins managed by selected collections from native WordPress plugin lists and update counts. Dev/Staging shows them.\n- Preserves the existing visibility choice when upgrading.\n",
+      "sha256": "0210b59ee4b0bc8e416ad68ac0c2e577524d7e666e8fbe8573a8fc29e0578ebc"
     },
     {
       "id": "as-utm-relay",
