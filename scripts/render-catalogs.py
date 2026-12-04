@@ -17,8 +17,9 @@ def markdown_text(value):
 
 def render(catalog):
     plugins = catalog["plugins"]
+    title = catalog["name"] if catalog["collection"] == "techn" else catalog["name"] + " " + catalog["release"]
     lines = [
-        "# " + markdown_text(catalog["name"] + " " + catalog["release"]),
+        "# " + markdown_text(title),
         "",
         "**Type:** " + catalog["type"].capitalize(),
         "**Status:** " + catalog["status"].replace("_", " ").capitalize(),

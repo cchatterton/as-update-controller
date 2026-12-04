@@ -13,7 +13,7 @@ function asuc_hub_screen(): array {
     $id = substr($page, 0, 5) === 'asuc-' ? substr($page, 5) : '';
     $collections = asuc_selected_collections();
     if (isset($collections[$id])) {
-        return ['id' => $id, 'title' => $collections[$id] . ' Plugins', 'name' => $collections[$id]];
+        return ['id' => $id, 'title' => $id === 'techn' ? $collections[$id] : $collections[$id] . ' Plugins', 'name' => $collections[$id]];
     }
     return [];
 }
@@ -43,11 +43,12 @@ function asuc_hub_render_registry(): void {
     foreach ($catalogs as $id => $catalog) {
         $checked = in_array($id, $selected, true);
         $disabled = !$can_select || ($catalog['status'] === 'archived' && !$checked);
-        echo '<tr><td><input type="checkbox" id="asuc-catalog-' . esc_attr($id) . '" name="catalogs[]" value="' . esc_attr($id) . '"' . checked($checked, true, false) . ($disabled ? ' disabled' : '') . '></td><td><label for="asuc-catalog-' . esc_attr($id) . '"><strong>' . esc_html(asuc_collection_name($catalog['collection'], $catalogs)) . '</strong></label>';
+        $display_name = asuc_catalog_display_name($catalog, $catalogs);
+        echo '<tr><td><input type="checkbox" id="asuc-catalog-' . esc_attr($id) . '" name="catalogs[]" value="' . esc_attr($id) . '"' . checked($checked, true, false) . ($disabled ? ' disabled' : '') . '></td><td><label for="asuc-catalog-' . esc_attr($id) . '"><strong>' . esc_html($display_name) . '</strong></label>';
         if (!empty($catalog['notice'])) { echo '<p class="description">' . esc_html($catalog['notice']) . '</p>'; }
         $listing = 'https://github.com/cchatterton/as-update-controller/blob/main/catalogs/' . rawurlencode($id) . '.md';
         $updated = $catalog['last_updated'] !== '' ? wp_date('j M Y', strtotime($catalog['last_updated'] . ' 12:00 UTC')) : '—';
-        echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html(asuc_collection_name($catalog['collection'], $catalogs) . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
+        echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html($catalog['collection'] === 'techn' ? $display_name : $display_name . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
     }
     echo '</tbody></table></div>';
     $mode = asuc_get('hide_native_plugins', false) ? 'production' : 'development';

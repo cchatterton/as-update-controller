@@ -60,7 +60,7 @@ function asuc_hub_tn_row_meta(array $links, string $file): array {
         $links = array_values(array_filter($links, static function ($link) {
             return !in_array(trim(wp_strip_all_tags((string) $link)), ['Install TN Update Controller', 'Activate TN Update Controller', 'Update TN Update Controller', 'Check for updates'], true);
         }));
-        if (asuc_authorised()) { $links[] = '<a href="' . esc_url(asuc_hub_url('installed', 'asuc-' . $catalog['collection'])) . '">' . esc_html(asuc_collection_name($catalog['collection'])) . ' Plugins</a>'; }
+        if (asuc_authorised()) { $collections = asuc_selected_collections(); $links[] = '<a href="' . esc_url(asuc_hub_url('installed', 'asuc-' . $catalog['collection'])) . '">' . esc_html($collections['techn'] ?? 'Partner Plugins') . '</a>'; }
         return $links;
     } }
     return $links;

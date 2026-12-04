@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.7 - 2026-12-05
+
+- Rename the Techn 25, 26 and 27 collection display labels to Partner 25, 26 and 27 Plugins in the AlphaSys controller.
+- Use the newest selected Partner edition for the grouped submenu and page heading while keeping AlphaSys and Fusion labels unchanged.
+- Keep `techn-*` registry identities, Techn authorship, source feeds and TN controller behaviour unchanged.
+
 ## 1.1.6 - 2026-12-01
 
 - Show elapsed days since last update in the Other Plugins health table instead of a date.

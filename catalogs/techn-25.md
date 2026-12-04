@@ -1,4 +1,4 @@
-# Techn 25
+# Partner 25 Plugins
 
 **Type:** Hosted
 **Status:** Supported

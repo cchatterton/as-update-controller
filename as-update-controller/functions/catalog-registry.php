@@ -37,16 +37,27 @@ function asuc_collection_name(string $collection, array $catalogs = []): string 
     if (!$catalogs) { $catalogs = asuc_catalogs(); }
     foreach ($catalogs as $catalog) {
         if ($catalog['collection'] === $collection) {
-            return preg_replace('/\s+' . preg_quote((string) $catalog['release'], '/') . '$/D', '', $catalog['name']);
+            return preg_replace('/\s+' . preg_quote((string) $catalog['release'], '/') . '(?:\s+Plugins)?$/D', '', $catalog['name']);
         }
     }
     return ucfirst($collection);
 }
 
+function asuc_catalog_display_name(array $catalog, array $catalogs = []): string {
+    return $catalog['collection'] === 'techn' ? $catalog['name'] : asuc_collection_name($catalog['collection'], $catalogs);
+}
+
 function asuc_selected_collections(): array {
-    $catalogs = asuc_catalogs(); $selected = asuc_catalog_selection(); $collections = [];
+    $catalogs = asuc_catalogs(); $selected = asuc_catalog_selection(); $collections = []; $latest_release = [];
     foreach ($catalogs as $id => $catalog) {
-        if (in_array($id, $selected, true)) { $collections[$catalog['collection']] = asuc_collection_name($catalog['collection'], $catalogs); }
+        if (!in_array($id, $selected, true)) { continue; }
+        $collection = $catalog['collection'];
+        if ($collection === 'techn') {
+            if (!isset($latest_release[$collection]) || (int) $catalog['release'] > $latest_release[$collection]) {
+                $latest_release[$collection] = (int) $catalog['release'];
+                $collections[$collection] = asuc_catalog_display_name($catalog, $catalogs);
+            }
+        } else { $collections[$collection] = asuc_collection_name($collection, $catalogs); }
     }
     return $collections;
 }

@@ -1,4 +1,4 @@
-# Techn 27
+# Partner 27 Plugins
 
 **Type:** Hosted
 **Status:** Current

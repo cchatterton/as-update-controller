@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ An AlphaSys-led Collections controller with guided plugin updates.
 
 == Description ==
 
-AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Collections workflow. It publishes its own collection registry and AlphaSys release feed. AlphaSys 26 is selected on new sites; Techn 25, 26 and 27 and Fusion 26 are available. At least one AlphaSys release containing this controller must remain selected.
+AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Collections workflow. It publishes its own collection registry and AlphaSys release feed. AlphaSys 26 is selected on new sites; Partner 25, 26 and 27 Plugins (Techn-authored) and Fusion 26 are available. At least one AlphaSys release containing this controller must remain selected.
 
 Each selected collection has Health check, Updates available and Catalog tabs. An explicit Check for updates reads the AlphaSys registry, release and activity feeds, selected Techn and Fusion feeds, and WordPress's existing plugin update providers. The activity snapshot shows releases across 12 completed weeks, the average per week, this week so far and the latest release; Fusion shows mirror package releases rather than upstream development. Normal page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and ZIP root before installation. New installs remain inactive; updates preserve activation state. Checks are manual only.
 
@@ -37,6 +37,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.7 =
+* Display Techn editions as Partner 25, 26 and 27 Plugins in the AlphaSys Collections list and label the grouped submenu with the newest selected Partner edition. Keep collection IDs and Techn authorship intact.
 
 = 1.1.6 =
 * Show elapsed days since the last update in the Other Plugins health table and omit unavailable next-release forecast messages.
