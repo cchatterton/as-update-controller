@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T03:49:03.157420+00:00",
+  "published_at": "2026-12-04T05:34:33.425291+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -173,14 +173,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.10.5",
-      "tag": "v0.10.5",
+      "version": "0.10.6",
+      "tag": "v0.10.6",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Remove redundant guidance from the CSS Errors screen.",
-      "sha256": "38effbb71397c7f37e0e01e68b541bcc19d3f1659a5b9a79d7b5462016dd4086"
+      "body": "Load admin CSS inside the block editor canvas iframe.",
+      "sha256": "9985750802e0228feb84ded766cee1a4d7ea0e457b386f21775f01f6e16d636d"
     },
     {
       "id": "as-ms-reporting",
