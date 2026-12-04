@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T03:49:03.238297Z",
+  "published_at": "2026-12-04T22:02:46.268988Z",
   "window_days": 365,
   "repositories": {
     "cchatterton/AS-Relevansi": [
@@ -645,6 +645,14 @@
     ],
     "cchatterton/as-local-css": [
       {
+        "tag": "v0.10.7",
+        "published_at": "2026-12-04T06:47:08Z"
+      },
+      {
+        "tag": "v0.10.6",
+        "published_at": "2026-12-04T05:34:20Z"
+      },
+      {
         "tag": "v0.10.5",
         "published_at": "2026-11-20T03:58:56Z"
       },
@@ -1043,6 +1051,10 @@
     ],
     "cchatterton/as-update-controller": [
       {
+        "tag": "v1.1.7",
+        "published_at": "2026-12-04T22:02:38Z"
+      },
+      {
         "tag": "v1.1.6",
         "published_at": "2026-12-01T03:48:55Z"
       },
@@ -1262,6 +1274,14 @@
       }
     ],
     "cchatterton/fusion-controller": [
+      {
+        "tag": "mirror-wordfence-v9.2.0",
+        "published_at": "2026-12-03T00:39:30Z"
+      },
+      {
+        "tag": "mirror-wp-crontrol-v2.0.1",
+        "published_at": "2026-12-01T19:30:00Z"
+      },
       {
         "tag": "mirror-query-monitor-v4.1.2",
         "published_at": "2026-11-27T10:58:32Z"

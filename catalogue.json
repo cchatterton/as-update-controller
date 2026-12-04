@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-04T06:47:18.539276+00:00",
+  "published_at": "2026-12-04T22:02:46.189353+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.6",
-      "tag": "v1.1.6",
+      "version": "1.1.7",
+      "tag": "v1.1.7",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AS Update Controller 1.1.6\n\n- Shows days since last update rather than a date in the Other Plugins health table.\n- Omits unavailable next-release messages and the forecast disclaimer. A historical next-release window appears only when recent timing supports one.\n",
-      "sha256": "f254b12684ad1bac61469f5c0a22f293e7f376718db3a552171c77e639b739c1"
+      "body": "## AS Update Controller 1.1.7\n\n- Displays Techn 25, 26 and 27 collections as Partner 25, 26 and 27 Plugins in the AlphaSys controller.\n- Uses the newest selected Partner edition for the grouped Plugins submenu and page heading.\n- Keeps AlphaSys and Fusion labels, Techn authorship, collection IDs, source feeds and TN controller behaviour unchanged.\n",
+      "sha256": "fc00b1624f659c80d1c583892d3877987aa350264f4ed786cfe16afb6b999c89"
     },
     {
       "id": "as-utm-relay",
