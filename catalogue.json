@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:11:58.109453+00:00",
+  "published_at": "2026-12-05T01:16:04.518666+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -173,14 +173,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.11.1",
-      "tag": "v0.11.1",
+      "version": "0.11.2",
+      "tag": "v0.11.2",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Rename the WordPress admin menu to Local Code.",
-      "sha256": "61b20aa184b0c7ad1e64b13252dd53d2c393faad73a35b989e7941ac4febade2"
+      "body": "Rename CSS Quality and add severity counts and rule help.",
+      "sha256": "d4f26da0454fc0c5b5f814c0cec56013c51362ac4fdbb46833b8b1b17785246b"
     },
     {
       "id": "as-ms-reporting",
