@@ -10,7 +10,7 @@ At the bottom of **Plugins → Collections**, below the collection table, a two-
 
 ## Independence and crossover
 
-Fusion 27 contains the general mirror plugins; Premium 27 and GF Addon 27 contain the specified premium and Gravity Forms add-ons. Existing Fusion 26 selections map to Fusion 27. The current Fusion mirror index does not publish packages for the ten Premium and GF Addon plugins, so updates for those installed plugins depend on their native vendor providers until mirror releases are published.
+Fusion 27 contains the general mirror plugins, including All in One SEO, Index WP MySQL For Speed, Site Kit by Google, WP-Optimize and Yoast Duplicate Post. Premium 27 contains the selected premium plugins, Font Awesome and WP All Import; GF Addon 27 contains the selected Gravity Forms add-ons. Existing Fusion 26 selections map to Fusion 27. The current Fusion mirror index does not publish packages for the ten vendor plugins in Premium and GF Addon, so updates for those installed plugins depend on their native vendor providers until mirror releases are published. The six new WordPress.org entries also use native WordPress installation and updates until mirror packages are published.
 
 The AS registry and feed are published from this repository. They may diverge from TN's registry over time. Its `asuc_` functions and options remain separate from TN's `tnuc_` functions and options. Verified repository rows use the compatible shared `github-cchatterton` table and writer lock.
 

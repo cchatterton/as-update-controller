@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.9
+Stable tag: 1.1.10
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ Each selected collection has Collection Health, Updates available and Plugins ta
 
 The Dev/Staging and Production control at the bottom of Plugins > Collections sets whether hosted plugins in selected collections appear in native WordPress plugin lists and update counts. Production hides hosted plugins; Dev/Staging shows them. Mirrored and Other plugins remain visible in both modes. Save collections applies the choice. The controller remains visible for recovery. This presentation option does not uninstall plugins or stop collection updates.
 
-Fusion 27 contains the remaining general mirrors. Premium 27 and GF Addon 27 each contain five mirrors. Existing Fusion 26 selections map to Fusion 27. The current mirror index does not yet publish packages for the ten Premium and GF Addon plugins, so installed vendor plugins use their native update providers where available.
+Fusion 27 contains 18 general mirrors, including the five added WordPress.org plugins. Premium 27 contains seven mirrors, including Font Awesome and WP All Import, and GF Addon 27 contains five. Existing Fusion 26 selections map to Fusion 27. The current mirror index does not yet publish packages for the ten vendor plugins in Premium and GF Addon, so those installed plugins use their native update providers where available. The six new WordPress.org entries use native WordPress installation and updates until mirror packages are published.
 
 On a short crossover with both controllers active, TN retains the collection menus and update hooks. AS does not add duplicate screens or update projections. When TN is deactivated, AS takes over with its own saved collection selection. The controllers have separate state and published registries.
 
@@ -39,6 +39,10 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.10 =
+* Move the collection name and selected release beneath the installed and updates count in the banner, using the same text styling. Remove the visible heading above the banner.
+* Use a raised inner button for the selected Dev/Staging or Production mode. Move Font Awesome and WP All Import into Premium 27, and add five WordPress.org plugins to Fusion 27.
 
 = 1.1.9 =
 * Rename the collection tabs to Collection Health and Plugins for clearer navigation.

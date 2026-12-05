@@ -52,11 +52,11 @@ function asuc_hub_render_registry(): void {
     }
     echo '</tbody></table></div>';
     $mode = asuc_get('hide_native_plugins', false) ? 'production' : 'development';
-    echo '<fieldset class="asuc-mode-setting"><legend>Native WordPress plugin screens</legend><p class="asuc-mode-current">Saved mode: <strong>' . esc_html($mode === 'production' ? 'Production' : 'Dev/Staging') . '</strong></p><div class="asuc-mode-options">';
+    echo '<fieldset class="asuc-mode-setting"><legend>Native WordPress plugin screens</legend><div class="asuc-mode-options">';
     foreach (['development' => 'Dev/Staging', 'production' => 'Production'] as $value => $label) {
         echo '<label><input type="radio" name="visibility_mode" value="' . esc_attr($value) . '"' . checked($mode, $value, false) . ($can_select ? '' : ' disabled') . '><span>' . esc_html($label) . '</span></label>';
     }
-    echo '</div><p class="description"><strong>In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.</strong></p></fieldset>';
+    echo '</div><p class="asuc-mode-current">Saved mode: <strong>' . esc_html($mode === 'production' ? 'Production' : 'Dev/Staging') . '</strong></p><p class="description"><strong>In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.</strong></p></fieldset>';
     if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
     echo '</form><p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
 }
@@ -87,7 +87,7 @@ function asuc_hub_render_admin(): void {
     $count = count(array_filter($items, static function ($item) { return !empty($item['match']); }));
     $checked = (int) asuc_get('hub_checked_at', 0);
     $batch = asuc_hub_batch();
-    echo '<div class="wrap asuc-wrap"><h1>' . esc_html($screen['name']) . '</h1><div id="asuc-view">';
+    echo '<div class="wrap asuc-wrap"><h1 class="screen-reader-text">' . esc_html($screen['name']) . '</h1><div id="asuc-view">';
     $notice = get_transient('asuc_notice_' . get_current_user_id());
     if (is_array($notice)) {
         delete_transient('asuc_notice_' . get_current_user_id());
@@ -96,7 +96,10 @@ function asuc_hub_render_admin(): void {
     $declaration = in_array($screen['id'], ['alphasys', 'techn'], true);
     $header_title = $declaration ? 'Built in the open. Maintained with care.' : 'Selected plugins. Simple updates.';
     $header_copy = $declaration ? 'Plugins in this collection are designed, developed and maintained by AlphaSys and its partners. They are open source and may be copied, cloned or forked under their respective licences. Each includes release notes and documentation covering its use, functions and features.' : (in_array($screen['id'], ['fusion', 'premium', 'gf-addon'], true) ? 'Manage mirrored packages from their respective publishers. Availability and licensing vary by plugin.' : 'Manage installed plugins outside your selected collections.');
-    echo '<header class="asuc-header"><h2>' . esc_html($header_title) . '</h2><p>' . esc_html($header_copy) . '</p><div class="asuc-header-bottom"><span>' . esc_html($count) . ' installed · ' . esc_html(count($available)) . ' updates available</span><button type="button" class="button asuc-primary" data-check>Check for updates</button></div></header>';
+    $releases = array_unique(array_map(static function ($catalog) { return (int) $catalog['release']; }, asuc_selected_catalogs($screen['id'])));
+    rsort($releases, SORT_NUMERIC);
+    $collection_label = $screen['name'] . ($releases ? ' · ' . (count($releases) === 1 ? 'Release ' : 'Releases ') . implode(', ', $releases) : '');
+    echo '<header class="asuc-header"><h2>' . esc_html($header_title) . '</h2><p>' . esc_html($header_copy) . '</p><div class="asuc-header-bottom"><div class="asuc-header-summary"><div>' . esc_html($count) . ' installed · ' . esc_html(count($available)) . ' updates available</div><div>' . esc_html($collection_label) . '</div></div><button type="button" class="button asuc-primary" data-check>Check for updates</button></div></header>';
     $errors = (array) asuc_get('hub_check_errors');
     echo '<div class="asuc-status"><span>' . ($checked ? 'Last checked ' . esc_html(wp_date('j M Y, H:i', $checked)) : 'Never checked. Check for updates to load current releases.') . ($errors ? ' · Some sources could not be checked.' : '') . '</span></div>';
     echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr($screen['title']) . '">';

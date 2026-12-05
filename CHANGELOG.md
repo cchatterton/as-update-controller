@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.10 - 2026-12-05
+
+- Move the collection name and selected release below the installed and updates count in the banner, at the same text size and weight.
+- Remove the visible page heading above the banner while retaining an accessible heading for screen readers.
+- Restyle the mode selector as a segmented control with a raised selected button and move the saved-mode caption below it.
+- Move Font Awesome from Fusion 27 to Premium 27.
+- Add All in One SEO, Index WP MySQL For Speed, Site Kit by Google, WP-Optimize and Yoast Duplicate Post to Fusion 27; add WP All Import to Premium 27. These use native WordPress installation and updates until mirror packages are available.
+
 ## 1.1.9 - 2026-12-05
 
 - Rename the collection Health check and Catalog tabs to Collection Health and Plugins. Their contents and URLs remain the same.

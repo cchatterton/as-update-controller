@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 6,
   "catalogs": [
     {
       "id": "techn-27",
@@ -1064,6 +1064,16 @@
           "native_source": "wordpress.org"
         },
         {
+          "id": "all-in-one-seo-pack",
+          "name": "All in One SEO",
+          "description": "Manage SEO metadata, sitemaps and search appearance.",
+          "role": "SEO",
+          "slug": "all-in-one-seo-pack",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "wordpress.org"
+        },
+        {
           "id": "cms-tree-page-view",
           "name": "CMS Tree Page View",
           "description": "Browse and reorganise pages in a drag-and-drop tree.",
@@ -1088,13 +1098,11 @@
           "native_source": "wordpress.org"
         },
         {
-          "id": "font-awesome",
-          "name": "Font Awesome",
-          "description": "Add Font Awesome icons to pages, menus and other site content.",
-          "role": "Icons",
-          "slug": "font-awesome",
-          "requires": "5.8",
-          "requires_php": "7.4",
+          "id": "index-wp-mysql-for-speed",
+          "name": "Index WP MySQL For Speed",
+          "description": "Improve WordPress database query performance with additional indexes.",
+          "role": "Database indexing",
+          "slug": "index-wp-mysql-for-speed",
           "source": "mirror",
           "fallback": "native",
           "native_source": "wordpress.org"
@@ -1131,6 +1139,16 @@
           "slug": "search-regex",
           "requires": "6.6",
           "requires_php": "7.4",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "wordpress.org"
+        },
+        {
+          "id": "google-site-kit",
+          "name": "Site Kit by Google",
+          "description": "View Google site metrics and connect supported Google services.",
+          "role": "Site analytics",
+          "slug": "google-site-kit",
           "source": "mirror",
           "fallback": "native",
           "native_source": "wordpress.org"
@@ -1205,6 +1223,16 @@
           "native_source": "vendor"
         },
         {
+          "id": "wp-optimize",
+          "name": "WP-Optimize - Clean, Compress, Cache",
+          "description": "Clean the database, compress images and cache pages.",
+          "role": "Performance",
+          "slug": "wp-optimize",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "wordpress.org"
+        },
+        {
           "id": "wpide",
           "name": "WPIDE - File Manager & Code Editor",
           "description": "Browse and edit WordPress files in the admin interface.",
@@ -1212,6 +1240,16 @@
           "slug": "wpide",
           "requires": "5.9",
           "requires_php": "7.4.0",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "wordpress.org"
+        },
+        {
+          "id": "duplicate-post",
+          "name": "Yoast Duplicate Post",
+          "description": "Clone posts and pages for editing or reuse.",
+          "role": "Content cloning",
+          "slug": "duplicate-post",
           "source": "mirror",
           "fallback": "native",
           "native_source": "wordpress.org"
@@ -1248,6 +1286,18 @@
           "native_source": "vendor"
         },
         {
+          "id": "font-awesome",
+          "name": "Font Awesome",
+          "description": "Add Font Awesome icons to pages, menus and other site content.",
+          "role": "Icons",
+          "slug": "font-awesome",
+          "requires": "5.8",
+          "requires_php": "7.4",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "wordpress.org"
+        },
+        {
           "id": "gravityforms",
           "name": "Gravity Forms",
           "description": "Create forms and manage submissions.",
@@ -1273,6 +1323,16 @@
           "source": "mirror",
           "fallback": "native",
           "native_source": "vendor"
+        },
+        {
+          "id": "wp-all-import",
+          "name": "WP All Import",
+          "description": "Import content from CSV, XML and other supported files.",
+          "role": "Data import",
+          "slug": "wp-all-import",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "wordpress.org"
         }
       ],
       "last_updated": "2026-12-05"
