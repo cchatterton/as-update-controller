@@ -227,6 +227,10 @@
     "beta": false,
     "reason": "Audited legacy compatibility and/or reviewed readiness override."
   },
+  "wfc-protect": {
+    "beta": false,
+    "reason": "Reviewed readiness: stable as of v0.1.1."
+  },
   "wfc-cart": {
     "id": "wfc-cart",
     "owner": "cchatterton",

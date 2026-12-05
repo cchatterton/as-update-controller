@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:37:14.905396+00:00",
+  "published_at": "2026-12-05T01:37:36.479328+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -507,7 +507,7 @@
       "author": "AlphaSys",
       "name": "WFC Protect",
       "description": "Configure and inspect Stream-based rules intended for Wordfence protection.",
-      "beta": true,
+      "beta": false,
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
@@ -517,7 +517,7 @@
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 0,
-      "body": "- Initial GitHub release of the existing installed plugin.\n- Preserve the installed WFC Protect settings screen. Automatic blocking is not yet implemented in this package.\n- Set AlphaSys author metadata and prepare the package for the AlphaSys controller catalogue.\n\nReadiness: Beta. Feature code has not yet been migrated to the current plugin standards.\n",
+      "body": "- Initial GitHub release of the existing installed plugin.\n- Preserve the installed WFC Protect settings screen. Automatic blocking is not yet implemented in this package.\n- Set AlphaSys author metadata and prepare the package for the AlphaSys controller catalogue.\n",
       "sha256": "a9d106c7fed11110c596843ba76432127c343a28d96916ea480f38246a651cbc"
     },
     {

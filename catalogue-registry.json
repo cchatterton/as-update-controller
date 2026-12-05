@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 6,
+  "revision": 7,
   "catalogs": [
     {
       "id": "techn-27",
@@ -191,7 +191,7 @@
           "slug": "tn-post-families",
           "asset": "tn-post-families.zip",
           "author": "Techn",
-          "beta": true,
+          "beta": false,
           "source": "github"
         },
         {
@@ -273,7 +273,7 @@
           "source": "github"
         }
       ],
-      "last_updated": "2026-11-22"
+      "last_updated": "2026-12-05"
     },
     {
       "id": "techn-26",
@@ -503,7 +503,7 @@
           "slug": "tn-post-families",
           "asset": "tn-post-families.zip",
           "author": "Techn",
-          "beta": true,
+          "beta": false,
           "source": "github"
         },
         {
@@ -598,7 +598,7 @@
           "source": "github"
         }
       ],
-      "last_updated": "2026-11-15"
+      "last_updated": "2026-12-05"
     },
     {
       "id": "techn-25",
@@ -685,7 +685,7 @@
           "slug": "tn-post-families",
           "asset": "tn-post-families.zip",
           "author": "Techn",
-          "beta": true,
+          "beta": false,
           "source": "github"
         },
         {
@@ -702,7 +702,280 @@
           "source": "github"
         }
       ],
-      "last_updated": "2026-11-15"
+      "last_updated": "2026-12-05"
+    },
+    {
+      "id": "alphasys-27",
+      "type": "hosted",
+      "collection": "alphasys",
+      "release": "27",
+      "year": "27",
+      "name": "AlphaSys",
+      "status": "current",
+      "notice": "",
+      "plugins": [
+        {
+          "id": "admin-notices",
+          "name": "Admin Notices",
+          "description": "Create simple admin notices using a post type and classic editor. Target all users, roles, or specific users.",
+          "owner": "cchatterton",
+          "repo": "admin-notices",
+          "file": "admin-notices/admin-notices.php",
+          "slug": "admin-notices",
+          "asset": "admin-notices.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "alphasys-gravity-forms-json-field",
+          "name": "AlphaSys Gravity Forms JSON Field",
+          "description": "Dynamically adds and populates a Gravity Forms JSON hidden field before submission feeds run.",
+          "owner": "cchatterton",
+          "repo": "alphasys-gravity-forms-json-field",
+          "file": "alphasys-gravity-forms-json-field/alphasys-gravity-forms-json-field.php",
+          "slug": "alphasys-gravity-forms-json-field",
+          "asset": "alphasys-gravity-forms-json-field.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "as-atomic-content",
+          "name": "AS Atomic Content",
+          "description": "ACF cards and rows with WordPress-native patterns under one Atoms menu.",
+          "owner": "cchatterton",
+          "repo": "as-atomic-content",
+          "file": "as-atomic-content/as-atomic-content.php",
+          "slug": "as-atomic-content",
+          "asset": "as-atomic-content.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "as-content-stream",
+          "name": "Content Stream",
+          "description": "Network content stream queue and WPML capability discovery for AlphaSys multisite networks.",
+          "owner": "cchatterton",
+          "repo": "as-content-stream",
+          "file": "as-content-stream/as-content-stream.php",
+          "slug": "as-content-stream",
+          "asset": "as-content-stream.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        },
+        {
+          "id": "as-gated-content",
+          "name": "AS Gated Content",
+          "description": "Reusable gated content overlays powered by ACF Pro and Gravity Forms.",
+          "owner": "cchatterton",
+          "repo": "as-gated-content",
+          "file": "as-gated-content/as-gated-content.php",
+          "slug": "as-gated-content",
+          "asset": "as-gated-content.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "as-image-governance",
+          "name": "Image Governance",
+          "description": "Records image source, authority, usage, attribution, and lightweight collections.",
+          "owner": "cchatterton",
+          "repo": "as-image-governance",
+          "file": "as-image-governance/as-image-governance.php",
+          "slug": "as-image-governance",
+          "asset": "as-image-governance.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "as-local-css",
+          "name": "AS Local CSS",
+          "description": "Compatible AlphaSys-maintained release of Simple Custom CSS and JS for adding local CSS, JavaScript, and HTML snippets.",
+          "owner": "cchatterton",
+          "repo": "as-local-css",
+          "file": "as-local-css/as-local-css.php",
+          "slug": "as-local-css",
+          "asset": "as-local-css.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        },
+        {
+          "id": "as-qs-gf-relay",
+          "name": "AS QS GF Relay",
+          "description": "Captures selected request attributes and populates Gravity Forms fields from first or latest values.",
+          "owner": "cchatterton",
+          "repo": "as-qs-gf-relay",
+          "file": "as-qs-gf-relay/as-qs-gf-relay.php",
+          "slug": "as-qs-gf-relay",
+          "asset": "as-qs-gf-relay.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "AS-Relevansi",
+          "name": "Relevanssi Extended",
+          "description": "Extends Relevanssi with a reusable search block, optional AI semantic expansion, a site topic map, search companion, and AI telemetry.",
+          "owner": "cchatterton",
+          "repo": "AS-Relevansi",
+          "file": "as-relevansi/as-relevansi.php",
+          "slug": "as-relevansi",
+          "asset": "as-relevansi.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "as-smtp2go-monitor",
+          "name": "AS SMTP2GO Monitor",
+          "description": "Pauses SMTP2GO mail after a sending failure and safely queues mail for manual recovery.",
+          "owner": "cchatterton",
+          "repo": "as-smtp2go-monitor",
+          "file": "as-smtp2go-monitor/as-smtp2go-monitor.php",
+          "slug": "as-smtp2go-monitor",
+          "asset": "as-smtp2go-monitor.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "as-update-controller",
+          "owner": "cchatterton",
+          "repo": "as-update-controller",
+          "file": "as-update-controller/as-update-controller.php",
+          "slug": "as-update-controller",
+          "asset": "as-update-controller.zip",
+          "author": "AlphaSys",
+          "name": "AS Update Controller",
+          "description": "One catalogue, manual update checks and guided updates for AlphaSys plugins.",
+          "source": "github",
+          "role": "Update coordinator for AlphaSys plugins and collections"
+        },
+        {
+          "id": "as-utm-relay",
+          "name": "AS UTM Relay",
+          "description": "Maintains a first-party JSON cookie of UTM touchpoints over time.",
+          "owner": "cchatterton",
+          "repo": "as-utm-relay",
+          "file": "as-utm-relay/as-utm-relay.php",
+          "slug": "as-utm-relay",
+          "asset": "as-utm-relay.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "gf-sf-webhook",
+          "name": "GF SF Webhook",
+          "description": "Sends mapped Gravity Forms submissions to a configured Salesforce webhook.",
+          "owner": "cchatterton",
+          "repo": "gf-sf-webhook",
+          "file": "gf-sf-webhook/gf-sf-webhook.php",
+          "slug": "gf-sf-webhook",
+          "asset": "gf-sf-webhook.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        },
+        {
+          "id": "gravity-forms-data-retention-policy",
+          "name": "Gravity Forms Data Retention Policy",
+          "description": "Enforces a site-wide maximum retention policy across Gravity Forms entries.",
+          "owner": "cchatterton",
+          "repo": "gravity-forms-data-retention-policy",
+          "file": "gravity-forms-data-retention-policy/gravity-forms-data-retention-policy.php",
+          "slug": "gravity-forms-data-retention-policy",
+          "asset": "gravity-forms-data-retention-policy.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        },
+        {
+          "id": "raiven-connector",
+          "name": "rAIven Connector",
+          "description": "Adds rAIven as an AlphaSys AI connector and provides a live admin test console.",
+          "owner": "cchatterton",
+          "repo": "raiven-connector",
+          "file": "raiven-connector/raiven-connector.php",
+          "slug": "raiven-connector",
+          "asset": "raiven-connector.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        },
+        {
+          "id": "web-force-connect-27",
+          "name": "AlphaSys Web Force Connect 27",
+          "description": "Moves opaque text between durable Salesforce and WordPress stations.",
+          "owner": "cchatterton",
+          "repo": "web-force-connect-27",
+          "file": "alphasys-web-force-connect-27/alphasys-web-force-connect-27.php",
+          "slug": "alphasys-web-force-connect-27",
+          "asset": "alphasys-web-force-connect-27.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "wfc-cart",
+          "name": "WFC Cart",
+          "description": "Gravity Forms donation, cart, Stripe payment and configurable CRM transaction orchestration.",
+          "owner": "cchatterton",
+          "repo": "wfc-cart",
+          "file": "wfc-cart/wfc-cart.php",
+          "slug": "wfc-cart",
+          "asset": "wfc-cart.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "wfc-protect",
+          "name": "WFC Protect",
+          "description": "Configure and inspect Stream-based rules intended for Wordfence protection.",
+          "owner": "cchatterton",
+          "repo": "wfc-protect",
+          "file": "wfc-protect/wfc-protect.php",
+          "slug": "wfc-protect",
+          "asset": "wfc-protect.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        },
+        {
+          "id": "wiki-links",
+          "name": "Wiki Links",
+          "description": "Create ACF-powered wiki links.",
+          "owner": "cchatterton",
+          "repo": "wiki-links",
+          "file": "wiki-links/wiki-links.php",
+          "slug": "wiki-links",
+          "asset": "wiki-links.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
+          "id": "wp-pattern-import",
+          "name": "WP Pattern Import",
+          "description": "Imports repeated HTML patterns from approved source pages into WordPress posts using saved scraping recipes.",
+          "owner": "cchatterton",
+          "repo": "wp-pattern-import",
+          "file": "wp-pattern-import/wp-pattern-import.php",
+          "slug": "wp-pattern-import",
+          "asset": "wp-pattern-import.zip",
+          "author": "AlphaSys",
+          "beta": false,
+          "source": "github"
+        }
+      ],
+      "last_updated": "2026-12-05"
     },
     {
       "id": "alphasys-26",
@@ -711,7 +984,7 @@
       "release": "26",
       "year": "26",
       "name": "AlphaSys",
-      "status": "current",
+      "status": "supported",
       "notice": "",
       "plugins": [
         {

@@ -23,7 +23,11 @@ $techn = json_decode((string) file_get_contents($techn_repo . '/catalogue.json')
 $fusion = json_decode((string) file_get_contents($root . '/tests/fixtures/fusion-index-v3.json'), true);
 $activity = json_decode((string) file_get_contents($root . '/collection-activity.json'), true);
 $validated = asuc_catalog_registry_validate($registry);
-fork_assert(!is_wp_error($validated) && count($validated['catalogs']) === 7, 'independent AlphaSys registry has seven valid collection releases');
+fork_assert(!is_wp_error($validated) && count($validated['catalogs']) === 8, 'independent AlphaSys registry has eight valid collection releases');
+fork_assert($validated['catalogs']['alphasys-27']['status'] === 'current' && $validated['catalogs']['alphasys-26']['status'] === 'supported', 'AlphaSys 27 is current and AlphaSys 26 remains supported');
+foreach (['as-ms-reporting', 'as-transcript-themes', 'as-shopify-catalog-link', 'as-qs-relay', 'fsanz-undeclared-allergen-json'] as $removed_id) {
+    fork_assert(isset($validated['catalogs']['alphasys-26']['plugins'][$removed_id]) && !isset($validated['catalogs']['alphasys-27']['plugins'][$removed_id]), 'AlphaSys 27 omits ' . $removed_id . ' while AlphaSys 26 retains it');
+}
 fork_assert($validated['catalogs']['techn-27']['name'] === 'Partner' && $validated['catalogs']['techn-26']['name'] === 'Partner' && $validated['catalogs']['techn-25']['name'] === 'Partner', 'Techn editions share the Partner collection name in the AlphaSys registry');
 fork_assert($validated['catalogs']['alphasys-26']['name'] === 'AlphaSys' && $validated['catalogs']['fusion-27']['name'] === 'Fusion', 'AlphaSys and Fusion collection names stay unchanged');
 $premium_ids = ['admin-columns-pro', 'advanced-custom-fields-pro', 'font-awesome', 'gravityforms', 'independent-analytics-pro', 'relevanssi-premium', 'wp-all-import'];

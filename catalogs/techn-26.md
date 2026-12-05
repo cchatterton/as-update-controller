@@ -2,7 +2,7 @@
 
 **Type:** Hosted
 **Status:** Supported
-**Last updated:** 2026-11-15
+**Last updated:** 2026-12-05
 **Plugins:** 24
 
 - **TN Exploitation Audit** (Beta) — Admin-only audit tools for detecting exposure to CMS exploitation indicators and collecting safe local evidence.
@@ -21,7 +21,7 @@
 - **TN LOV** (Beta) — Manage reusable, optionally grouped values with native WordPress tools and optional WPML language support.
 - **TN Pallet** — Manage a named colour palette and generated utility CSS from WordPress admin.
 - **TN Performance Advisor** (Beta) — Turns a sanitised Query Monitor capture into a prioritised performance action plan using the WordPress AI Client.
-- **TN Post Families** (Beta) — Navigate parent, child and sibling posts in the WordPress editor.
+- **TN Post Families** — Navigate parent, child and sibling posts in the WordPress editor.
 - **TN QR Codes** — Adds QR codes to public post types and allows tracked QR code downloads.
 - **TN Sentinel** (Beta) — Protects WordPress plugin administration using a paired owner and authenticator approval.
 - **TN Sticky Posts** (Beta) — Centrally manages announcement content for native WordPress sticky posts.
