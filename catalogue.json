@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:54:30.979606+00:00",
+  "published_at": "2026-12-05T02:22:04.099249+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.3.5",
-      "tag": "v0.3.5",
+      "version": "0.3.6",
+      "tag": "v0.3.6",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Adds an on-demand Where this Card is used meta box to Card editing. The scan finds saved AlphaBlock and AlphaCard references in editable posts, Rows, and Patterns, including nested blocks and legacy AlphaCard data. AlphaBlock List mode is excluded. Direct PHP calls and downstream placements of shared sources are outside the block scan.",
-      "sha256": "fa85bb3bb4c2fe356c46ed4165c0aa5382dd82353f1202324eb65fd8196a7430"
+      "body": "Card usage scan results and their completion time are saved as Card post meta. The editor reloads saved results and shows the last scanned date and time. Interrupted scans preserve the previous snapshot.",
+      "sha256": "51f26144b67ee2236b92de181616d4e26e0628c4e9d3a51d4e509fc98cb1c589"
     },
     {
       "id": "as-content-stream",
