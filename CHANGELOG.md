@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.13 - 2026-12-05
+
+- Hide Installed Plugins, Add Plugin and Plugin File Editor from the Plugins submenu in Production mode. Restore those links in Dev/Staging mode.
+- Add direct native Installed Plugins and Add Plugins links below every Updates available tab.
+- Add a separate Check for updates button after Save collections on the Collections page; it checks all saved selected collections in one click.
+- Remove the redundant saved-mode label from the segmented control.
+
 ## 1.1.12 - 2026-12-05
 
 - Add numbered red update badges to collection submenus, using the same available update counts as their Updates available tabs.

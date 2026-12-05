@@ -23,11 +23,16 @@ function asuc_finalize_plugin_menus(): void {
     foreach (['fusion-plugins', 'tn-other-plugins'] as $slug) { remove_submenu_page('plugins.php', $slug); }
     global $submenu;
     if (empty($submenu['plugins.php'])) { return; }
+    $hide_native = asuc_get('hide_native_plugins', false);
+    $native_slugs = ['plugins.php', 'plugin-install.php', 'plugin-editor.php'];
     $last = [];
     foreach (asuc_selected_collections() as $collection => $name) { $last[] = 'asuc-' . $collection; }
     $last[] = 'asuc-other'; $last[] = 'asuc';
     $items = $submenu['plugins.php']; $submenu['plugins.php'] = [];
-    foreach ($items as $item) { if (!in_array((string) ($item[2] ?? ''), $last, true)) { $submenu['plugins.php'][] = $item; } }
+    foreach ($items as $item) {
+        $slug = (string) ($item[2] ?? '');
+        if (!in_array($slug, $last, true) && (!$hide_native || !in_array($slug, $native_slugs, true))) { $submenu['plugins.php'][] = $item; }
+    }
     foreach ($last as $slug) { foreach ($items as $item) { if (($item[2] ?? '') === $slug) { $submenu['plugins.php'][] = $item; break; } } }
 }
 function asuc_disable_legacy_plugin_menu_order(): void {

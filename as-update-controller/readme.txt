@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +16,7 @@ AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Colle
 
 Each selected collection has Collection Health, Updates available and Plugins tabs. An explicit Check for updates reads the AlphaSys registry, release and activity feeds, selected Techn and Fusion feeds, and WordPress's existing plugin update providers. The activity snapshot shows releases across 12 completed weeks, the average per week, this week so far and the latest release; Fusion shows mirror package releases rather than upstream development. Normal page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and ZIP root before installation. New installs remain inactive; updates preserve activation state. Checks are manual only.
 
-The Dev/Staging and Production control at the bottom of Plugins > Collections sets whether hosted plugins in selected collections appear in native WordPress plugin lists and update counts. Production hides hosted plugins; Dev/Staging shows them. Mirrored and Other plugins remain visible in both modes. Save collections applies the choice. The controller remains visible for recovery. This presentation option does not uninstall plugins or stop collection updates.
+The Dev/Staging and Production control at the bottom of Plugins > Collections sets whether hosted plugins in selected collections appear in native WordPress plugin lists and update counts. Production hides hosted plugins and the Installed Plugins, Add Plugin and Plugin File Editor submenu links; Dev/Staging shows them. Mirrored and Other plugins remain visible in both modes. Save collections applies the choice. A separate Check for updates button below it checks all saved selected collections. Every Updates available tab ends with direct links to the native Installed Plugins and Add Plugins pages. The controller remains visible for recovery. This presentation option does not uninstall plugins or stop collection updates.
 
 Fusion 27 contains 18 general mirrors, including the five added WordPress.org plugins. Premium 27 contains seven mirrors, including Font Awesome and WP All Import, and GF Addon 27 contains five. Existing Fusion 26 selections map to Fusion 27. The current mirror index does not yet publish packages for the ten vendor plugins in Premium and GF Addon, so those installed plugins use their native update providers where available. The six new WordPress.org entries use native WordPress installation and updates until mirror packages are published.
 
@@ -39,6 +39,12 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.13 =
+* Hide the three native Installed Plugins, Add Plugin and Plugin File Editor submenu links in Production mode. Restore them in Dev/Staging.
+* Add direct native Installed Plugins and Add Plugins links below every Updates available tab.
+* Add a separate Check for updates button after Save collections to check all saved selected collections in one click.
+* Remove the redundant saved-mode label from the segmented control.
 
 = 1.1.12 =
 * Show each collection's available update count as a red badge in its Plugins submenu, and refresh submenu counts after checks and updates.

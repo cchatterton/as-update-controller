@@ -79,6 +79,12 @@ try {
     fork_assert(array_slice($menu_slugs, -7) === ['asuc-alphasys', 'asuc-techn', 'asuc-fusion', 'asuc-premium', 'asuc-gf-addon', 'asuc-other', 'asuc'], 'AlphaSys owns its selected collection menus and Collections page');
     $menu_labels = array_column($submenu['plugins.php'] ?? [], 0, 2);
     fork_assert(($menu_labels['asuc-techn'] ?? '') === 'Partner Plugins' && ($menu_labels['asuc-alphasys'] ?? '') === 'AlphaSys Plugins' && ($menu_labels['asuc-fusion'] ?? '') === 'Fusion Plugins' && ($menu_labels['asuc-premium'] ?? '') === 'Premium Plugins' && ($menu_labels['asuc-gf-addon'] ?? '') === 'GF Addon Plugins', 'submenus show each collection name once');
+    $native_menu = [['Installed Plugins', 'activate_plugins', 'plugins.php'], ['Add Plugin', 'install_plugins', 'plugin-install.php'], ['Plugin File Editor', 'edit_plugins', 'plugin-editor.php']];
+    asuc_put('hide_native_plugins', false);
+    $submenu['plugins.php'] = array_merge($native_menu, $submenu['plugins.php']);
+    asuc_finalize_plugin_menus();
+    $development_slugs = array_column($submenu['plugins.php'], 2);
+    fork_assert(!array_diff(['plugins.php', 'plugin-install.php', 'plugin-editor.php'], $development_slugs), 'Dev/Staging keeps all three native Plugins menu links');
     $_GET['page'] = 'asuc-techn'; $_GET['tab'] = 'health';
     ob_start(); asuc_hub_render_admin(); $partner_html = ob_get_clean();
     fork_assert(strpos($partner_html, '<h1 class="screen-reader-text">Partner</h1>') !== false && strpos($partner_html, '<div>Partner · Release 27</div>') !== false && strpos($partner_html, '<h1>Partner</h1>') === false, 'Partner name and release sit below the count without a visible heading');
@@ -102,11 +108,19 @@ try {
     fork_assert(strpos($catalog_html, 'name="visibility_mode"') === false, 'collection Plugins tab has no duplicate visibility setting');
     fork_assert(strpos($catalog_html, '>Plugins</a>') !== false && strpos($catalog_html, '>Catalog</a>') === false, 'collection tab is labelled Plugins');
     fork_assert(strpos($catalog_html, '>Collection Health</a>') !== false && strpos($catalog_html, '>Health check</a>') === false, 'first collection tab is labelled Collection Health');
+    foreach (['asuc-alphasys', 'asuc-techn', 'asuc-fusion', 'asuc-premium', 'asuc-gf-addon', 'asuc-other'] as $page) {
+        $_GET['page'] = $page; $_GET['tab'] = 'installed';
+        ob_start(); asuc_hub_render_admin(); $updates_html = ob_get_clean();
+        fork_assert(strpos($updates_html, 'href="' . esc_url(self_admin_url('plugins.php')) . '">Installed Plugins</a>') !== false && strpos($updates_html, 'href="' . esc_url(self_admin_url('plugin-install.php')) . '">Add Plugins</a>') !== false, $page . ' updates tab links to native WordPress plugin pages');
+    }
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
     $alpha_row = strpos($collections_html, 'id="asuc-catalog-alphasys-26"');
     $partner_row = strpos($collections_html, 'id="asuc-catalog-techn-27"');
     fork_assert($alpha_row !== false && $partner_row !== false && $alpha_row < $partner_row, 'AlphaSys appears above Partner in Collections');
-    fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode: <strong>Dev/Staging</strong>') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
+    fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode:') === false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
+    $save_button = strpos($collections_html, 'Save collections');
+    $check_form = strpos($collections_html, 'name="action" value="asuc_check_all"');
+    fork_assert($save_button !== false && $check_form !== false && $save_button < $check_form && strpos($collections_html, 'Checks all saved selected collections.') !== false && has_action('admin_post_asuc_check_all', 'asuc_hub_check_all_form') !== false, 'Collections provides a separate check button after Save collections');
     fork_assert(substr_count($collections_html, '<strong>Partner</strong>') === 3 && strpos($collections_html, '</td><td>27</td>') !== false && strpos($collections_html, '</td><td>26</td>') !== false && strpos($collections_html, '</td><td>25</td>') !== false, 'Partner appears for all three releases with separate release numbers');
     fork_assert(strpos($collections_html, 'In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.') !== false, 'Production visibility explanation identifies hosted plugins clearly');
     $_GET['tab'] = 'health';
@@ -141,8 +155,12 @@ try {
     wp_clean_plugins_cache(true);
     set_current_screen('plugins');
     asuc_put('hide_native_plugins', true);
+    $submenu['plugins.php'] = array_merge($native_menu, $submenu['plugins.php']);
+    asuc_finalize_plugin_menus();
+    $production_slugs = array_column($submenu['plugins.php'], 2);
+    fork_assert(!array_intersect(['plugins.php', 'plugin-install.php', 'plugin-editor.php'], $production_slugs) && in_array('asuc-alphasys', $production_slugs, true) && in_array('asuc', $production_slugs, true), 'Production hides native Plugins menu links and keeps collection navigation');
     ob_start(); asuc_hub_render_registry(); $production_html = ob_get_clean();
-    fork_assert(strpos($production_html, 'name="visibility_mode" value="production" checked') !== false && strpos($production_html, 'Saved mode: <strong>Production</strong>') !== false, 'previously enabled hiding shows Production as the saved mode');
+    fork_assert(strpos($production_html, 'name="visibility_mode" value="production" checked') !== false && strpos($production_html, 'Saved mode:') === false, 'Production is selected without a redundant saved-mode label');
     $hidden = asuc_native_hidden_files();
     fork_assert(isset($hidden['menubot/menubot.php']), 'trusted hosted collection plugin is hidden from native lists');
     fork_assert(!isset($hidden['disable-comments/disable-comments.php']) && !isset($hidden['asuc-test-other/asuc-test-other.php']), 'mirrored and Other plugins stay visible in Production');

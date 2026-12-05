@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AS Update Controller
  * Description: Select curated plugin collections and manage their updates in one place.
- * Version: 1.1.12
+ * Version: 1.1.13
  * Author: AlphaSys
  * Author URI: https://alphasys.com.au
  * Update URI: https://github.com/cchatterton/as-update-controller
@@ -14,7 +14,7 @@
  * Text Domain: as-update-controller
  */
 if (!defined('ABSPATH')) { exit; }
-define('ASUC_VERSION', '1.1.12');
+define('ASUC_VERSION', '1.1.13');
 define('ASUC_API_VERSION', 1);
 define('ASUC_FILE', __FILE__);
 define('ASUC_DIR', __DIR__ . '/');
@@ -68,6 +68,7 @@ function asuc_boot(): void {
     add_action('admin_enqueue_scripts', 'asuc_hub_assets');
     add_action('admin_post_asuc_action', 'asuc_handle_form');
     add_action('admin_post_asuc_catalog_selection', 'asuc_hub_save_subscriptions_form');
+    add_action('admin_post_asuc_check_all', 'asuc_hub_check_all_form');
     add_action('wp_ajax_asuc_action', 'asuc_handle_ajax');
     add_action('wp_ajax_asuc_hub', 'asuc_hub_ajax');
     add_filter('plugin_action_links_' . plugin_basename(ASUC_FILE), 'asuc_settings_link');

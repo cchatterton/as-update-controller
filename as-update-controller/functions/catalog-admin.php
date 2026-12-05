@@ -58,9 +58,22 @@ function asuc_hub_render_registry(): void {
     foreach (['development' => 'Dev/Staging', 'production' => 'Production'] as $value => $label) {
         echo '<label><input type="radio" name="visibility_mode" value="' . esc_attr($value) . '"' . checked($mode, $value, false) . ($can_select ? '' : ' disabled') . '><span>' . esc_html($label) . '</span></label>';
     }
-    echo '</div><p class="asuc-mode-current">Saved mode: <strong>' . esc_html($mode === 'production' ? 'Production' : 'Dev/Staging') . '</strong></p><p class="description"><strong>In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.</strong></p></fieldset>';
+    echo '</div><p class="description"><strong>In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.</strong> The Installed Plugins, Add Plugin and Plugin File Editor menu links are also hidden.</p></fieldset>';
     if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
-    echo '</form><p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
+    echo '</form>';
+    echo '<form class="asuc-check-all-form" method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="asuc_check_all">';
+    wp_nonce_field('asuc_check_all');
+    echo '<p><button type="submit" class="button">Check for updates</button></p><p class="description">Checks all saved selected collections.</p></form>';
+    echo '<p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
+}
+
+function asuc_hub_check_all_form(): void {
+    if (!asuc_authorised() || !check_admin_referer('asuc_check_all')) { wp_die('You cannot check plugin updates.'); }
+    $result = asuc_hub_check();
+    $error = is_wp_error($result) || ($result['status'] ?? '') !== 'complete';
+    $message = is_wp_error($result) ? $result->get_error_message() : ($result['message'] ?? 'Check complete.');
+    set_transient('asuc_notice_' . get_current_user_id(), ['error' => $error, 'message' => $message], 60);
+    wp_safe_redirect(asuc_hub_url()); exit;
 }
 
 function asuc_hub_save_subscriptions_form(): void {
@@ -139,7 +152,7 @@ function asuc_hub_render_updates(array $updates, array $catalogs): void {
         echo '</td></tr>';
     }
     if (!$updates) { echo '<tr><td colspan="5">No updates are available here.</td></tr>'; }
-    echo '</tbody></table></div>';
+    echo '</tbody></table></div><nav class="asuc-native-shortcuts" aria-label="Native WordPress plugin pages"><a href="' . esc_url(self_admin_url('plugins.php')) . '">Installed Plugins</a><span aria-hidden="true"> | </span><a href="' . esc_url(self_admin_url('plugin-install.php')) . '">Add Plugins</a></nav>';
 }
 
 function asuc_hub_render_catalogue(array $screen, array $catalogs, array $items): void {
