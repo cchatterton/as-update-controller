@@ -72,6 +72,8 @@
 .asuc-wrap .asuc-update-badge { display: inline-block; min-width: 1.1rem; padding: .05rem .28rem; margin-left: .3rem; border-radius: 2rem; background: #b32d2e; color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.25rem; text-align: center; }
 .asuc-mode-setting { border: 0; margin: 1.5rem 0 .5rem; padding: 0; }
 .asuc-mode-setting legend { font-weight: 600; margin-bottom: .6rem; }
+.asuc-collection-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+.asuc-check-all-form { margin: 0; }
 .asuc-mode-options { display: flex; width: max-content; max-width: 100%; gap: .25rem; padding: .25rem; border: .0625rem solid #c3c4c7; border-radius: .6rem; background: #e9edf1; }
 .asuc-mode-options label { position: relative; }
 .asuc-mode-options input { position: absolute; width: .0625rem; height: .0625rem; opacity: 0; }
@@ -81,7 +83,6 @@
 .asuc-mode-options input:checked + span::before { content: '✓'; display: inline-block; margin-right: .45rem; font-weight: 700; }
 .asuc-mode-options input:focus-visible + span { outline: .15rem solid #2271b1; outline-offset: -.15rem; }
 .asuc-mode-options input:disabled + span { opacity: .6; cursor: default; }
-.asuc-mode-setting .description { margin-top: .6rem; }
 .asuc-health { margin-top: 1.5rem; }
 .asuc-health h2 { margin-bottom: .3rem; }
 .asuc-health-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.3rem 0 1.8rem; }

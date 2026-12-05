@@ -39,7 +39,7 @@ function asuc_hub_render_registry(): void {
     echo '<div class="wrap asuc-wrap"><h1>Collections Catalog</h1><p>Select the releases this site uses. Select at least one AlphaSys release. Selected releases with the same collection name share one Plugins submenu. Changing selections does not install or remove plugins.</p>';
     $notice = get_transient('asuc_notice_' . get_current_user_id());
     if (is_array($notice)) { delete_transient('asuc_notice_' . get_current_user_id()); echo '<div class="notice ' . (!empty($notice['error']) ? 'notice-error' : 'notice-success') . ' is-dismissible"><p>' . esc_html($notice['message'] ?? '') . '</p></div>'; }
-    echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="asuc_catalog_selection">';
+    echo '<form id="asuc-catalog-selection-form" method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="asuc_catalog_selection">';
     wp_nonce_field('asuc_catalog_selection');
     echo '<div class="asuc-table-scroll"><table class="widefat striped"><thead><tr><th scope="col">Select</th><th scope="col">Collection</th><th scope="col">Release</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Last updated</th><th scope="col">Plugins</th></tr></thead><tbody>';
     foreach ($catalogs as $id => $catalog) {
@@ -54,17 +54,15 @@ function asuc_hub_render_registry(): void {
     }
     echo '</tbody></table></div>';
     $mode = asuc_get('hide_native_plugins', false) ? 'production' : 'development';
-    echo '<fieldset class="asuc-mode-setting"><legend>Native WordPress plugin screens</legend><div class="asuc-mode-options">';
+    echo '<fieldset class="asuc-mode-setting"><legend>Controller Mode</legend><div class="asuc-mode-options">';
     foreach (['development' => 'Dev/Staging', 'production' => 'Production'] as $value => $label) {
         echo '<label><input type="radio" name="visibility_mode" value="' . esc_attr($value) . '"' . checked($mode, $value, false) . ($can_select ? '' : ' disabled') . '><span>' . esc_html($label) . '</span></label>';
     }
-    echo '</div><p class="description"><strong>In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.</strong> The Installed Plugins, Add Plugin and Plugin File Editor menu links are also hidden.</p></fieldset>';
-    if ($can_select) { echo '<p><button type="submit" class="button button-primary">Save collections</button></p>'; }
-    echo '</form>';
+    echo '</div></fieldset></form><div class="asuc-collection-actions">';
+    if ($can_select) { echo '<button type="submit" form="asuc-catalog-selection-form" class="button button-primary">Save collections</button>'; }
     echo '<form class="asuc-check-all-form" method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="asuc_check_all">';
     wp_nonce_field('asuc_check_all');
-    echo '<p><button type="submit" class="button">Check for updates</button></p><p class="description">Checks all saved selected collections.</p></form>';
-    echo '<p>Other Plugins is always available for installed plugins outside the selected collections.</p></div>';
+    echo '<button type="submit" class="button">Check for updates</button></form></div></div>';
 }
 
 function asuc_hub_check_all_form(): void {

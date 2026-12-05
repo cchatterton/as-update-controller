@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.14 - 2026-12-05
+
+- Rename the Collections page setting to Controller Mode.
+- Remove the redundant Production and footer explanations from that page.
+- Place Save collections and Check for updates side by side as separate actions.
+
 ## 1.1.13 - 2026-12-05
 
 - Hide Installed Plugins, Add Plugin and Plugin File Editor from the Plugins submenu in Production mode. Restore those links in Dev/Staging mode.

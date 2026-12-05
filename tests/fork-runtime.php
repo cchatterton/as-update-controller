@@ -117,12 +117,12 @@ try {
     $alpha_row = strpos($collections_html, 'id="asuc-catalog-alphasys-26"');
     $partner_row = strpos($collections_html, 'id="asuc-catalog-techn-27"');
     fork_assert($alpha_row !== false && $partner_row !== false && $alpha_row < $partner_row, 'AlphaSys appears above Partner in Collections');
-    fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode:') === false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
+    fork_assert(strpos($collections_html, '<legend>Controller Mode</legend>') !== false && strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode:') === false, 'Controller Mode shows the two-way selector below the Collections table');
     $save_button = strpos($collections_html, 'Save collections');
     $check_form = strpos($collections_html, 'name="action" value="asuc_check_all"');
-    fork_assert($save_button !== false && $check_form !== false && $save_button < $check_form && strpos($collections_html, 'Checks all saved selected collections.') !== false && has_action('admin_post_asuc_check_all', 'asuc_hub_check_all_form') !== false, 'Collections provides a separate check button after Save collections');
+    fork_assert($save_button !== false && $check_form !== false && $save_button < $check_form && strpos($collections_html, 'class="asuc-collection-actions"') !== false && strpos($collections_html, 'form="asuc-catalog-selection-form"') !== false && has_action('admin_post_asuc_check_all', 'asuc_hub_check_all_form') !== false, 'Save collections and Check for updates are adjacent separate actions');
+    fork_assert(strpos($collections_html, 'Checks all saved selected collections.') === false && strpos($collections_html, 'Other Plugins is always available') === false && strpos($collections_html, 'In Production, hosted plugins managed by selected collections') === false, 'Collections omits the requested redundant explanations');
     fork_assert(substr_count($collections_html, '<strong>Partner</strong>') === 3 && strpos($collections_html, '</td><td>27</td>') !== false && strpos($collections_html, '</td><td>26</td>') !== false && strpos($collections_html, '</td><td>25</td>') !== false, 'Partner appears for all three releases with separate release numbers');
-    fork_assert(strpos($collections_html, 'In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.') !== false, 'Production visibility explanation identifies hosted plugins clearly');
     $_GET['tab'] = 'health';
     $real_activity = asuc_get('hub_activity');
     $local = (new DateTimeImmutable('@' . time()))->setTimezone(wp_timezone());
