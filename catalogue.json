@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:37:36.479328+00:00",
+  "published_at": "2026-12-05T01:54:30.979606+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.3.4",
-      "tag": "v0.3.4",
+      "version": "0.3.5",
+      "tag": "v0.3.5",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Renames the overview guide to Our Composable Atoms and covers the wider system of Cards, Rows, Patterns, List of Values, Palette, and Local CSS/JavaScript.",
-      "sha256": "a33ad19a64011aeea803fddc4250b02e13e6624ddca83ae288cfa1601a3f031f"
+      "body": "Adds an on-demand Where this Card is used meta box to Card editing. The scan finds saved AlphaBlock and AlphaCard references in editable posts, Rows, and Patterns, including nested blocks and legacy AlphaCard data. AlphaBlock List mode is excluded. Direct PHP calls and downstream placements of shared sources are outside the block scan.",
+      "sha256": "fa85bb3bb4c2fe356c46ed4165c0aa5382dd82353f1202324eb65fd8196a7430"
     },
     {
       "id": "as-content-stream",
