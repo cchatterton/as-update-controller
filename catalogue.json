@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:21:20.267333+00:00",
+  "published_at": "2026-12-05T01:28:21.050362+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -173,14 +173,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.11.2",
-      "tag": "v0.11.2",
+      "version": "0.12.0",
+      "tag": "v0.12.0",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Rename CSS Quality and add severity counts and rule help.",
-      "sha256": "d4f26da0454fc0c5b5f814c0cec56013c51362ac4fdbb46833b8b1b17785246b"
+      "body": "Add JS Quality with severity filters, rule help, and a browser-based static scan.",
+      "sha256": "f6dab879b0e70e24901942ab8acf8e750bc2a2d48601169b5eb22374f84ff790"
     },
     {
       "id": "as-ms-reporting",
