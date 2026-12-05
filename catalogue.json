@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T00:39:54.636209+00:00",
+  "published_at": "2026-12-05T00:41:20.471144+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.8",
-      "tag": "v1.1.8",
+      "version": "1.1.9",
+      "tag": "v1.1.9",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AS Update Controller 1.1.8\n\n- Show Partner as the collection name for releases 27, 26 and 25. The submenu reads Partner Plugins once.\n- Split the mirrored plugins into Fusion 27, Premium 27 and GF Addon 27. Existing Fusion 26 selections map to Fusion 27.\n- Show the saved Dev/Staging or Production mode beside a clearer selected mode control.\n\nPremium and GF Addon mirror entries use native vendor updates where available until their packages are published in the Fusion mirror index. Install the attached as-update-controller.zip, not GitHub's source archive.\n",
-      "sha256": "098430506fcbe8707079beb791b193a07cd256372a5deb3a795852ff416e1a40"
+      "body": "AS Update Controller 1.1.9\n\n- Rename the first collection tab to Collection Health.\n- Rename the Catalog tab to Plugins.\n\nThe tab contents and URLs are unchanged. This release includes the Partner naming, mirror collection split, and mode clarity introduced in 1.1.8.\n\nInstall the attached as-update-controller.zip, not GitHub's source archive.\n",
+      "sha256": "aba895d4edd3505ef2eeb33143ff5ccd9342f395a6225185a40e041a884150b8"
     },
     {
       "id": "as-utm-relay",
