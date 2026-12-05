@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-04T22:02:46.189353+00:00",
+  "published_at": "2026-12-05T00:22:56.481340+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -173,14 +173,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.10.7",
-      "tag": "v0.10.7",
+      "version": "0.11.0",
+      "tag": "v0.11.0",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Report missing nesting ampersands and direct declarations as warnings.",
-      "sha256": "5b5056f883c4eaacf8613a284225df4881d6f447370594109d95522d8b18a4a5"
+      "body": "Add JS Delivery, per-record loading timing, and code descriptions.",
+      "sha256": "18edcdde953ecf2247b8ee24e4bf80d58f8da39415867a6413c71610468a85dc"
     },
     {
       "id": "as-ms-reporting",
