@@ -52,7 +52,7 @@ function asuc_selected_collections(): array {
         $collection = $catalog['collection'];
         $collections[$collection] = asuc_collection_name($collection, $catalogs);
     }
-    return $collections;
+    return isset($collections['alphasys']) ? ['alphasys' => $collections['alphasys']] + $collections : $collections;
 }
 
 function asuc_default_catalog_selection(): array {

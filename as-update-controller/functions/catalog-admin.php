@@ -33,6 +33,8 @@ function asuc_hub_assets(string $hook): void {
 function asuc_hub_render_registry(): void {
     if (!asuc_authorised()) { wp_die('You cannot manage plugin collections.'); }
     $catalogs = asuc_catalogs(); $selected = asuc_catalog_selection();
+    $alphasys_catalogs = array_filter($catalogs, static function ($catalog) { return $catalog['collection'] === 'alphasys'; });
+    $catalogs = $alphasys_catalogs + $catalogs;
     $can_select = current_user_can(is_multisite() ? 'manage_network_options' : 'manage_options');
     echo '<div class="wrap asuc-wrap"><h1>Collections Catalog</h1><p>Select the releases this site uses. Select at least one AlphaSys release. Selected releases with the same collection name share one Plugins submenu. Changing selections does not install or remove plugins.</p>';
     $notice = get_transient('asuc_notice_' . get_current_user_id());

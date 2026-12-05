@@ -61,7 +61,7 @@ try {
     asuc_put('catalog_selection', ['alphasys-26', 'techn-27', 'fusion-26']);
     fork_assert(in_array('fusion-27', asuc_catalog_selection(), true) && !in_array('fusion-26', asuc_catalog_selection(), true), 'saved Fusion 26 selection maps to Fusion 27');
     $selected_names = asuc_selected_collections();
-    fork_assert(($selected_names['techn'] ?? '') === 'Partner' && ($selected_names['alphasys'] ?? '') === 'AlphaSys' && ($selected_names['fusion'] ?? '') === 'Fusion', 'selected collection labels use Partner while leaving other names intact');
+    fork_assert(array_key_first($selected_names) === 'alphasys' && ($selected_names['techn'] ?? '') === 'Partner' && ($selected_names['alphasys'] ?? '') === 'AlphaSys' && ($selected_names['fusion'] ?? '') === 'Fusion', 'AlphaSys is first and other selected collection labels stay intact');
     asuc_put('catalog_selection', ['alphasys-26', 'techn-26']);
     fork_assert((asuc_selected_collections()['techn'] ?? '') === 'Partner', 'collection name stays Partner when release 26 is selected');
     asuc_put('catalog_selection', ['alphasys-26', 'techn-27', 'fusion-27', 'premium-27', 'gf-addon-27']);
@@ -76,7 +76,7 @@ try {
     unset($submenu['plugins.php']);
     do_action('admin_menu');
     $menu_slugs = array_column($submenu['plugins.php'] ?? [], 2);
-    fork_assert(array_slice($menu_slugs, -7) === ['asuc-techn', 'asuc-alphasys', 'asuc-fusion', 'asuc-premium', 'asuc-gf-addon', 'asuc-other', 'asuc'], 'AlphaSys owns its selected collection menus and Collections page');
+    fork_assert(array_slice($menu_slugs, -7) === ['asuc-alphasys', 'asuc-techn', 'asuc-fusion', 'asuc-premium', 'asuc-gf-addon', 'asuc-other', 'asuc'], 'AlphaSys owns its selected collection menus and Collections page');
     $menu_labels = array_column($submenu['plugins.php'] ?? [], 0, 2);
     fork_assert(($menu_labels['asuc-techn'] ?? '') === 'Partner Plugins' && ($menu_labels['asuc-alphasys'] ?? '') === 'AlphaSys Plugins' && ($menu_labels['asuc-fusion'] ?? '') === 'Fusion Plugins' && ($menu_labels['asuc-premium'] ?? '') === 'Premium Plugins' && ($menu_labels['asuc-gf-addon'] ?? '') === 'GF Addon Plugins', 'submenus show each collection name once');
     $_GET['page'] = 'asuc-techn'; $_GET['tab'] = 'health';
@@ -103,6 +103,9 @@ try {
     fork_assert(strpos($catalog_html, '>Plugins</a>') !== false && strpos($catalog_html, '>Catalog</a>') === false, 'collection tab is labelled Plugins');
     fork_assert(strpos($catalog_html, '>Collection Health</a>') !== false && strpos($catalog_html, '>Health check</a>') === false, 'first collection tab is labelled Collection Health');
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
+    $alpha_row = strpos($collections_html, 'id="asuc-catalog-alphasys-26"');
+    $partner_row = strpos($collections_html, 'id="asuc-catalog-techn-27"');
+    fork_assert($alpha_row !== false && $partner_row !== false && $alpha_row < $partner_row, 'AlphaSys appears above Partner in Collections');
     fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode: <strong>Dev/Staging</strong>') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
     fork_assert(substr_count($collections_html, '<strong>Partner</strong>') === 3 && strpos($collections_html, '</td><td>27</td>') !== false && strpos($collections_html, '</td><td>26</td>') !== false && strpos($collections_html, '</td><td>25</td>') !== false, 'Partner appears for all three releases with separate release numbers');
     fork_assert(strpos($collections_html, 'In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.') !== false, 'Production visibility explanation identifies hosted plugins clearly');

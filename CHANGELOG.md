@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.11 - 2026-12-05
+
+- Show AlphaSys above the other collections in the Collections table and Plugins submenu.
+
 ## 1.1.10 - 2026-12-05
 
 - Move the collection name and selected release below the installed and updates count in the banner, at the same text size and weight.
