@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T00:41:20.471144+00:00",
+  "published_at": "2026-12-05T00:49:37.789416+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.9",
-      "tag": "v1.1.9",
+      "version": "1.1.10",
+      "tag": "v1.1.10",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AS Update Controller 1.1.9\n\n- Rename the first collection tab to Collection Health.\n- Rename the Catalog tab to Plugins.\n\nThe tab contents and URLs are unchanged. This release includes the Partner naming, mirror collection split, and mode clarity introduced in 1.1.8.\n\nInstall the attached as-update-controller.zip, not GitHub's source archive.\n",
-      "sha256": "aba895d4edd3505ef2eeb33143ff5ccd9342f395a6225185a40e041a884150b8"
+      "body": "AS Update Controller 1.1.10\n\n- Move each collection name and selected release beneath the installed/update count in the banner, with matching text styling. Remove the visible heading above the banner.\n- Restyle the Dev/Staging and Production selector as a segmented control with a raised selected button and a saved-mode caption below it.\n- Move Font Awesome from Fusion 27 to Premium 27.\n- Add All in One SEO, Index WP MySQL For Speed, Site Kit by Google, WP-Optimize and Yoast Duplicate Post to Fusion 27; add the WordPress.org WP All Import plugin to Premium 27.\n\nThe six newly added WordPress.org plugins can use native WordPress installation and updates until their Fusion mirror packages are published. Install the attached as-update-controller.zip, not GitHub's source archive.\n",
+      "sha256": "4d55cb596acf181baa4a2ac5924da20fd915fbf4f1ca9b0ecc782a357c31d5b5"
     },
     {
       "id": "as-utm-relay",
