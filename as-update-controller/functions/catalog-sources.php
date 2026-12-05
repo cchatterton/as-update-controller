@@ -283,3 +283,20 @@ function asuc_hub_items(): array {
     }
     return $items;
 }
+
+function asuc_hub_available_updates(array $items): array {
+    $available = array_filter($items, static function ($item) { return !empty($item['update']); });
+    if (asuc_controller_update_pending()) {
+        $available = array_filter($available, static function ($item) { return ($item['entry']['id'] ?? '') === 'as-update-controller'; });
+    }
+    return $available;
+}
+
+function asuc_hub_update_counts(): array {
+    $counts = [];
+    foreach (asuc_hub_available_updates(asuc_hub_items()) as $item) {
+        $collection = $item['catalog'] === 'controller' ? 'other' : $item['catalog'];
+        $counts[$collection] = ($counts[$collection] ?? 0) + 1;
+    }
+    return $counts;
+}

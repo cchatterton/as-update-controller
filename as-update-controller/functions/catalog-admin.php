@@ -84,8 +84,7 @@ function asuc_hub_render_admin(): void {
     if (!in_array($tab, ['health', 'installed', 'catalog'], true)) { $tab = 'health'; }
     $catalogs = asuc_catalogs();
     $items = array_filter(asuc_hub_items(), static function ($item) use ($screen) { return $item['catalog'] === $screen['id'] || ($screen['id'] === 'other' && $item['catalog'] === 'controller'); });
-    $available = array_filter($items, static function ($item) { return !empty($item['update']); });
-    if (asuc_controller_update_pending()) { $available = array_filter($available, static function ($item) { return $item['entry']['id'] === 'as-update-controller'; }); }
+    $available = asuc_hub_available_updates($items);
     $count = count(array_filter($items, static function ($item) { return !empty($item['match']); }));
     $checked = (int) asuc_get('hub_checked_at', 0);
     $batch = asuc_hub_batch();
@@ -238,7 +237,7 @@ function asuc_hub_dispatch(string $operation, array $input) {
         ob_start();
         try { asuc_hub_render_admin(); $html = ob_get_contents(); }
         finally { ob_end_clean(); if ($previous_tab === null) { unset($_GET['tab']); } else { $_GET['tab'] = $previous_tab; } if ($previous_page === null) { unset($_GET['page']); } else { $_GET['page'] = $previous_page; } }
-        return ['html' => $html, 'screen' => asuc_legacy_catalog_target($requested) ?: $requested];
+        return ['html' => $html, 'screen' => asuc_legacy_catalog_target($requested) ?: $requested, 'menu_counts' => asuc_hub_update_counts()];
     }
     if ($operation === 'save_subscriptions') { return asuc_save_catalog_selection((array) ($input['catalogs'] ?? [])); }
     if ($operation === 'check') { return asuc_hub_check(); }

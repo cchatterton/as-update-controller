@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.11
+Stable tag: 1.1.12
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -39,6 +39,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.12 =
+* Show each collection's available update count as a red badge in its Plugins submenu, and refresh submenu counts after checks and updates.
 
 = 1.1.11 =
 * Show AlphaSys before the other collections in the Collections table and Plugins submenu.

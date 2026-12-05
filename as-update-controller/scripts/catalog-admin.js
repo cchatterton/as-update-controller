@@ -77,6 +77,27 @@
         const view = page.getElementById('asuc-view');
         if (!view) throw new Error('Could not refresh the plugin list.');
         document.getElementById('asuc-view').replaceChildren(...view.childNodes);
+        for (const link of document.querySelectorAll('#adminmenu .wp-submenu a[href*="page=asuc-"]')) {
+            const collection = new URL(link.href, window.location.href).searchParams.get('page')?.slice(5);
+            if (!collection) continue;
+            link.querySelector('.asuc-menu-badge')?.remove();
+            const count = Math.max(0, Math.floor(Number(result.menu_counts?.[collection] || 0)));
+            if (!count) continue;
+            const wrapper = document.createElement('span');
+            wrapper.className = 'asuc-menu-badge';
+            const badge = document.createElement('span');
+            badge.className = `update-plugins count-${count}`;
+            badge.setAttribute('aria-hidden', 'true');
+            const number = document.createElement('span');
+            number.className = 'plugin-count';
+            number.textContent = String(count);
+            badge.append(number);
+            const accessible = document.createElement('span');
+            accessible.className = 'screen-reader-text';
+            accessible.textContent = `${count} update${count === 1 ? '' : 's'} available`;
+            wrapper.append(' ', badge, accessible);
+            link.append(wrapper);
+        }
         if (targetTab) {
             url.searchParams.set('tab', targetTab);
             window.history.replaceState(null, '', url);

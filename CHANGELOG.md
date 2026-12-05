@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.12 - 2026-12-05
+
+- Add numbered red update badges to collection submenus, using the same available update counts as their Updates available tabs.
+- Refresh submenu badges after manual checks and update operations without making metadata requests when rendering the menu.
+
 ## 1.1.11 - 2026-12-05
 
 - Show AlphaSys above the other collections in the Collections table and Plugins submenu.

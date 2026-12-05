@@ -155,6 +155,14 @@ try {
     $_GET['page'] = 'asuc-techn'; $_GET['tab'] = 'health';
     ob_start(); asuc_hub_render_admin(); $techn_html = ob_get_clean();
     fork_assert(strpos($techn_html, 'asuc-update-badge') !== false && strpos($techn_html, '1</span>') !== false, 'Updates available tab shows a count badge when a collection update exists');
+    fork_assert(strpos(asuc_menu_label('Partner Plugins', 2), 'update-plugins count-2') !== false && strpos(asuc_menu_label('Partner Plugins', 2), '2 updates available') !== false, 'submenu badge renders a numbered red update count');
+    $before_menu = count($calls);
+    unset($submenu['plugins.php']);
+    do_action('admin_menu');
+    $updated_menu_labels = array_column($submenu['plugins.php'] ?? [], 0, 2);
+    fork_assert(strpos($updated_menu_labels['asuc-techn'] ?? '', 'update-plugins count-1') !== false && strpos($updated_menu_labels['asuc-alphasys'] ?? '', 'asuc-menu-badge') === false, 'only the collection with an available update has a submenu badge');
+    $view = asuc_hub_dispatch('view', ['screen' => 'asuc-techn', 'tab' => 'health']);
+    fork_assert(($view['menu_counts']['techn'] ?? 0) === 1 && count($calls) === $before_menu, 'menu counts refresh with the page without new HTTP requests');
 } finally {
     remove_filter('pre_http_request', $intercept, 10);
     if (isset($fixture_file) && is_file($fixture_file)) { unlink($fixture_file); rmdir($fixture_dir); wp_clean_plugins_cache(true); }

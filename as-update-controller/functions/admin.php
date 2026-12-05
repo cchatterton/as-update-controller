@@ -1,12 +1,21 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+
+function asuc_menu_label(string $label, int $count): string {
+    $title = esc_html($label);
+    if ($count < 1) { return $title; }
+    $count = absint($count);
+    return $title . ' <span class="asuc-menu-badge"><span class="update-plugins count-' . $count . '" aria-hidden="true"><span class="plugin-count">' . $count . '</span></span><span class="screen-reader-text">' . esc_html($count . ($count === 1 ? ' update available' : ' updates available')) . '</span></span>';
+}
+
 function asuc_menu(): void {
     if (is_multisite() && !is_network_admin()) { return; }
+    $update_counts = asuc_hub_update_counts();
     foreach (asuc_selected_collections() as $collection => $name) {
         $label = $name . ' Plugins';
-        add_submenu_page('plugins.php', $label, $label, 'update_plugins', 'asuc-' . $collection, 'asuc_hub_render_admin');
+        add_submenu_page('plugins.php', $label, asuc_menu_label($label, $update_counts[$collection] ?? 0), 'update_plugins', 'asuc-' . $collection, 'asuc_hub_render_admin');
     }
-    add_submenu_page('plugins.php', 'Other Plugins', 'Other Plugins', 'update_plugins', 'asuc-other', 'asuc_hub_render_admin');
+    add_submenu_page('plugins.php', 'Other Plugins', asuc_menu_label('Other Plugins', $update_counts['other'] ?? 0), 'update_plugins', 'asuc-other', 'asuc_hub_render_admin');
     add_submenu_page('plugins.php', 'Collections Catalog', 'Collections', 'update_plugins', 'asuc', 'asuc_hub_render_registry');
 }
 function asuc_finalize_plugin_menus(): void {
