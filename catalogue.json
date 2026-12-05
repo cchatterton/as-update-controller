@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T00:53:00.345798+00:00",
+  "published_at": "2026-12-05T00:57:38.244608+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.11",
-      "tag": "v1.1.11",
+      "version": "1.1.12",
+      "tag": "v1.1.12",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AS Update Controller 1.1.11\n\n- Show AlphaSys above the other collections in the Collections table.\n- Show AlphaSys first among the collection submenus under Plugins.\n\nCollection contents and saved selections are unchanged. Install the attached as-update-controller.zip, not GitHub's source archive.\n",
-      "sha256": "6957a527fb2a9da0ba9330e867a75ba9e334db75e1958d5f8e7d2aec55ec77d2"
+      "body": "AS Update Controller 1.1.12\n\n- Show a numbered red badge beside a collection's Plugins submenu when that collection has updates available.\n- Keep submenu badges in sync after Check for updates and plugin update operations, using the same count as the Updates available tab.\n- Show the same badge for Other Plugins when that screen has updates.\n\nMenu rendering uses the locally stored update state; it does not check remote feeds until an authorised user clicks Check for updates. Install the attached as-update-controller.zip, not GitHub's source archive.\n",
+      "sha256": "935a617ee57d87d2b14c14a654c7d087a23367c892db9124efb6fd3c6cfd3b91"
     },
     {
       "id": "as-utm-relay",
