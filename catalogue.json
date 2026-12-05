@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T00:22:56.481340+00:00",
+  "published_at": "2026-12-05T00:39:54.636209+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.7",
-      "tag": "v1.1.7",
+      "version": "1.1.8",
+      "tag": "v1.1.8",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AS Update Controller 1.1.7\n\n- Displays Techn 25, 26 and 27 collections as Partner 25, 26 and 27 Plugins in the AlphaSys controller.\n- Uses the newest selected Partner edition for the grouped Plugins submenu and page heading.\n- Keeps AlphaSys and Fusion labels, Techn authorship, collection IDs, source feeds and TN controller behaviour unchanged.\n",
-      "sha256": "fc00b1624f659c80d1c583892d3877987aa350264f4ed786cfe16afb6b999c89"
+      "body": "AS Update Controller 1.1.8\n\n- Show Partner as the collection name for releases 27, 26 and 25. The submenu reads Partner Plugins once.\n- Split the mirrored plugins into Fusion 27, Premium 27 and GF Addon 27. Existing Fusion 26 selections map to Fusion 27.\n- Show the saved Dev/Staging or Production mode beside a clearer selected mode control.\n\nPremium and GF Addon mirror entries use native vendor updates where available until their packages are published in the Fusion mirror index. Install the attached as-update-controller.zip, not GitHub's source archive.\n",
+      "sha256": "098430506fcbe8707079beb791b193a07cd256372a5deb3a795852ff416e1a40"
     },
     {
       "id": "as-utm-relay",
