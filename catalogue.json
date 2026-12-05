@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:35:06.714932+00:00",
+  "published_at": "2026-12-05T01:37:14.905396+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -173,14 +173,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.12.1",
-      "tag": "v0.12.1",
+      "version": "0.12.2",
+      "tag": "v0.12.2",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Place JS Quality immediately after JS Delivery.",
-      "sha256": "51962cdede47d23ed3c98012e4d29299b00f35d7c4049da18df60d45c35de777"
+      "body": "Add recommended fixes and code examples to CSS and JS Quality Help.",
+      "sha256": "5da0d1e24ab0b620c7c9eb8b7262a4cdba26df5e4f276e0b8a792ae8039c3ef5"
     },
     {
       "id": "as-ms-reporting",
