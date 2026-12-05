@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 4,
   "catalogs": [
     {
       "id": "techn-27",
@@ -8,7 +8,7 @@
       "collection": "techn",
       "release": "27",
       "year": "27",
-      "name": "Partner 27 Plugins",
+      "name": "Partner",
       "status": "current",
       "notice": "",
       "plugins": [
@@ -281,7 +281,7 @@
       "collection": "techn",
       "release": "26",
       "year": "26",
-      "name": "Partner 26 Plugins",
+      "name": "Partner",
       "status": "supported",
       "notice": "",
       "plugins": [
@@ -606,7 +606,7 @@
       "collection": "techn",
       "release": "25",
       "year": "25",
-      "name": "Partner 25 Plugins",
+      "name": "Partner",
       "status": "supported",
       "notice": "",
       "plugins": [
@@ -1043,11 +1043,11 @@
       "last_updated": "2026-12-01"
     },
     {
-      "id": "fusion-26",
+      "id": "fusion-27",
       "type": "mirrored",
       "collection": "fusion",
-      "release": "26",
-      "year": "26",
+      "release": "27",
+      "year": "27",
       "name": "Fusion",
       "status": "current",
       "notice": "",
@@ -1062,24 +1062,6 @@
           "source": "mirror",
           "fallback": "native",
           "native_source": "wordpress.org"
-        },
-        {
-          "id": "admin-columns-pro",
-          "name": "Admin Columns Pro",
-          "description": "Customise WordPress admin columns and manage content from list screens.",
-          "role": "Admin columns",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "advanced-custom-fields-pro",
-          "name": "Advanced Custom Fields PRO",
-          "description": "Build structured fields and flexible content layouts.",
-          "role": "Custom fields",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
         },
         {
           "id": "cms-tree-page-view",
@@ -1118,74 +1100,6 @@
           "native_source": "wordpress.org"
         },
         {
-          "id": "gravityforms",
-          "name": "Gravity Forms",
-          "description": "Create forms and manage submissions.",
-          "role": "Forms",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "gravityformsadvancedpostcreation",
-          "name": "Gravity Forms Advanced Post Creation Add-On",
-          "description": "Create WordPress posts and custom content from Gravity Forms submissions. Requires Gravity Forms.",
-          "role": "Form post creation",
-          "slug": "gravityformsadvancedpostcreation",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "gravityformssalesforce",
-          "name": "Gravity Forms Salesforce Add-On",
-          "description": "Send Gravity Forms entries to Salesforce. Requires Gravity Forms.",
-          "role": "Salesforce integration",
-          "slug": "gravityformssalesforce",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "gravityformsstripe",
-          "name": "Gravity Forms Stripe Add-On",
-          "description": "Accept Stripe payments through Gravity Forms. Requires Gravity Forms.",
-          "role": "Form payments",
-          "slug": "gravityformsstripe",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "gravityformssurvey",
-          "name": "Gravity Forms Survey Add-On",
-          "description": "Build surveys and view response results in Gravity Forms. Requires Gravity Forms.",
-          "role": "Form surveys",
-          "slug": "gravityformssurvey",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "gravityformswebhooks",
-          "name": "Gravity Forms Webhooks Add-On",
-          "description": "Send Gravity Forms submission data to external services with webhooks. Requires Gravity Forms.",
-          "role": "Form webhooks",
-          "slug": "gravityformswebhooks",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
-          "id": "independent-analytics-pro",
-          "name": "Independent Analytics Pro",
-          "description": "View site analytics and reporting inside WordPress.",
-          "role": "Analytics",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
-        },
-        {
           "id": "query-monitor",
           "name": "Query Monitor",
           "description": "Inspect database queries, PHP errors and other WordPress debugging data.",
@@ -1208,15 +1122,6 @@
           "source": "mirror",
           "fallback": "native",
           "native_source": "wordpress.org"
-        },
-        {
-          "id": "relevanssi-premium",
-          "name": "Relevanssi Premium",
-          "description": "Improve site search with premium indexing and search controls.",
-          "role": "Search",
-          "source": "mirror",
-          "fallback": "native",
-          "native_source": "vendor"
         },
         {
           "id": "search-regex",
@@ -1312,7 +1217,128 @@
           "native_source": "wordpress.org"
         }
       ],
-      "last_updated": "2026-11-15"
+      "last_updated": "2026-12-05"
+    },
+    {
+      "id": "premium-27",
+      "type": "mirrored",
+      "collection": "premium",
+      "release": "27",
+      "year": "27",
+      "name": "Premium",
+      "status": "current",
+      "notice": "",
+      "plugins": [
+        {
+          "id": "admin-columns-pro",
+          "name": "Admin Columns Pro",
+          "description": "Customise WordPress admin columns and manage content from list screens.",
+          "role": "Admin columns",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "advanced-custom-fields-pro",
+          "name": "Advanced Custom Fields PRO",
+          "description": "Build structured fields and flexible content layouts.",
+          "role": "Custom fields",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "gravityforms",
+          "name": "Gravity Forms",
+          "description": "Create forms and manage submissions.",
+          "role": "Forms",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "independent-analytics-pro",
+          "name": "Independent Analytics Pro",
+          "description": "View site analytics and reporting inside WordPress.",
+          "role": "Analytics",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "relevanssi-premium",
+          "name": "Relevanssi Premium",
+          "description": "Improve site search with premium indexing and search controls.",
+          "role": "Search",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        }
+      ],
+      "last_updated": "2026-12-05"
+    },
+    {
+      "id": "gf-addon-27",
+      "type": "mirrored",
+      "collection": "gf-addon",
+      "release": "27",
+      "year": "27",
+      "name": "GF Addon",
+      "status": "current",
+      "notice": "",
+      "plugins": [
+        {
+          "id": "gravityformsadvancedpostcreation",
+          "name": "Gravity Forms Advanced Post Creation Add-On",
+          "description": "Create WordPress posts and custom content from Gravity Forms submissions. Requires Gravity Forms.",
+          "role": "Form post creation",
+          "slug": "gravityformsadvancedpostcreation",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "gravityformssalesforce",
+          "name": "Gravity Forms Salesforce Add-On",
+          "description": "Send Gravity Forms entries to Salesforce. Requires Gravity Forms.",
+          "role": "Salesforce integration",
+          "slug": "gravityformssalesforce",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "gravityformsstripe",
+          "name": "Gravity Forms Stripe Add-On",
+          "description": "Accept Stripe payments through Gravity Forms. Requires Gravity Forms.",
+          "role": "Form payments",
+          "slug": "gravityformsstripe",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "gravityformssurvey",
+          "name": "Gravity Forms Survey Add-On",
+          "description": "Build surveys and view response results in Gravity Forms. Requires Gravity Forms.",
+          "role": "Form surveys",
+          "slug": "gravityformssurvey",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        },
+        {
+          "id": "gravityformswebhooks",
+          "name": "Gravity Forms Webhooks Add-On",
+          "description": "Send Gravity Forms submission data to external services with webhooks. Requires Gravity Forms.",
+          "role": "Form webhooks",
+          "slug": "gravityformswebhooks",
+          "source": "mirror",
+          "fallback": "native",
+          "native_source": "vendor"
+        }
+      ],
+      "last_updated": "2026-12-05"
     }
   ]
 }

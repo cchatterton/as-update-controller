@@ -19,7 +19,9 @@ function asuc_catalog_registry(): array {
 function asuc_catalog_selection(): array {
     $selected = asuc_get('catalog_selection', null);
     if ($selected === null) { return asuc_default_catalog_selection(); }
-    $selected = is_array($selected) ? array_values($selected) : [];
+    $selected = is_array($selected) ? array_values(array_unique(array_map(static function ($id) {
+        return $id === 'fusion-26' ? 'fusion-27' : $id;
+    }, $selected))) : [];
     $catalogs = asuc_catalogs();
     foreach ($selected as $id) { if (($catalogs[$id]['collection'] ?? '') === 'alphasys' && isset($catalogs[$id]['plugins']['as-update-controller'])) { return $selected; } }
     return array_values(array_unique(array_merge(asuc_default_catalog_selection(), $selected)));
@@ -43,21 +45,12 @@ function asuc_collection_name(string $collection, array $catalogs = []): string 
     return ucfirst($collection);
 }
 
-function asuc_catalog_display_name(array $catalog, array $catalogs = []): string {
-    return $catalog['collection'] === 'techn' ? $catalog['name'] : asuc_collection_name($catalog['collection'], $catalogs);
-}
-
 function asuc_selected_collections(): array {
-    $catalogs = asuc_catalogs(); $selected = asuc_catalog_selection(); $collections = []; $latest_release = [];
+    $catalogs = asuc_catalogs(); $selected = asuc_catalog_selection(); $collections = [];
     foreach ($catalogs as $id => $catalog) {
         if (!in_array($id, $selected, true)) { continue; }
         $collection = $catalog['collection'];
-        if ($collection === 'techn') {
-            if (!isset($latest_release[$collection]) || (int) $catalog['release'] > $latest_release[$collection]) {
-                $latest_release[$collection] = (int) $catalog['release'];
-                $collections[$collection] = asuc_catalog_display_name($catalog, $catalogs);
-            }
-        } else { $collections[$collection] = asuc_collection_name($collection, $catalogs); }
+        $collections[$collection] = asuc_collection_name($collection, $catalogs);
     }
     return $collections;
 }

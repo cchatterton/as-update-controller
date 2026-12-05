@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,11 +12,13 @@ An AlphaSys-led Collections controller with guided plugin updates.
 
 == Description ==
 
-AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Collections workflow. It publishes its own collection registry and AlphaSys release feed. AlphaSys 26 is selected on new sites; Partner 25, 26 and 27 Plugins (Techn-authored) and Fusion 26 are available. At least one AlphaSys release containing this controller must remain selected.
+AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Collections workflow. It publishes its own collection registry and AlphaSys release feed. AlphaSys 26 is selected on new sites; Partner releases 25, 26 and 27 (Techn-authored), Fusion 27, Premium 27 and GF Addon 27 are available. At least one AlphaSys release containing this controller must remain selected.
 
 Each selected collection has Health check, Updates available and Catalog tabs. An explicit Check for updates reads the AlphaSys registry, release and activity feeds, selected Techn and Fusion feeds, and WordPress's existing plugin update providers. The activity snapshot shows releases across 12 completed weeks, the average per week, this week so far and the latest release; Fusion shows mirror package releases rather than upstream development. Normal page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and ZIP root before installation. New installs remain inactive; updates preserve activation state. Checks are manual only.
 
 The Dev/Staging and Production control at the bottom of Plugins > Collections sets whether hosted plugins in selected collections appear in native WordPress plugin lists and update counts. Production hides hosted plugins; Dev/Staging shows them. Mirrored and Other plugins remain visible in both modes. Save collections applies the choice. The controller remains visible for recovery. This presentation option does not uninstall plugins or stop collection updates.
+
+Fusion 27 contains the remaining general mirrors. Premium 27 and GF Addon 27 each contain five mirrors. Existing Fusion 26 selections map to Fusion 27. The current mirror index does not yet publish packages for the ten Premium and GF Addon plugins, so installed vendor plugins use their native update providers where available.
 
 On a short crossover with both controllers active, TN retains the collection menus and update hooks. AS does not add duplicate screens or update projections. When TN is deactivated, AS takes over with its own saved collection selection. The controllers have separate state and published registries.
 
@@ -37,6 +39,11 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.8 =
+* Show Partner as the collection name for releases 25, 26 and 27, with one Partner Plugins submenu. Keep the release numbers in their own column.
+* Split Fusion mirrors into Fusion 27, Premium 27 and GF Addon 27 without duplicate entries, and map existing Fusion 26 selections to Fusion 27.
+* Clearly show the saved native plugin screen mode and mark the selected mode.
 
 = 1.1.7 =
 * Display Techn editions as Partner 25, 26 and 27 Plugins in the AlphaSys Collections list and label the grouped submenu with the newest selected Partner edition. Keep collection IDs and Techn authorship intact.

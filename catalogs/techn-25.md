@@ -1,4 +1,4 @@
-# Partner 25 Plugins
+# Partner 25
 
 **Type:** Hosted
 **Status:** Supported

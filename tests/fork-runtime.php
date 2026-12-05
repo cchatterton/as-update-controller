@@ -23,9 +23,15 @@ $techn = json_decode((string) file_get_contents($techn_repo . '/catalogue.json')
 $fusion = json_decode((string) file_get_contents($root . '/tests/fixtures/fusion-index-v3.json'), true);
 $activity = json_decode((string) file_get_contents($root . '/collection-activity.json'), true);
 $validated = asuc_catalog_registry_validate($registry);
-fork_assert(!is_wp_error($validated) && count($validated['catalogs']) === 5, 'independent AlphaSys registry has five valid collections');
-fork_assert($validated['catalogs']['techn-27']['name'] === 'Partner 27 Plugins' && $validated['catalogs']['techn-26']['name'] === 'Partner 26 Plugins' && $validated['catalogs']['techn-25']['name'] === 'Partner 25 Plugins', 'Techn editions have Partner display names in the AlphaSys registry');
-fork_assert($validated['catalogs']['alphasys-26']['name'] === 'AlphaSys' && $validated['catalogs']['fusion-26']['name'] === 'Fusion', 'AlphaSys and Fusion collection names stay unchanged');
+fork_assert(!is_wp_error($validated) && count($validated['catalogs']) === 7, 'independent AlphaSys registry has seven valid collection releases');
+fork_assert($validated['catalogs']['techn-27']['name'] === 'Partner' && $validated['catalogs']['techn-26']['name'] === 'Partner' && $validated['catalogs']['techn-25']['name'] === 'Partner', 'Techn editions share the Partner collection name in the AlphaSys registry');
+fork_assert($validated['catalogs']['alphasys-26']['name'] === 'AlphaSys' && $validated['catalogs']['fusion-27']['name'] === 'Fusion', 'AlphaSys and Fusion collection names stay unchanged');
+$premium_ids = ['admin-columns-pro', 'advanced-custom-fields-pro', 'gravityforms', 'independent-analytics-pro', 'relevanssi-premium'];
+$addon_ids = ['gravityformsadvancedpostcreation', 'gravityformssalesforce', 'gravityformsstripe', 'gravityformssurvey', 'gravityformswebhooks'];
+fork_assert(array_keys($validated['catalogs']['premium-27']['plugins']) === $premium_ids && array_keys($validated['catalogs']['gf-addon-27']['plugins']) === $addon_ids, 'Premium and GF Addon contain the requested five mirror plugins each');
+$mirror_ids = [];
+foreach (['fusion-27', 'premium-27', 'gf-addon-27'] as $catalog_id) { foreach ($validated['catalogs'][$catalog_id]['plugins'] as $entry) { $mirror_ids[] = $entry['id']; } }
+fork_assert(count($mirror_ids) === 24 && count(array_unique($mirror_ids)) === 24, 'all mirror plugins belong to exactly one release 27 collection');
 fork_assert(isset($validated['catalogs']['alphasys-26']['plugins']['as-update-controller']) && !isset($validated['catalogs']['techn-27']['plugins']['tn-update-controller']), 'AlphaSys is the required controller in its own registry');
 fork_assert(!is_wp_error(asuc_hub_validate_tn_feed($techn, $validated['catalogs'])), 'Techn source is verified against AlphaSys-owned collection identities');
 $invalid = $registry; $invalid['catalogs'][0]['plugins'][0]['author'] = 'AlphaSys';
@@ -36,11 +42,11 @@ fork_assert(is_wp_error(asuc_save_catalog_selection(['techn-27'])), 'a site cann
 
 $saved = [];
 foreach (['catalogue', 'check', 'catalog_registry', 'catalog_selection', 'tn_catalogue', 'fusion_mirror', 'hub_activity', 'hub_other_details', 'hide_native_plugins', 'hub_checked_at', 'hub_check_errors', 'hub_batch'] as $key) { $saved[$key] = asuc_get($key, null); }
-$older_registry = $registry; $older_registry['revision'] = 1;
-foreach ($older_registry['catalogs'] as &$older_catalog) { if ($older_catalog['collection'] === 'techn') { $older_catalog['name'] = 'Techn'; } }
+$older_registry = $registry; $older_registry['revision'] = 2;
+foreach ($older_registry['catalogs'] as &$older_catalog) { if ($older_catalog['collection'] === 'techn') { $older_catalog['name'] = 'Partner ' . $older_catalog['release'] . ' Plugins'; } }
 unset($older_catalog);
 asuc_put('catalog_registry', $older_registry);
-fork_assert(asuc_catalogs()['techn-27']['name'] === 'Partner 27 Plugins', 'bundled revision supersedes older saved labels on upgrade');
+fork_assert(asuc_catalogs()['techn-27']['name'] === 'Partner', 'bundled revision supersedes older saved labels on upgrade');
 $calls = [];
 $intercept = static function ($pre, $args, $url) use (&$calls, $registry, $alpha, $techn, $fusion, $activity) {
     $base = strtok($url, '?');
@@ -52,28 +58,29 @@ $intercept = static function ($pre, $args, $url) use (&$calls, $registry, $alpha
 add_filter('pre_http_request', $intercept, 10, 3);
 try {
     asuc_put('catalog_selection', ['alphasys-26', 'techn-27', 'fusion-26']);
+    fork_assert(in_array('fusion-27', asuc_catalog_selection(), true) && !in_array('fusion-26', asuc_catalog_selection(), true), 'saved Fusion 26 selection maps to Fusion 27');
     $selected_names = asuc_selected_collections();
-    fork_assert(($selected_names['techn'] ?? '') === 'Partner 27 Plugins' && ($selected_names['alphasys'] ?? '') === 'AlphaSys' && ($selected_names['fusion'] ?? '') === 'Fusion', 'selected collection labels use Partner 27 while leaving other names intact');
+    fork_assert(($selected_names['techn'] ?? '') === 'Partner' && ($selected_names['alphasys'] ?? '') === 'AlphaSys' && ($selected_names['fusion'] ?? '') === 'Fusion', 'selected collection labels use Partner while leaving other names intact');
     asuc_put('catalog_selection', ['alphasys-26', 'techn-26']);
-    fork_assert((asuc_selected_collections()['techn'] ?? '') === 'Partner 26 Plugins', 'submenu follows the newest selected Partner edition');
-    asuc_put('catalog_selection', ['alphasys-26', 'techn-27', 'fusion-26']);
+    fork_assert((asuc_selected_collections()['techn'] ?? '') === 'Partner', 'collection name stays Partner when release 26 is selected');
+    asuc_put('catalog_selection', ['alphasys-26', 'techn-27', 'fusion-27', 'premium-27', 'gf-addon-27']);
     $result = asuc_hub_check();
     fork_assert(!is_wp_error($result) && $result['status'] === 'complete', 'one explicit AlphaSys check refreshes selected collections');
     foreach ([ASUC_REGISTRY_URL, ASUC_CATALOGUE_URL, ASUC_TN_FEED_URL, ASUC_FUSION_FEED_URL, ASUC_ACTIVITY_URL] as $url) {
         fork_assert(count(array_filter($calls, static function ($called) use ($url) { return $called === $url; })) === 1, 'one request to ' . $url);
     }
     $items = asuc_hub_items();
-    fork_assert(isset($items['alphasys:as-update-controller']) && isset($items['techn:menubot']) && isset($items['fusion:disable-comments']), 'all three source collections render from separate cached feeds');
+    fork_assert(isset($items['alphasys:as-update-controller']) && isset($items['techn:menubot']) && isset($items['fusion:disable-comments']) && isset($items['premium:gravityforms']) && isset($items['gf-addon:gravityformsstripe']) && !isset($items['fusion:gravityforms']), 'all five selected collections render without duplicate mirrors');
     global $submenu;
     unset($submenu['plugins.php']);
     do_action('admin_menu');
     $menu_slugs = array_column($submenu['plugins.php'] ?? [], 2);
-    fork_assert(array_slice($menu_slugs, -5) === ['asuc-techn', 'asuc-alphasys', 'asuc-fusion', 'asuc-other', 'asuc'] || array_slice($menu_slugs, -5) === ['asuc-alphasys', 'asuc-techn', 'asuc-fusion', 'asuc-other', 'asuc'], 'AlphaSys owns its selected collection menus and Collections page');
+    fork_assert(array_slice($menu_slugs, -7) === ['asuc-techn', 'asuc-alphasys', 'asuc-fusion', 'asuc-premium', 'asuc-gf-addon', 'asuc-other', 'asuc'], 'AlphaSys owns its selected collection menus and Collections page');
     $menu_labels = array_column($submenu['plugins.php'] ?? [], 0, 2);
-    fork_assert(($menu_labels['asuc-techn'] ?? '') === 'Partner 27 Plugins' && ($menu_labels['asuc-alphasys'] ?? '') === 'AlphaSys Plugins' && ($menu_labels['asuc-fusion'] ?? '') === 'Fusion Plugins', 'submenu shows Partner edition and preserves other collection labels');
+    fork_assert(($menu_labels['asuc-techn'] ?? '') === 'Partner Plugins' && ($menu_labels['asuc-alphasys'] ?? '') === 'AlphaSys Plugins' && ($menu_labels['asuc-fusion'] ?? '') === 'Fusion Plugins' && ($menu_labels['asuc-premium'] ?? '') === 'Premium Plugins' && ($menu_labels['asuc-gf-addon'] ?? '') === 'GF Addon Plugins', 'submenus show each collection name once');
     $_GET['page'] = 'asuc-techn'; $_GET['tab'] = 'health';
     ob_start(); asuc_hub_render_admin(); $partner_html = ob_get_clean();
-    fork_assert(strpos($partner_html, '<h1>Partner 27 Plugins</h1>') !== false && strpos($partner_html, 'Partner 27 Plugins Plugins') === false, 'Partner page heading uses the full edition label once');
+    fork_assert(strpos($partner_html, '<h1>Partner</h1>') !== false && strpos($partner_html, 'Partner Plugins Plugins') === false, 'Partner page heading uses the collection name once');
     fork_assert(!isset($items['techn:tn-update-controller']), 'TN controller is not duplicated in the AlphaSys-led collection');
     fork_assert(is_wp_error(asuc_hub_start_batch(['techn:tn-update-controller'], 'install')), 'TN controller cannot be installed through an absent AS collection identity');
     if (empty($items['alphasys:as-qs-gf-relay']['match'])) {
@@ -88,8 +95,8 @@ try {
     ob_start(); asuc_hub_render_admin(); $catalog_html = ob_get_clean();
     fork_assert(strpos($catalog_html, 'name="visibility_mode"') === false, 'collection Catalog tab has no duplicate visibility setting');
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
-    fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
-    fork_assert(strpos($collections_html, 'Partner 27 Plugins') !== false && strpos($collections_html, 'Partner 26 Plugins') !== false && strpos($collections_html, 'Partner 25 Plugins') !== false, 'all Partner edition names appear in Collections');
+    fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode: <strong>Dev/Staging</strong>') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
+    fork_assert(substr_count($collections_html, '<strong>Partner</strong>') === 3 && strpos($collections_html, '</td><td>27</td>') !== false && strpos($collections_html, '</td><td>26</td>') !== false && strpos($collections_html, '</td><td>25</td>') !== false, 'Partner appears for all three releases with separate release numbers');
     fork_assert(strpos($collections_html, 'In Production, hosted plugins managed by selected collections are hidden from native WordPress plugin lists and update counts.') !== false, 'Production visibility explanation identifies hosted plugins clearly');
     $_GET['tab'] = 'health';
     $real_activity = asuc_get('hub_activity');
@@ -124,7 +131,7 @@ try {
     set_current_screen('plugins');
     asuc_put('hide_native_plugins', true);
     ob_start(); asuc_hub_render_registry(); $production_html = ob_get_clean();
-    fork_assert(strpos($production_html, 'name="visibility_mode" value="production" checked') !== false, 'previously enabled hiding maps to Production');
+    fork_assert(strpos($production_html, 'name="visibility_mode" value="production" checked') !== false && strpos($production_html, 'Saved mode: <strong>Production</strong>') !== false, 'previously enabled hiding shows Production as the saved mode');
     $hidden = asuc_native_hidden_files();
     fork_assert(isset($hidden['menubot/menubot.php']), 'trusted hosted collection plugin is hidden from native lists');
     fork_assert(!isset($hidden['disable-comments/disable-comments.php']) && !isset($hidden['asuc-test-other/asuc-test-other.php']), 'mirrored and Other plugins stay visible in Production');

@@ -119,7 +119,7 @@ function asuc_hub_render_health(array $screen, array $items): void {
     $current_days_back = ((int) $current_local->format('w') - $start_day + 7) % 7;
     $current_week_start = $current_local->setTime(0, 0)->modify('-' . $current_days_back . ' days');
     $current_week = $current_week_start->getTimestamp() === $week_start->getTimestamp();
-    $kind = $screen['id'] === 'fusion' ? 'Published mirror packages' : 'Published stable releases';
+    $kind = in_array($screen['id'], ['fusion', 'premium', 'gf-addon'], true) ? 'Published mirror packages' : 'Published stable releases';
     echo '<p class="description">' . esc_html($kind) . ' · ' . esc_html($covered) . ' of ' . esc_html($supported) . ' source-backed plugins covered · activity snapshot ' . esc_html(wp_date('j M Y, H:i', $activity['published_at'])) . '</p>';
     if ($covered < $supported) { echo '<p class="asuc-warning">Some plugin sources are missing from this activity snapshot; counts may be incomplete.</p>'; }
     $latest_label = $last ? ($current_week ? human_time_diff($last, $now) . ' ago' : wp_date('j M Y', $last)) : 'Not available';

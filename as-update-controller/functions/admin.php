@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) { exit; }
 function asuc_menu(): void {
     if (is_multisite() && !is_network_admin()) { return; }
     foreach (asuc_selected_collections() as $collection => $name) {
-        $label = $collection === 'techn' ? $name : $name . ' Plugins';
+        $label = $name . ' Plugins';
         add_submenu_page('plugins.php', $label, $label, 'update_plugins', 'asuc-' . $collection, 'asuc_hub_render_admin');
     }
     add_submenu_page('plugins.php', 'Other Plugins', 'Other Plugins', 'update_plugins', 'asuc-other', 'asuc_hub_render_admin');

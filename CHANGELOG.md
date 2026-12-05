@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.8 - 2026-12-05
+
+- Show Partner as the collection name for the Techn-authored 27, 26 and 25 releases, with release numbers only in the Release column.
+- Label the grouped submenu Partner Plugins once. Preserve AlphaSys, Partner collection IDs and TN controller behaviour.
+- Split the Fusion mirrors into Fusion 27, Premium 27 and GF Addon 27, with ten requested plugins moved out of Fusion and saved Fusion 26 selections mapped to Fusion 27.
+- Show the saved Dev/Staging or Production mode next to a clearer selected mode control.
+
 ## 1.1.7 - 2026-12-05
 
 - Rename the Techn 25, 26 and 27 collection display labels to Partner 25, 26 and 27 Plugins in the AlphaSys controller.

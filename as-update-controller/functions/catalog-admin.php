@@ -13,7 +13,7 @@ function asuc_hub_screen(): array {
     $id = substr($page, 0, 5) === 'asuc-' ? substr($page, 5) : '';
     $collections = asuc_selected_collections();
     if (isset($collections[$id])) {
-        return ['id' => $id, 'title' => $id === 'techn' ? $collections[$id] : $collections[$id] . ' Plugins', 'name' => $collections[$id]];
+        return ['id' => $id, 'title' => $collections[$id] . ' Plugins', 'name' => $collections[$id]];
     }
     return [];
 }
@@ -43,16 +43,16 @@ function asuc_hub_render_registry(): void {
     foreach ($catalogs as $id => $catalog) {
         $checked = in_array($id, $selected, true);
         $disabled = !$can_select || ($catalog['status'] === 'archived' && !$checked);
-        $display_name = asuc_catalog_display_name($catalog, $catalogs);
+        $display_name = asuc_collection_name($catalog['collection'], $catalogs);
         echo '<tr><td><input type="checkbox" id="asuc-catalog-' . esc_attr($id) . '" name="catalogs[]" value="' . esc_attr($id) . '"' . checked($checked, true, false) . ($disabled ? ' disabled' : '') . '></td><td><label for="asuc-catalog-' . esc_attr($id) . '"><strong>' . esc_html($display_name) . '</strong></label>';
         if (!empty($catalog['notice'])) { echo '<p class="description">' . esc_html($catalog['notice']) . '</p>'; }
         $listing = 'https://github.com/cchatterton/as-update-controller/blob/main/catalogs/' . rawurlencode($id) . '.md';
         $updated = $catalog['last_updated'] !== '' ? wp_date('j M Y', strtotime($catalog['last_updated'] . ' 12:00 UTC')) : '—';
-        echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html($catalog['collection'] === 'techn' ? $display_name : $display_name . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
+        echo '</td><td>' . esc_html($catalog['release']) . '</td><td>' . esc_html(ucfirst($catalog['type'])) . '</td><td>' . esc_html(ucwords(str_replace('_', ' ', $catalog['status']))) . '</td><td>' . esc_html($updated) . '</td><td><a href="' . esc_url($listing) . '" target="_blank" rel="noopener noreferrer">View ' . esc_html(count($catalog['plugins'])) . ' plugins<span class="screen-reader-text"> in ' . esc_html($display_name . ' ' . $catalog['release']) . ' (opens in a new tab)</span></a></td></tr>';
     }
     echo '</tbody></table></div>';
     $mode = asuc_get('hide_native_plugins', false) ? 'production' : 'development';
-    echo '<fieldset class="asuc-mode-setting"><legend>Native WordPress plugin screens</legend><div class="asuc-mode-options">';
+    echo '<fieldset class="asuc-mode-setting"><legend>Native WordPress plugin screens</legend><p class="asuc-mode-current">Saved mode: <strong>' . esc_html($mode === 'production' ? 'Production' : 'Dev/Staging') . '</strong></p><div class="asuc-mode-options">';
     foreach (['development' => 'Dev/Staging', 'production' => 'Production'] as $value => $label) {
         echo '<label><input type="radio" name="visibility_mode" value="' . esc_attr($value) . '"' . checked($mode, $value, false) . ($can_select ? '' : ' disabled') . '><span>' . esc_html($label) . '</span></label>';
     }
@@ -95,7 +95,7 @@ function asuc_hub_render_admin(): void {
     }
     $declaration = in_array($screen['id'], ['alphasys', 'techn'], true);
     $header_title = $declaration ? 'Built in the open. Maintained with care.' : 'Selected plugins. Simple updates.';
-    $header_copy = $declaration ? 'Plugins in this collection are designed, developed and maintained by AlphaSys and its partners. They are open source and may be copied, cloned or forked under their respective licences. Each includes release notes and documentation covering its use, functions and features.' : ($screen['id'] === 'fusion' ? 'Manage mirrored packages from their respective publishers. Availability and licensing vary by plugin.' : 'Manage installed plugins outside your selected collections.');
+    $header_copy = $declaration ? 'Plugins in this collection are designed, developed and maintained by AlphaSys and its partners. They are open source and may be copied, cloned or forked under their respective licences. Each includes release notes and documentation covering its use, functions and features.' : (in_array($screen['id'], ['fusion', 'premium', 'gf-addon'], true) ? 'Manage mirrored packages from their respective publishers. Availability and licensing vary by plugin.' : 'Manage installed plugins outside your selected collections.');
     echo '<header class="asuc-header"><h2>' . esc_html($header_title) . '</h2><p>' . esc_html($header_copy) . '</p><div class="asuc-header-bottom"><span>' . esc_html($count) . ' installed · ' . esc_html(count($available)) . ' updates available</span><button type="button" class="button asuc-primary" data-check>Check for updates</button></div></header>';
     $errors = (array) asuc_get('hub_check_errors');
     echo '<div class="asuc-status"><span>' . ($checked ? 'Last checked ' . esc_html(wp_date('j M Y, H:i', $checked)) : 'Never checked. Check for updates to load current releases.') . ($errors ? ' · Some sources could not be checked.' : '') . '</span></div>';
