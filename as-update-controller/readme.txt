@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, alphasys
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ An AlphaSys-led Collections controller with guided plugin updates.
 
 AS Update Controller is an AlphaSys-branded fork of TN Update Controller's Collections workflow. It publishes its own collection registry and AlphaSys release feed. AlphaSys 26 is selected on new sites; Partner releases 25, 26 and 27 (Techn-authored), Fusion 27, Premium 27 and GF Addon 27 are available. At least one AlphaSys release containing this controller must remain selected.
 
-Each selected collection has Health check, Updates available and Catalog tabs. An explicit Check for updates reads the AlphaSys registry, release and activity feeds, selected Techn and Fusion feeds, and WordPress's existing plugin update providers. The activity snapshot shows releases across 12 completed weeks, the average per week, this week so far and the latest release; Fusion shows mirror package releases rather than upstream development. Normal page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and ZIP root before installation. New installs remain inactive; updates preserve activation state. Checks are manual only.
+Each selected collection has Collection Health, Updates available and Plugins tabs. An explicit Check for updates reads the AlphaSys registry, release and activity feeds, selected Techn and Fusion feeds, and WordPress's existing plugin update providers. The activity snapshot shows releases across 12 completed weeks, the average per week, this week so far and the latest release; Fusion shows mirror package releases rather than upstream development. Normal page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and ZIP root before installation. New installs remain inactive; updates preserve activation state. Checks are manual only.
 
 The Dev/Staging and Production control at the bottom of Plugins > Collections sets whether hosted plugins in selected collections appear in native WordPress plugin lists and update counts. Production hides hosted plugins; Dev/Staging shows them. Mirrored and Other plugins remain visible in both modes. Save collections applies the choice. The controller remains visible for recovery. This presentation option does not uninstall plugins or stop collection updates.
 
@@ -39,6 +39,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 1.1.9 =
+* Rename the collection tabs to Collection Health and Plugins for clearer navigation.
 
 = 1.1.8 =
 * Show Partner as the collection name for releases 25, 26 and 27, with one Partner Plugins submenu. Keep the release numbers in their own column.

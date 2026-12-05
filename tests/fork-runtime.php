@@ -90,10 +90,12 @@ try {
     $before = count($calls);
     $_GET['page'] = 'asuc-alphasys';
     ob_start(); asuc_hub_render_admin(); $html = ob_get_clean();
-    fork_assert(strpos($html, 'Health check') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
+    fork_assert(strpos($html, 'Collection Health') !== false && strpos($html, 'Collection activity') !== false && count($calls) === $before, 'default health page renders without HTTP requests');
     $_GET['tab'] = 'catalog';
     ob_start(); asuc_hub_render_admin(); $catalog_html = ob_get_clean();
-    fork_assert(strpos($catalog_html, 'name="visibility_mode"') === false, 'collection Catalog tab has no duplicate visibility setting');
+    fork_assert(strpos($catalog_html, 'name="visibility_mode"') === false, 'collection Plugins tab has no duplicate visibility setting');
+    fork_assert(strpos($catalog_html, '>Plugins</a>') !== false && strpos($catalog_html, '>Catalog</a>') === false, 'collection tab is labelled Plugins');
+    fork_assert(strpos($catalog_html, '>Collection Health</a>') !== false && strpos($catalog_html, '>Health check</a>') === false, 'first collection tab is labelled Collection Health');
     ob_start(); asuc_hub_render_registry(); $collections_html = ob_get_clean();
     fork_assert(strpos($collections_html, 'name="visibility_mode" value="development"') !== false && strpos($collections_html, 'name="visibility_mode" value="production"') !== false && strpos($collections_html, 'Saved mode: <strong>Dev/Staging</strong>') !== false && strpos($collections_html, 'Save collections') !== false, 'two-way visibility control stays below the Collections table');
     fork_assert(substr_count($collections_html, '<strong>Partner</strong>') === 3 && strpos($collections_html, '</td><td>27</td>') !== false && strpos($collections_html, '</td><td>26</td>') !== false && strpos($collections_html, '</td><td>25</td>') !== false, 'Partner appears for all three releases with separate release numbers');

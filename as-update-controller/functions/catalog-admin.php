@@ -100,7 +100,7 @@ function asuc_hub_render_admin(): void {
     $errors = (array) asuc_get('hub_check_errors');
     echo '<div class="asuc-status"><span>' . ($checked ? 'Last checked ' . esc_html(wp_date('j M Y, H:i', $checked)) : 'Never checked. Check for updates to load current releases.') . ($errors ? ' · Some sources could not be checked.' : '') . '</span></div>';
     echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr($screen['title']) . '">';
-    foreach (['health' => 'Health check', 'installed' => 'Updates available', 'catalog' => 'Catalog'] as $key => $label) {
+    foreach (['health' => 'Collection Health', 'installed' => 'Updates available', 'catalog' => 'Plugins'] as $key => $label) {
         $has_badge = $key === 'installed' && $available;
         $badge = $has_badge ? ' <span class="asuc-update-badge" aria-hidden="true">' . esc_html(count($available)) . '</span>' : '';
         echo '<a class="nav-tab ' . ($tab === $key ? 'nav-tab-active' : '') . '" href="' . esc_url(asuc_hub_url($key, sanitize_key(wp_unslash($_GET['page'])))) . '"' . ($has_badge ? ' aria-label="Updates available: ' . esc_attr(count($available)) . '"' : '') . '>' . esc_html($label) . $badge . '</a>';

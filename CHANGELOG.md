@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.9 - 2026-12-05
+
+- Rename the collection Health check and Catalog tabs to Collection Health and Plugins. Their contents and URLs remain the same.
+
 ## 1.1.8 - 2026-12-05
 
 - Show Partner as the collection name for the Techn-authored 27, 26 and 25 releases, with release numbers only in the Release column.
