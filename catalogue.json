@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:28:21.050362+00:00",
+  "published_at": "2026-12-05T01:35:06.714932+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -173,14 +173,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.12.0",
-      "tag": "v0.12.0",
+      "version": "0.12.1",
+      "tag": "v0.12.1",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Add JS Quality with severity filters, rule help, and a browser-based static scan.",
-      "sha256": "f6dab879b0e70e24901942ab8acf8e750bc2a2d48601169b5eb22374f84ff790"
+      "body": "Place JS Quality immediately after JS Delivery.",
+      "sha256": "51962cdede47d23ed3c98012e4d29299b00f35d7c4049da18df60d45c35de777"
     },
     {
       "id": "as-ms-reporting",
