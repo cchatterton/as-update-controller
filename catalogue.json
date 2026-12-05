@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T01:16:04.518666+00:00",
+  "published_at": "2026-12-05T01:21:20.267333+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -332,14 +332,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.1.13",
-      "tag": "v1.1.13",
+      "version": "1.1.14",
+      "tag": "v1.1.14",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AS Update Controller 1.1.13\n\n- In Production mode, hide only the Installed Plugins, Add Plugin and Plugin File Editor submenu links. Dev/Staging keeps them visible.\n- Add direct Installed Plugins and Add Plugins links at the bottom of every Updates available tab.\n- Put a separate Check for updates button below Save collections on the Collections page. It checks all saved selected collections in one click.\n- Remove the redundant saved-mode label from the mode selector.\n\nInstall the attached as-update-controller.zip, not GitHub's source archive.\n",
-      "sha256": "ca37eaed6ec84f3bfdd9f570ebd96267c7729d3bb55d8606ad40297b426819f4"
+      "body": "AS Update Controller 1.1.14\n\n- Rename the Collections page setting to Controller Mode.\n- Remove the Production explanation and the extra text below the action buttons.\n- Place Save collections and Check for updates side by side as separate actions.\n\nInstall the attached as-update-controller.zip, not GitHub's source archive.\n",
+      "sha256": "34e8d34aa0db63f769242f281eb7e8afc30f5db41f67c44bbf79216aebf37d33"
     },
     {
       "id": "as-utm-relay",
