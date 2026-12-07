@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-05T02:22:04.099249+00:00",
+  "published_at": "2026-12-07T02:29:50.943361+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.0",
-      "tag": "v0.1.0",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "# Changelog\n\nAll notable changes to AS QS GF Relay are recorded here.\n\n## 0.1.0 - 2026-11-30\n\n- Added ordered query-string and selected server attribute capture in a first-party cookie.\n- Added first and latest value population for Gravity Forms fields by Admin Field Label.\n- Added a native WordPress settings page for capture choices.\n",
-      "sha256": "abe155e91ac336ead89c5f33421138f4eab75b232472f3fe3f0f4334fda089a8"
+      "body": "- Capture only frontend page requests and skip same-site admin referrers.\n- Reset earlier cookie history that could contain admin or REST observations.\n- Add an optional anonymous cookie viewer with readable JSON and Gravity Forms label mapping.\n",
+      "sha256": "5b975fa4f6694d3d7bca9c5dcbb19a60b836bf079ba41f682a8dda956e6fd4b7"
     },
     {
       "id": "as-qs-relay",
