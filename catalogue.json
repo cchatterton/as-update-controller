@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T03:05:33.944751+00:00",
+  "published_at": "2026-12-07T07:03:38.890672+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.4",
-      "tag": "v0.1.4",
+      "version": "0.1.5",
+      "tag": "v0.1.5",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Changed\n\n- Show query-string and selected server values, including referrers, in separate first/latest tables on the cookie viewer.\n- Record the page ID and visit date for the last 20 frontend page visits, preserving existing version 2 cookie observations.\n",
-      "sha256": "09a16d11e64c540bc61d02df85c07f4b3d90902c257c4eafee9bc85a015b6129"
+      "body": "## Changed\n\n- Simplify the cookie viewer to one four-column Gravity Forms mapping table containing first and latest query-string and server values from the visitor's cookie.\n- Keep only the Gravity Forms setup instruction and clear-cookie button above the table.\n",
+      "sha256": "e1b2b07510a1bcd941548c59649200decd78f58778edcda81be6f426bd161686"
     },
     {
       "id": "as-qs-relay",

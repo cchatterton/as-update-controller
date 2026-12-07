@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T03:05:34.084010Z",
+  "published_at": "2026-12-07T07:03:38.975892Z",
   "window_days": 365,
   "repositories": {
     "cchatterton/AS-Relevansi": [
@@ -988,6 +988,10 @@
       }
     ],
     "cchatterton/as-qs-gf-relay": [
+      {
+        "tag": "v0.1.5",
+        "published_at": "2026-12-07T07:03:24Z"
+      },
       {
         "tag": "v0.1.4",
         "published_at": "2026-12-07T03:05:21Z"
