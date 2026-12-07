@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T07:33:49.214193+00:00",
+  "published_at": "2026-12-07T07:41:30.290243+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.7",
-      "tag": "v0.1.7",
+      "version": "0.1.8",
+      "tag": "v0.1.8",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Changed\n\n- Show First / Last, Key, and Value in three columns.\n- Click a key or value to copy it to the clipboard, with a brief confirmation.\n- Use one consistent 14px font across the cookie viewer.\n",
-      "sha256": "e1a2eb39007539237040bfed2f755d49c41b92e0335a165a4a8b6a190d9507f4"
+      "body": "## Changed\n\n- Keep viewer cells on one line and show an ellipsis when a key or value is too long.\n- Show the full text on hover and copy the full text when clicked.\n",
+      "sha256": "1dd4b7e53d1202eae5e2ec2013691e6775b1e5037f95b0026ddc42eeba2441f2"
     },
     {
       "id": "as-qs-relay",
