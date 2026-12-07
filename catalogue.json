@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T07:03:38.890672+00:00",
+  "published_at": "2026-12-07T07:14:45.642707+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.5",
-      "tag": "v0.1.5",
+      "version": "0.1.6",
+      "tag": "v0.1.6",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Changed\n\n- Simplify the cookie viewer to one four-column Gravity Forms mapping table containing first and latest query-string and server values from the visitor's cookie.\n- Keep only the Gravity Forms setup instruction and clear-cookie button above the table.\n",
-      "sha256": "e1b2b07510a1bcd941548c59649200decd78f58778edcda81be6f426bd161686"
+      "body": "## Changed\n\n- Show first and latest Gravity Forms keys and cookie values in readable two-column rows.\n- Add a copy button for each mapping key.\n- Stack rows as cards on narrow screens.\n",
+      "sha256": "857d8bdb109f62f4f447f8fa67a4ab186f66a31ad24690c2d698a206c4f4b81b"
     },
     {
       "id": "as-qs-relay",
