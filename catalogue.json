@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T07:45:30.060722+00:00",
+  "published_at": "2026-12-07T07:57:21.442614+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.9",
-      "tag": "v0.1.9",
+      "version": "0.1.10",
+      "tag": "v0.1.10",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Changed\n\n- Bold the cookie viewer title and the First / Last, Key, and Value table headings.\n",
-      "sha256": "3846d04b48eb415ae3e06642108f8fe1f69cc7e278b3b2086eeb0d62a6b18509"
+      "body": "## Changed\n\n- Clear the visitor's relay cookie after a successful non-spam Gravity Forms submission when the submitted form has an enabled relay mapping with a stored value.\n- Keep the cookie for unrelated, disabled, and spam submissions.\n- Prevent the submission request from recreating the cookie after it is cleared.\n",
+      "sha256": "20b6ddbfd8558c622433fc90c4e9052f51012760bd5c198cabf0954e1e351f37"
     },
     {
       "id": "as-qs-relay",
