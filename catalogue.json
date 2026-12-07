@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T07:41:30.290243+00:00",
+  "published_at": "2026-12-07T07:45:30.060722+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.8",
-      "tag": "v0.1.8",
+      "version": "0.1.9",
+      "tag": "v0.1.9",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Changed\n\n- Keep viewer cells on one line and show an ellipsis when a key or value is too long.\n- Show the full text on hover and copy the full text when clicked.\n",
-      "sha256": "1dd4b7e53d1202eae5e2ec2013691e6775b1e5037f95b0026ddc42eeba2441f2"
+      "body": "## Changed\n\n- Bold the cookie viewer title and the First / Last, Key, and Value table headings.\n",
+      "sha256": "3846d04b48eb415ae3e06642108f8fe1f69cc7e278b3b2086eeb0d62a6b18509"
     },
     {
       "id": "as-qs-relay",
