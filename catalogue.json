@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T02:29:50.943361+00:00",
+  "published_at": "2026-12-07T02:40:55.101383+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.1",
-      "tag": "v0.1.1",
+      "version": "0.1.2",
+      "tag": "v0.1.2",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "- Capture only frontend page requests and skip same-site admin referrers.\n- Reset earlier cookie history that could contain admin or REST observations.\n- Add an optional anonymous cookie viewer with readable JSON and Gravity Forms label mapping.\n",
-      "sha256": "5b975fa4f6694d3d7bca9c5dcbb19a60b836bf079ba41f682a8dda956e6fd4b7"
+      "body": "- Add a clear button to the anonymous cookie viewer so a test browser can start a fresh first/latest history.\n",
+      "sha256": "8768fd1e7704bf3d58a7fb27d04b4937c2c564a819bac68ab094f243061f897d"
     },
     {
       "id": "as-qs-relay",
