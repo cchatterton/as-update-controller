@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T03:16:30.164626+00:00",
+  "published_at": "2026-12-09T03:26:31.595625+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.2",
-      "tag": "v0.4.2",
+      "version": "0.4.3",
+      "tag": "v0.4.3",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Native AI provider recognition\n\n- AI Pattern Gen now uses the same configured-provider registry check as AlphaBlock, so an available native OpenAI connector opens the generator.\n- Model-specific image capability is checked when Generate is submitted, with a direct error if the selected connector cannot interpret the pasted mockups.\n- The prompt requests JSON as text and validates the resulting native Gutenberg block plan before copying or saving.\n",
-      "sha256": "2fba21ea2ad9afe50f60eae4f1eebc69ed6764258ce0c2b7a19baed49f2f2127"
+      "body": "## AI Pattern Gen diagnostics\n\n- Atoms > AI Pattern Gen now opens regardless of connector detection. Generate remains available and submits directly to the WordPress AI Client.\n- A copyable diagnostics panel reports WordPress AI availability, registered and configured provider IDs, and advisory image support. It does not include API keys.\n- When generation fails, the page shows the native AI error code and message.\n- Settings > Connectors remains linked from the generator page.\n",
+      "sha256": "62b0de9e8bf004b1782b5c016e149a14340410e96bcc67859e1a0219334655af"
     },
     {
       "id": "as-content-stream",
