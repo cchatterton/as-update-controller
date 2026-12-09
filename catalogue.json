@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T06:28:54.644077+00:00",
+  "published_at": "2026-12-09T06:35:03.598395+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.16",
-      "tag": "v0.4.16",
+      "version": "0.4.17",
+      "tag": "v0.4.17",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Direct Astra to produce WordPress block HTML without inline style attributes. Use native settings that serialize as classes and existing site classes; place remaining custom declarations in each block's Advanced Additional CSS via style.css.",
-      "sha256": "4f09cde951eea9d206c8abcbd117df29e25dea9ca44000b95c084cbceb220b07"
+      "body": "Give Astra the site's effective spacing tokens and utility class rules and ask it to prefer suitable shared spacing classes before using block Additional CSS. Maintain no inline HTML style attributes.",
+      "sha256": "c63a43ad52c123dfafba145e6d45ef6bf2935f8f4049ab0f2438242658990a83"
     },
     {
       "id": "as-content-stream",
