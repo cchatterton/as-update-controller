@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T06:54:02.288906+00:00",
+  "published_at": "2026-12-09T07:08:34.249257+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.20",
-      "tag": "v0.4.20",
+      "version": "0.4.21",
+      "tag": "v0.4.21",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Place optional guidance and the three Atomic Pattern output modes inside a collapsed Prompt customisation accordion. Preserve the default nearest-without-custom-CSS mode and current generation flow.",
-      "sha256": "7e8583bd70f2a704b7e64514603e37a644f765f242b2859a85b656a72ec999c4"
+      "body": "Use any compatible configured WordPress AI connector, with automatic provider selection or explicit provider choices in AI Settings. Show when a pasted mockup cannot be analysed by the connected provider.",
+      "sha256": "9660a23c5b9487259add3818abda5f5866bb7507b938d39756585e37f38cdd2b"
     },
     {
       "id": "as-content-stream",
