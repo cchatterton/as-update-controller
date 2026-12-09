@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T04:45:24.583435+00:00",
+  "published_at": "2026-12-09T05:13:56.646149+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.7",
-      "tag": "v0.4.7",
+      "version": "0.4.8",
+      "tag": "v0.4.8",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AI Pattern Gen now follows the working prompt runner response shape: fenced WordPress block markup, optional CSS fallback and setup notes. It displays the full AI response and separates the markup for copying. Plugin-specific gates for description length, required images, allowed blocks and serialization have been removed; an image-only request is accepted. The native AI connector, AS Local CSS and TN Pallet integrations remain.",
-      "sha256": "466c37f99d1a7379f43ab70d64d2b45526b190a454d5b8e9ab53fd01f928329c"
+      "body": "- Renamed Atoms > AI Pattern Gen to AI Generate and added Atomic Pattern, Card, and Complex Pattern choices.\n- Kept generation available for Atomic Pattern; Card and Complex Pattern show Under development.\n- Placed the three clipboard mockups before optional written guidance, and removed generated previews and direct draft Pattern saving.\n",
+      "sha256": "dcd9b43d56831e7c3426b756dd5c7dc9dabbc95044691d149806aa8a77bca231"
     },
     {
       "id": "as-content-stream",
