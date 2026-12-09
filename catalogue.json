@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T05:13:56.646149+00:00",
+  "published_at": "2026-12-09T05:16:44.897499+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.8",
-      "tag": "v0.4.8",
+      "version": "0.4.9",
+      "tag": "v0.4.9",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "- Renamed Atoms > AI Pattern Gen to AI Generate and added Atomic Pattern, Card, and Complex Pattern choices.\n- Kept generation available for Atomic Pattern; Card and Complex Pattern show Under development.\n- Placed the three clipboard mockups before optional written guidance, and removed generated previews and direct draft Pattern saving.\n",
-      "sha256": "dcd9b43d56831e7c3426b756dd5c7dc9dabbc95044691d149806aa8a77bca231"
+      "body": "- Put the clipboard mockups first in the Atomic Pattern workflow and moved connector diagnostics below the design inputs.\n- Kept guidance text at normal weight and used a consistent heading level for the three mockup targets.\n",
+      "sha256": "d20075f8591ec03fc0719800c5df8f102d19e5044e23be9977355ad31fd6ed40"
     },
     {
       "id": "as-content-stream",
