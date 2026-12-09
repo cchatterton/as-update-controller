@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T03:53:07.542180+00:00",
+  "published_at": "2026-12-09T04:15:33.536118+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.5",
-      "tag": "v0.4.5",
+      "version": "0.4.6",
+      "tag": "v0.4.6",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AI Pattern Gen now analyses pasted viewport mockups in parallel, then builds native blocks in a separate request. It shows progress for each stage, sets explicit native AI request timeouts, and limits the browser flow to three minutes. CSS sent to the model is shortened while the full stylesheet remains available for class validation and previews.",
-      "sha256": "9e3cc21f4f18eb488298b7632dfc6c63a79f3649b3259026480e7283abd4ebf1"
+      "body": "AI Pattern Gen now treats palette colours and CSS classes as design references rather than rejecting a generated pattern for a class or colour outside them. Safe Font Awesome icon markup can live inside native text blocks, including a valid nonbreaking space for empty icons. The text-only generation step receives the full AS Local CSS bundle.",
+      "sha256": "02c5960761f9c4482ec7054dc7bd5d58b48c0db840ba0ee3d44b4edefcc17e5b"
     },
     {
       "id": "as-content-stream",
