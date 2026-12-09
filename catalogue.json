@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T05:47:29.923050+00:00",
+  "published_at": "2026-12-09T05:54:44.432070+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.11",
-      "tag": "v0.4.11",
+      "version": "0.4.12",
+      "tag": "v0.4.12",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "- Kept the Generate button high contrast during processing and aligned its progress indicator with the label.\n- Moved provider status and the Connectors link into AI connector diagnostics.\n- Renamed the actions Generate Block Markup and Copy Block Markup.\n",
-      "sha256": "52dc08d3435e769cca4bb22e92f9ff558e13f0f16ae93bb9538ab9a3b500e693"
+      "body": "Require gpt-6.1-sol for both mockup analysis and block generation through the native OpenAI connector. Model selection is strict, with no fallback to Astra. Show the required model in connector diagnostics.",
+      "sha256": "8fdd2ebc9608c707d9e6128427f098095f553838f8338bb5ff0248f378dfda6a"
     },
     {
       "id": "as-content-stream",
