@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T06:35:03.598395+00:00",
+  "published_at": "2026-12-09T06:37:32.964337+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.17",
-      "tag": "v0.4.17",
+      "version": "0.4.18",
+      "tag": "v0.4.18",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Give Astra the site's effective spacing tokens and utility class rules and ask it to prefer suitable shared spacing classes before using block Additional CSS. Maintain no inline HTML style attributes.",
-      "sha256": "c63a43ad52c123dfafba145e6d45ef6bf2935f8f4049ab0f2438242658990a83"
+      "body": "Include compact global CSS variable definitions and TN Pallet variable guidance in Astra's generation context. Prefer existing variables and rem units over hardcoded px when per-block Additional CSS is necessary.",
+      "sha256": "19ee493de541917e3d6c644656a71bb7e4418eb3d678ab29404a71a6a6bacd71"
     },
     {
       "id": "as-content-stream",
