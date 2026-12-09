@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T06:47:55.395838+00:00",
+  "published_at": "2026-12-09T06:54:02.288906+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.19",
-      "tag": "v0.4.19",
+      "version": "0.4.20",
+      "tag": "v0.4.20",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Add three Atomic Pattern generation modes: nearest with no custom CSS (default), nearest with variable-based per-block CSS, and pixel-perfect to the pasted mockup with per-block CSS and px where needed. Preserve the two-call image analysis and Astra generation flow.",
-      "sha256": "298b630455664ea0f79fdccd05e5432b59dca2035030f1e72eb28305486ea7b7"
+      "body": "Place optional guidance and the three Atomic Pattern output modes inside a collapsed Prompt customisation accordion. Preserve the default nearest-without-custom-CSS mode and current generation flow.",
+      "sha256": "7e8583bd70f2a704b7e64514603e37a644f765f242b2859a85b656a72ec999c4"
     },
     {
       "id": "as-content-stream",
