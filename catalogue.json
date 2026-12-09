@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T03:26:31.595625+00:00",
+  "published_at": "2026-12-09T03:37:18.294158+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.3",
-      "tag": "v0.4.3",
+      "version": "0.4.4",
+      "tag": "v0.4.4",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AI Pattern Gen diagnostics\n\n- Atoms > AI Pattern Gen now opens regardless of connector detection. Generate remains available and submits directly to the WordPress AI Client.\n- A copyable diagnostics panel reports WordPress AI availability, registered and configured provider IDs, and advisory image support. It does not include API keys.\n- When generation fails, the page shows the native AI error code and message.\n- Settings > Connectors remains linked from the generator page.\n",
-      "sha256": "62b0de9e8bf004b1782b5c016e149a14340410e96bcc67859e1a0219334655af"
+      "body": "## Generation feedback\n\n- Generate now immediately changes to a loading state with a spinner and an in-place message beside the button.\n- The message updates elapsed time while WordPress waits for the AI connector, then shows success or the exact request error in the same place.\n- Requests that exceed three minutes end with a clear retry message. Refreshing the page is explained as clearing temporary pasted images.\n",
+      "sha256": "afe796636886ea8e401a771982a80440a5595d08665e50720a16ecac2241fd7f"
     },
     {
       "id": "as-content-stream",
