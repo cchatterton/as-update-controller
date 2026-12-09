@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T07:55:45.738696+00:00",
+  "published_at": "2026-12-09T08:01:13.367445+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.28",
-      "tag": "v0.4.28",
+      "version": "0.4.29",
+      "tag": "v0.4.29",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AI Generate now accounts for whether the Buttons Block spacing control is visible, preferring existing site gap classes when it is hidden.",
-      "sha256": "660283a11352784537569a179db33567291a991935292173284dca014e5308cc"
+      "body": "AI Generate now leaves native Image placeholders for icons without supplied assets, notices asymmetric corners, and prioritises reusable editable pattern structure over final artwork.",
+      "sha256": "82491c765650d4528e87a48a33795b4b10866a37e283e2aed8237cbabef890ab"
     },
     {
       "id": "as-content-stream",
