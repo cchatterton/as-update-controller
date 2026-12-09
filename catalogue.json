@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T06:08:22.234480+00:00",
+  "published_at": "2026-12-09T06:17:34.584784+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.14",
-      "tag": "v0.4.14",
+      "version": "0.4.15",
+      "tag": "v0.4.15",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Remove example-specific class preferences. Send the full site class inventory and favour CSS rules that match each mockup's description while keeping the generation prompt compact.",
-      "sha256": "ead18d933f359fb3d24010e1d792ef73d70a43188819d2374f506e3361aa26b2"
+      "body": "Include a compact index of shared site visual-effect classes in the Astra generation prompt, including pseudo-element rules such as emphasis. Ask Astra to reuse existing classes rather than duplicate their effects in block Additional CSS. Keeps the two-call flow.",
+      "sha256": "87eb0ec773604403d42a883e319a30f0712a184433c4e061e3f92a500dbb0cd4"
     },
     {
       "id": "as-content-stream",
