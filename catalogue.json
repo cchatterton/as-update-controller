@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T07:32:26.571859+00:00",
+  "published_at": "2026-12-09T07:43:10.317174+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.25",
-      "tag": "v0.4.25",
+      "version": "0.4.26",
+      "tag": "v0.4.26",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Restore the 0.4.23 generator prompt without icon-specific sizing guidance introduced in 0.4.24.",
-      "sha256": "c9f29250513384dc28804375240a5b85afe4157052267e13d8c9833b43823303"
+      "body": "AI Generate now sends the pasted atomic mockup to both analysis and markup generation, and prioritises native WordPress editor formatting such as Highlight over equivalent custom spans.",
+      "sha256": "7eff7d1cd3bbffaf9d424182d1e00cd65d7bec768addb9fee586509b699574bc"
     },
     {
       "id": "as-content-stream",
