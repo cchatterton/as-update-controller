@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T07:28:17.364456+00:00",
+  "published_at": "2026-12-09T07:32:26.571859+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.24",
-      "tag": "v0.4.24",
+      "version": "0.4.25",
+      "tag": "v0.4.25",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Keep compact icon and badge sizing distinct from parent spacing when translating a pasted mockup into block markup.",
-      "sha256": "98edd25e35e3b3271a350f1fea4894ac5621fd907c54e57db33fa550968c261a"
+      "body": "Restore the 0.4.23 generator prompt without icon-specific sizing guidance introduced in 0.4.24.",
+      "sha256": "c9f29250513384dc28804375240a5b85afe4157052267e13d8c9833b43823303"
     },
     {
       "id": "as-content-stream",
