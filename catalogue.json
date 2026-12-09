@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T07:43:10.317174+00:00",
+  "published_at": "2026-12-09T07:49:01.466617+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.26",
-      "tag": "v0.4.26",
+      "version": "0.4.27",
+      "tag": "v0.4.27",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AI Generate now sends the pasted atomic mockup to both analysis and markup generation, and prioritises native WordPress editor formatting such as Highlight over equivalent custom spans.",
-      "sha256": "7eff7d1cd3bbffaf9d424182d1e00cd65d7bec768addb9fee586509b699574bc"
+      "body": "Matched Generate Block Markup and Copy Block Markup button dimensions and spacing.",
+      "sha256": "6fcc9854ccc430ff422cd9370be4376efe414eff6d9a0bec0d8c22d8ac2b3dd0"
     },
     {
       "id": "as-content-stream",
