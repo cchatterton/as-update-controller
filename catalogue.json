@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.29",
-      "tag": "v0.4.29",
+      "version": "0.4.30",
+      "tag": "v0.4.30",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "AI Generate now leaves native Image placeholders for icons without supplied assets, notices asymmetric corners, and prioritises reusable editable pattern structure over final artwork.",
-      "sha256": "82491c765650d4528e87a48a33795b4b10866a37e283e2aed8237cbabef890ab"
+      "body": "AI connector errors now reach AI Generate as readable JSON instead of being replaced by the hosting gateway's generic 502 page. Caught exceptions are recorded in the WP Engine PHP error log.",
+      "sha256": "b9d570ba3754ef470a211f727152abdab975ff7fe4dafe4fbafbff5d0c8a9edb"
     },
     {
       "id": "as-content-stream",
