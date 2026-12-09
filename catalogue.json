@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T05:16:44.897499+00:00",
+  "published_at": "2026-12-09T05:26:56.553302+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.9",
-      "tag": "v0.4.9",
+      "version": "0.4.10",
+      "tag": "v0.4.10",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "- Put the clipboard mockups first in the Atomic Pattern workflow and moved connector diagnostics below the design inputs.\n- Kept guidance text at normal weight and used a consistent heading level for the three mockup targets.\n",
-      "sha256": "d20075f8591ec03fc0719800c5df8f102d19e5044e23be9977355ad31fd6ed40"
+      "body": "- Reduced Atomic Pattern to one clipboard mockup and moved the three viewport targets under Complex Pattern's Under development heading.\n- Collapsed Full AI response beneath the copyable markup.\n- Directed generation to use WordPress 7 per-block Additional CSS (`style.css`) on the relevant blocks instead of a separate site-wide CSS fallback.\n",
+      "sha256": "5ec54142106caa3ffa5fce8ff408061022796d4d5a28f288455536aab1628a2f"
     },
     {
       "id": "as-content-stream",
