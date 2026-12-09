@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T03:09:59.081102+00:00",
+  "published_at": "2026-12-09T03:16:30.164626+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.1",
-      "tag": "v0.4.1",
+      "version": "0.4.2",
+      "tag": "v0.4.2",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AI Pattern Gen connector flow\n\n- When no configured connector supports image interpretation, the Atoms submenu links administrators directly to Settings > Connectors.\n- When an image-capable connector is available, AI Pattern Gen opens with Generate available after entering a description and pasted mockup.\n- The image capability check now passes the image MIME type explicitly, matching TN Pallet's native AI check.\n",
-      "sha256": "662ec8253e64fff8ad7ff887a23293ce2a84b04ebc814e69ab76eb6296ec4b36"
+      "body": "## Native AI provider recognition\n\n- AI Pattern Gen now uses the same configured-provider registry check as AlphaBlock, so an available native OpenAI connector opens the generator.\n- Model-specific image capability is checked when Generate is submitted, with a direct error if the selected connector cannot interpret the pasted mockups.\n- The prompt requests JSON as text and validates the resulting native Gutenberg block plan before copying or saving.\n",
+      "sha256": "2fba21ea2ad9afe50f60eae4f1eebc69ed6764258ce0c2b7a19baed49f2f2127"
     },
     {
       "id": "as-content-stream",
