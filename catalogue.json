@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T02:59:06.414600+00:00",
+  "published_at": "2026-12-09T03:09:59.081102+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.0",
-      "tag": "v0.4.0",
+      "version": "0.4.1",
+      "tag": "v0.4.1",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## AI Pattern Gen\n\nAdds **Atoms \u2192 AI Pattern Gen** for generating editable Gutenberg sections from a description and one to three clipboard mockups (mobile, tablet, desktop).\n\n- Uses the configured WordPress AI connector. Clipboard images are temporary and are not added to Media Library.\n- Reads the AS Local CSS frontend bundle and TN Pallet editor palette when available. Administrators can add other HTTPS CSS sources.\n- Prefers site CSS, native block settings, existing classes, and then per-block CSS. WordPress serializes and validates generated blocks before copy or draft unsynced Pattern saving.\n- Includes mobile, tablet, and desktop previews.\n",
-      "sha256": "8f773955e07c9d7fd883d7699701c46017e2be927e024c377d6ddaad7c15d059"
+      "body": "## AI Pattern Gen connector flow\n\n- When no configured connector supports image interpretation, the Atoms submenu links administrators directly to Settings > Connectors.\n- When an image-capable connector is available, AI Pattern Gen opens with Generate available after entering a description and pasted mockup.\n- The image capability check now passes the image MIME type explicitly, matching TN Pallet's native AI check.\n",
+      "sha256": "662ec8253e64fff8ad7ff887a23293ce2a84b04ebc814e69ab76eb6296ec4b36"
     },
     {
       "id": "as-content-stream",
