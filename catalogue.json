@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T06:05:21.122733+00:00",
+  "published_at": "2026-12-09T06:08:22.234480+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.13",
-      "tag": "v0.4.13",
+      "version": "0.4.14",
+      "tag": "v0.4.14",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Use gpt-6.1-sol for mockup analysis and gpt-6.2-astra for block generation. Send relevant AS Local CSS rules and class names instead of the full bundle. Prefer editable block content and existing classes over generated CSS.",
-      "sha256": "1937f18ef7b353288d7feffe5ed9b207e7f07095d6213216b832f4c1ab210187"
+      "body": "Remove example-specific class preferences. Send the full site class inventory and favour CSS rules that match each mockup's description while keeping the generation prompt compact.",
+      "sha256": "ead18d933f359fb3d24010e1d792ef73d70a43188819d2374f506e3361aa26b2"
     },
     {
       "id": "as-content-stream",
