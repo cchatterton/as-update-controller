@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-07T08:06:03.781500+00:00",
+  "published_at": "2026-12-09T02:59:06.414600+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.3.6",
-      "tag": "v0.3.6",
+      "version": "0.4.0",
+      "tag": "v0.4.0",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Card usage scan results and their completion time are saved as Card post meta. The editor reloads saved results and shows the last scanned date and time. Interrupted scans preserve the previous snapshot.",
-      "sha256": "51f26144b67ee2236b92de181616d4e26e0628c4e9d3a51d4e509fc98cb1c589"
+      "body": "## AI Pattern Gen\n\nAdds **Atoms \u2192 AI Pattern Gen** for generating editable Gutenberg sections from a description and one to three clipboard mockups (mobile, tablet, desktop).\n\n- Uses the configured WordPress AI connector. Clipboard images are temporary and are not added to Media Library.\n- Reads the AS Local CSS frontend bundle and TN Pallet editor palette when available. Administrators can add other HTTPS CSS sources.\n- Prefers site CSS, native block settings, existing classes, and then per-block CSS. WordPress serializes and validates generated blocks before copy or draft unsynced Pattern saving.\n- Includes mobile, tablet, and desktop previews.\n",
+      "sha256": "8f773955e07c9d7fd883d7699701c46017e2be927e024c377d6ddaad7c15d059"
     },
     {
       "id": "as-content-stream",
