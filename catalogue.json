@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T03:37:18.294158+00:00",
+  "published_at": "2026-12-09T03:53:07.542180+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.4.4",
-      "tag": "v0.4.4",
+      "version": "0.4.5",
+      "tag": "v0.4.5",
       "requires": "6.3",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## Generation feedback\n\n- Generate now immediately changes to a loading state with a spinner and an in-place message beside the button.\n- The message updates elapsed time while WordPress waits for the AI connector, then shows success or the exact request error in the same place.\n- Requests that exceed three minutes end with a clear retry message. Refreshing the page is explained as clearing temporary pasted images.\n",
-      "sha256": "afe796636886ea8e401a771982a80440a5595d08665e50720a16ecac2241fd7f"
+      "body": "AI Pattern Gen now analyses pasted viewport mockups in parallel, then builds native blocks in a separate request. It shows progress for each stage, sets explicit native AI request timeouts, and limits the browser flow to three minutes. CSS sent to the model is shortened while the full stylesheet remains available for class validation and previews.",
+      "sha256": "9e3cc21f4f18eb488298b7632dfc6c63a79f3649b3259026480e7283abd4ebf1"
     },
     {
       "id": "as-content-stream",
