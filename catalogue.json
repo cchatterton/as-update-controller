@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T08:01:13.367445+00:00",
+  "published_at": "2026-12-13T22:27:50.032323+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.4.16",
-      "tag": "v1.4.16",
+      "version": "1.5.0",
+      "tag": "v1.5.0",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "- Align WordPress 7.0 / PHP 7.4 metadata, GPL/readme packaging and project-authored CSS units with current Codex standards.\n- Remove independent GitHub update checks and delegate updates to AlphaSys Update Controller. Keep Beta readiness and existing feature settings, package identity and domain restrictions.\n- Standardise update headers and controller-aware Install/Activate/Check links.\n\n\nReadiness remains Beta. Update through the matching author controller.\n",
-      "sha256": "40f64d18d0f692ba70d52cd059520d354ffc7ba73f2d6c40f9444eaca5438055"
+      "body": "\n- Upload raw Harvest CSV exports directly in the account editor while retaining the paste workflow.\n- Store notes with their entry dates and generate a cached month-to-date summary when the report opens.\n- Import only new entry occurrences from overlapping exports and attach dated notes to matching legacy rows.\n\n",
+      "sha256": "57396412b25fc7edb16f8b65a27b50aad741987d6ab3ec303412a5dbc20d4a38"
     },
     {
       "id": "as-qs-gf-relay",

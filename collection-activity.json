@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-09T08:01:13.469039Z",
+  "published_at": "2026-12-13T22:27:50.122949Z",
   "window_days": 365,
   "repositories": {
     "cchatterton/AS-Relevansi": [
@@ -1007,6 +1007,10 @@
     ],
     "cchatterton/as-ms-reporting": [
       {
+        "tag": "v1.5.0",
+        "published_at": "2026-12-13T22:17:37Z"
+      },
+      {
         "tag": "v1.4.16",
         "published_at": "2026-09-26T05:50:37Z"
       },
@@ -1502,6 +1506,26 @@
       }
     ],
     "cchatterton/fusion-controller": [
+      {
+        "tag": "mirror-wordfence-v9.2.1",
+        "published_at": "2026-12-10T16:57:58Z"
+      },
+      {
+        "tag": "mirror-cms-tree-page-view-v2.8.0",
+        "published_at": "2026-12-10T16:57:54Z"
+      },
+      {
+        "tag": "mirror-wpide-v3.6.7",
+        "published_at": "2026-12-09T15:01:08Z"
+      },
+      {
+        "tag": "mirror-query-monitor-v4.2.0",
+        "published_at": "2026-12-09T15:01:01Z"
+      },
+      {
+        "tag": "mirror-disable-comments-v2.9.3",
+        "published_at": "2026-12-09T15:00:56Z"
+      },
       {
         "tag": "mirror-wordfence-v9.2.0",
         "published_at": "2026-12-03T00:39:30Z"
