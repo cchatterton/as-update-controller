@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-13T22:47:25.139557+00:00",
+  "published_at": "2026-12-13T22:54:15.679058+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.5.2",
-      "tag": "v1.5.2",
+      "version": "1.5.3",
+      "tag": "v1.5.3",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Replace the JSON role map and missing-names box with editable people rows and role picklists.\n- Add newly discovered people as Other and pause the import for role review. Save to retry the retained CSV or upload it again.\n\n",
-      "sha256": "e81b7aa7acb3e61eca3fead096a99b276ca75d84a2de1e047e33a3da86057243"
+      "body": "\n- Align People and Roles fields and simplify row actions on desktop and narrow screens.\n- Replace the Variations JSON field with editable date and amount rows.\n- Remove the standalone This Month Notes editor box while preserving saved manual notes for legacy reports.\n\n",
+      "sha256": "ac5caa40a00e8569817be49e26bd3cba0f1c3fff20efa0e59a83de91505d8373"
     },
     {
       "id": "as-qs-gf-relay",
