@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-13T22:54:15.679058+00:00",
+  "published_at": "2026-12-13T23:02:50.935433+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.5.3",
-      "tag": "v1.5.3",
+      "version": "1.6.0",
+      "tag": "v1.6.0",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Align People and Roles fields and simplify row actions on desktop and narrow screens.\n- Replace the Variations JSON field with editable date and amount rows.\n- Remove the standalone This Month Notes editor box while preserving saved manual notes for legacy reports.\n\n",
-      "sha256": "ac5caa40a00e8569817be49e26bd3cba0f1c3fff20efa0e59a83de91505d8373"
+      "body": "\n- Move report entries into an indexed per-site table and verify each account's migration before cutover.\n- Preserve the original JSON snapshot and existing duplicate matching.\n- Replace the raw JSON editor with a read-only, paginated list filtered by month.\n\n",
+      "sha256": "5fe5caed2f5ba9483cd2064c62bfd2aeb3a3dad4d9b86bc774ac5f92239f3cd1"
     },
     {
       "id": "as-qs-gf-relay",
