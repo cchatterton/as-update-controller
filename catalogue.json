@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-13T22:27:50.032323+00:00",
+  "published_at": "2026-12-13T22:42:37.567994+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.5.0",
-      "tag": "v1.5.0",
+      "version": "1.5.1",
+      "tag": "v1.5.1",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Upload raw Harvest CSV exports directly in the account editor while retaining the paste workflow.\n- Store notes with their entry dates and generate a cached month-to-date summary when the report opens.\n- Import only new entry occurrences from overlapping exports and attach dated notes to matching legacy rows.\n\n",
-      "sha256": "57396412b25fc7edb16f8b65a27b50aad741987d6ab3ec303412a5dbc20d4a38"
+      "body": "\n- Show the previous month's summary when the current month has no dated notes.\n- Save the previous month's summary on the account and reuse it on later loads.\n- Show the report's 12 months in the account editor with legacy manual summary editing retained.\n\n",
+      "sha256": "64f84ff59aed21b900ca6ef96de63170b1f58b18b8ca3984948648024af1d3bb"
     },
     {
       "id": "as-qs-gf-relay",
