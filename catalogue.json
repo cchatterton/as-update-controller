@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:13:45.246532+00:00",
+  "published_at": "2026-12-14T04:17:48.261407+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.0",
-      "tag": "v1.9.0",
+      "version": "1.9.1",
+      "tag": "v1.9.1",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Split portfolio analytics into Portfolio and Pace panels with Week, Month and Year rate equivalents.\n- Derive revenue run rate from active agreements and usage run rate from the last completed calendar month.\n- Show 12 completed calendar months of usage and distinguish unrecorded months from recorded zeroes.\n\n",
-      "sha256": "eb75df35b0868dba57fd458e32896948464931fdca7e2cdcf427180edba31c7b"
+      "body": "\n- Align the three Portfolio and Pace measures row by row.\n- Add annual suggested delivery pace and remove the analytics captions.\n\n",
+      "sha256": "e06b35108fef405d97a9b1d46bda45ff84d925fa0ab7928fb02d18f24323d787"
     },
     {
       "id": "as-qs-gf-relay",
