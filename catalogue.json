@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:20:44.606209+00:00",
+  "published_at": "2026-12-14T04:23:34.769909+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.2",
-      "tag": "v1.9.2",
+      "version": "1.9.3",
+      "tag": "v1.9.3",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Allow account editors to override automatic agreement status and show the open-agreement count and TCV behind Revenue Run Rate.\n- Select a completed calendar month for Usage Run Rate when a later month's uploads are incomplete.\n\n",
-      "sha256": "39950a062ad7a43bf9cddda5691ec4007c868b26414cc667b1416ff2a307e3c9"
+      "body": "\n- Use the existing report card typography, shaded labels and alternating value cells in Portfolio and Pace, keeping paired rows aligned.\n\n",
+      "sha256": "77cf91ea7207351399bf1988b0610b736ea9bdacd361a986bda22970c28aad55"
     },
     {
       "id": "as-qs-gf-relay",
