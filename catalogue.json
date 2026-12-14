@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:32:53.889968+00:00",
+  "published_at": "2026-12-14T04:34:44.980895+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.7",
-      "tag": "v1.9.7",
+      "version": "1.9.8",
+      "tag": "v1.9.8",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Change Usage Run Rate by AJAX without clearing client search or the card filters.\n- Remove the open-agreement summary line from Pace.\n\n",
-      "sha256": "167b4390a6f27d71c183d930754dabd111e43aa17528a851b7003c50ccc47d4b"
+      "body": "\n- Restore closed agreement cards in their original report-month groups while keeping Portfolio totals and Revenue Run Rate open-only.\n\n",
+      "sha256": "4717adccfb9094ef377344c09914f4b2bf9e9557effcd895900dcbc373205f43"
     },
     {
       "id": "as-qs-gf-relay",
