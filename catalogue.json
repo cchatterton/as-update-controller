@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:34:44.980895+00:00",
+  "published_at": "2026-12-14T04:40:13.298513+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.8",
-      "tag": "v1.9.8",
+      "version": "1.9.9",
+      "tag": "v1.9.9",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Restore closed agreement cards in their original report-month groups while keeping Portfolio totals and Revenue Run Rate open-only.\n\n",
-      "sha256": "4717adccfb9094ef377344c09914f4b2bf9e9557effcd895900dcbc373205f43"
+      "body": "\n- Show portfolio reports above the client cards and restrict portfolio reports, search and card edit links to users with an AlphaSys email address.\n- Open the report directly when the viewer has exactly one report tile.\n\n",
+      "sha256": "b56c4ed96f22f22caf2e78ebe019baef8e5cc1f1d2ca0652b40dd43cf9434499"
     },
     {
       "id": "as-qs-gf-relay",
