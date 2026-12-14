@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:49:16.329396+00:00",
+  "published_at": "2026-12-14T04:51:37.063510+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.11",
-      "tag": "v1.9.11",
+      "version": "1.9.12",
+      "tag": "v1.9.12",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Base all portfolio analytics, including agreement age, usage and guidance, on all open published agreements regardless of who can see each tile.\n\n",
-      "sha256": "5693eed5fc93704ab1c032738cb3b83b95032be538672076c37816ae2ce27f95"
+      "body": "\n- Add 20vh of bottom padding to the client tile page.\n\n",
+      "sha256": "c9b233718a21903426445a82dc56eb588f25c924da33bd8a4d3f376f156fe94f"
     },
     {
       "id": "as-qs-gf-relay",
