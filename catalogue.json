@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T01:30:59.920535+00:00",
+  "published_at": "2026-12-14T01:39:25.861076+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.8.0",
-      "tag": "v1.8.0",
+      "version": "1.8.1",
+      "tag": "v1.8.1",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Add MS Terms with ordered role and classification lists, editable AI guidance, and retirement.\n- Use shared terms in account role choices, report breakdowns, and AI classification.\n- Import or export a client's People and Roles as JSON from the account editor.\n- Remove the legacy Access (User IDs CSV) field while retaining existing portal listings.\n\n",
-      "sha256": "c1c43d2799ae8c3a74c80ab3f1fd0413b8bc9a43aac628e40fdbbfb6d14bcc4b"
+      "body": "\n- Extend the MS Terms admin background through the save controls and footer.\n\n",
+      "sha256": "551cb41846b73ac4169a05b46768c3b9706fb00d87ced80abd0f53ec3336fb3f"
     },
     {
       "id": "as-qs-gf-relay",
