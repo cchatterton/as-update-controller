@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T01:39:25.861076+00:00",
+  "published_at": "2026-12-14T02:07:03.094488+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.8.1",
-      "tag": "v1.8.1",
+      "version": "1.8.2",
+      "tag": "v1.8.2",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Extend the MS Terms admin background through the save controls and footer.\n\n",
-      "sha256": "551cb41846b73ac4169a05b46768c3b9706fb00d87ced80abd0f53ec3336fb3f"
+      "body": "\n- Exclude closed agreements from Month 12 in the MS Agreement Age heatmap while preserving portfolio totals.\n\n",
+      "sha256": "382f229802f8d1b8923ee3213ce739838bbf986ecbaa5848dfbee71354d804c1"
     },
     {
       "id": "as-qs-gf-relay",
