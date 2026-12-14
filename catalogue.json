@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:43:25.738930+00:00",
+  "published_at": "2026-12-14T04:49:16.329396+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.10",
-      "tag": "v1.9.10",
+      "version": "1.9.11",
+      "tag": "v1.9.11",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Place the client search label above the input in the shared report heading style and add space below the field.\n\n",
-      "sha256": "f56cef093170d817d893a36b914f3b29b97dab777da3a4676297d7699fde0ff2"
+      "body": "\n- Base all portfolio analytics, including agreement age, usage and guidance, on all open published agreements regardless of who can see each tile.\n\n",
+      "sha256": "5693eed5fc93704ab1c032738cb3b83b95032be538672076c37816ae2ce27f95"
     },
     {
       "id": "as-qs-gf-relay",
