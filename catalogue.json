@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T02:07:03.094488+00:00",
+  "published_at": "2026-12-14T02:10:11.213358+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.8.2",
-      "tag": "v1.8.2",
+      "version": "1.8.3",
+      "tag": "v1.8.3",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Exclude closed agreements from Month 12 in the MS Agreement Age heatmap while preserving portfolio totals.\n\n",
-      "sha256": "382f229802f8d1b8923ee3213ce739838bbf986ecbaa5848dfbee71354d804c1"
+      "body": "\n- Click a month or count in MS Agreement Age to filter the account cards to that age.\n- Add a clear filter control and keep portfolio totals and heatmaps visible.\n\n",
+      "sha256": "08a9fa4de7a19911b5c16d4c5d6be0519186178dc9757bba6feb81c089560ad4"
     },
     {
       "id": "as-qs-gf-relay",
