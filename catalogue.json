@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:31:21.641245+00:00",
+  "published_at": "2026-12-14T04:32:53.889968+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.6",
-      "tag": "v1.9.6",
+      "version": "1.9.7",
+      "tag": "v1.9.7",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Add case-insensitive client-name search above the account cards, with a shared reset for search, month and pace filters.\n- Show Measure and Value column headings in Portfolio.\n\n",
-      "sha256": "8845d79c6f037a711fc14bbc9ac8bbe5f299b3183402d4d6ecf508944e2bfe92"
+      "body": "\n- Change Usage Run Rate by AJAX without clearing client search or the card filters.\n- Remove the open-agreement summary line from Pace.\n\n",
+      "sha256": "167b4390a6f27d71c183d930754dabd111e43aa17528a851b7003c50ccc47d4b"
     },
     {
       "id": "as-qs-gf-relay",
