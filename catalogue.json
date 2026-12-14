@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:59:01.981282+00:00",
+  "published_at": "2026-12-14T10:15:57.644475+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.14",
-      "tag": "v1.9.14",
+      "version": "1.9.15",
+      "tag": "v1.9.15",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Transfer the source agreement's saved outstanding balance through equal and opposite renewal variations.\n- Keep the carry-over in the renewal's opening month, and reopen an existing renewal on repeat clicks.\n\n",
-      "sha256": "d2dc7415b4c56ba071cbcbbf35924de2e57f22913301fba58ac4cf86d4b618cd"
+      "body": "\n- Include recorded delivery from closed agreements in Recent Monthly Usage and Usage Run Rate. Current Portfolio totals, Agreement Age and Pace Guidance still use open agreements.\n\n",
+      "sha256": "937e46ec2639fc062b04b1546c5070a3a9b8dd330264481ab8b569dccaac909e"
     },
     {
       "id": "as-qs-gf-relay",
