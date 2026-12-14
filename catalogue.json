@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T02:11:09.392310+00:00",
+  "published_at": "2026-12-14T04:13:45.246532+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.8.4",
-      "tag": "v1.8.4",
+      "version": "1.9.0",
+      "tag": "v1.9.0",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Click a Pace Guidance label or count to filter account cards to that guidance.\n- Use the same clear control for pace and agreement-age filters.\n\n",
-      "sha256": "a97481f326d8988835bb64d8eaf3f896a35fa366b5c4202193265cac834a5406"
+      "body": "\n- Split portfolio analytics into Portfolio and Pace panels with Week, Month and Year rate equivalents.\n- Derive revenue run rate from active agreements and usage run rate from the last completed calendar month.\n- Show 12 completed calendar months of usage and distinguish unrecorded months from recorded zeroes.\n\n",
+      "sha256": "eb75df35b0868dba57fd458e32896948464931fdca7e2cdcf427180edba31c7b"
     },
     {
       "id": "as-qs-gf-relay",
