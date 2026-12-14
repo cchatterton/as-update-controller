@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:24:14.723454+00:00",
+  "published_at": "2026-12-14T04:29:49.101180+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.4",
-      "tag": "v1.9.4",
+      "version": "1.9.5",
+      "tag": "v1.9.5",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Place the Portfolio and Pace headings above their cards to match the surrounding report sections.\n\n",
-      "sha256": "66a94a99ba3098f14c8b8cab325140365c1c6563305053711a818b929641a9a0"
+      "body": "\n- Use the same open agreements for the internal Portfolio cards, its contract totals and Revenue Run Rate.\n- Retain recorded historical usage and individual account reports for closed agreements.\n\n",
+      "sha256": "a8a78395f6f44d76f37d21c2d147c4fa5968a1a2ca4342eb39aced7936b34381"
     },
     {
       "id": "as-qs-gf-relay",
