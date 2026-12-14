@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T04:17:48.261407+00:00",
+  "published_at": "2026-12-14T04:20:44.606209+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -196,14 +196,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.1",
-      "tag": "v1.9.1",
+      "version": "1.9.2",
+      "tag": "v1.9.2",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Align the three Portfolio and Pace measures row by row.\n- Add annual suggested delivery pace and remove the analytics captions.\n\n",
-      "sha256": "e06b35108fef405d97a9b1d46bda45ff84d925fa0ab7928fb02d18f24323d787"
+      "body": "\n- Allow account editors to override automatic agreement status and show the open-agreement count and TCV behind Revenue Run Rate.\n- Select a completed calendar month for Usage Run Rate when a later month's uploads are incomplete.\n\n",
+      "sha256": "39950a062ad7a43bf9cddda5691ec4007c868b26414cc667b1416ff2a307e3c9"
     },
     {
       "id": "as-qs-gf-relay",
