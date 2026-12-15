@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T06:41:48.266657+00:00",
+  "published_at": "2026-12-15T21:52:58.827053+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.31",
-      "tag": "v1.9.31",
+      "version": "1.9.32",
+      "tag": "v1.9.32",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Rename the Month 13 variation row to Balanced Transfered and restore the original Guidance label.\n\n",
-      "sha256": "7bf9a0121a6908ce8ae88978d666f421c784062a11a60158eb42a58c98b4beb1"
+      "body": "\n- Show Balanced Transfered on home page agreement tiles when the Month 13 variation is nonzero.\n\n",
+      "sha256": "a3ccddffbebfcacd4b7fc4f1697a5046e3b0bca669dd0ef1ba4f3a611175f63d"
     },
     {
       "id": "as-qs-gf-relay",
