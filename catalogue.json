@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T03:23:11.092492+00:00",
+  "published_at": "2026-12-15T03:31:20.980355+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.8",
-      "tag": "v0.1.8",
+      "version": "0.1.9",
+      "tag": "v0.1.9",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Treat WordPress preset references such as var:preset|spacing|50 as equivalent to their saved CSS variables. This removes false Inline CSS findings for native Spacer heights.",
-      "sha256": "39af45b9ffa0d3d357bdaa0e9bd6f90130e45d051f373028ff9850636a19683e"
+      "body": "Exclude the native height:auto emitted for an Image block with Width set and Height unset. Preserve findings for separate inline CSS. Add regression coverage for native Group preset padding.",
+      "sha256": "66551f1f1956878da255d69457fb0289dd4faf6f299274c895e6ea6bc2d13b48"
     },
     {
       "id": "as-atomic-content",
