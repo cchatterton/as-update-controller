@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T03:50:00.607643+00:00",
+  "published_at": "2026-12-15T04:26:55.827311+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.17",
-      "tag": "v1.9.17",
+      "version": "1.9.18",
+      "tag": "v1.9.18",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Place the usage note on the left of the Usage month selector in the Pace card.\n\n",
-      "sha256": "60a659069612f452c34f77e628c5dfd348e66cc15872c738014e8c09c0e63107"
+      "body": "\n- Show net monthly variations across open and closed agreements beneath Recent Monthly Usage.\n\n",
+      "sha256": "ea9099c079c48371ddb468f13e7ce14cedb397fba9ae28fbeee7984f1a2e90b4"
     },
     {
       "id": "as-qs-gf-relay",
