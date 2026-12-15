@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T03:31:20.980355+00:00",
+  "published_at": "2026-12-15T03:39:06.040254+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.9",
-      "tag": "v0.1.9",
+      "version": "0.1.10",
+      "tag": "v0.1.10",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Exclude the native height:auto emitted for an Image block with Width set and Height unset. Preserve findings for separate inline CSS. Add regression coverage for native Group preset padding.",
-      "sha256": "66551f1f1956878da255d69457fb0289dd4faf6f299274c895e6ea6bc2d13b48"
+      "body": "Exclude the generated font-size:1em style on Font Awesome inline SVG icons from Inline CSS findings, while retaining other icon CSS and unrelated SVG styles.",
+      "sha256": "5e617e9048fec089cd112d2d8846f59ab735a33fa7a63cd168f0683a2e50d59d"
     },
     {
       "id": "as-atomic-content",
