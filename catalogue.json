@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T04:44:01.602596+00:00",
+  "published_at": "2026-12-15T04:48:42.191626+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.20",
-      "tag": "v1.9.20",
+      "version": "1.9.21",
+      "tag": "v1.9.21",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Make the full header and count cells in MS Agreement Age and Pace Guidance clickable.\n\n",
-      "sha256": "f374517fdf3d0e3a0ef087d0c87df6af4d5f60a03e33bc7daf31b5295f3271db"
+      "body": "\n- Click a Recent Monthly Variations total to show accounts with a variation in that month.\n\n",
+      "sha256": "b09698a344f349d04a5185adb25781041299505d8e4e51dc455fac675d64ac9d"
     },
     {
       "id": "as-qs-gf-relay",
