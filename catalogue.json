@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T05:20:13.984309+00:00",
+  "published_at": "2026-12-15T05:28:33.637483+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.27",
-      "tag": "v1.9.27",
+      "version": "1.9.28",
+      "tag": "v1.9.28",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Start the 12-month agreement report in the earlier of the publication month and the first imported entry month.\n\n",
-      "sha256": "54e4005f70a66575a064e1ad14501a65b635408b9569fbb6ad4bbc90aef19759"
+      "body": "\n- Add a Month 13 closing variation to the editor and Pace Guidance while keeping 12 delivery months.\n- Book new renewal closing transfers in Month 13 and show a settled automatic-status agreement as Closed.\n\n",
+      "sha256": "45642d6b26c09102147d68496763149ce66c35e9a13519df1eb659a4d3412b5e"
     },
     {
       "id": "as-qs-gf-relay",
