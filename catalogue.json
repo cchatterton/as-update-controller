@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T05:47:42.005475+00:00",
+  "published_at": "2026-12-15T05:48:30.650120+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.29",
-      "tag": "v1.9.29",
+      "version": "1.9.30",
+      "tag": "v1.9.30",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Use the same 12 months in the same order for Monthly AI Summaries and Report Entries, and remove All dates.\n\n",
-      "sha256": "4e2c020143fcb3e0cb8ace1718990dff66d161b4577301cd708f461dc7c2b247"
+      "body": "\n- Show Balanced Transfered in Guidance when a Month 13 transfer clears a closed agreement\u2019s balance.\n\n",
+      "sha256": "a81da8055552d08ffde70e2e731f4452928a5a6b324109de76c493c1ebcd0210"
     },
     {
       "id": "as-qs-gf-relay",
