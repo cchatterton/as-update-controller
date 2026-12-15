@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T04:57:57.765810+00:00",
+  "published_at": "2026-12-15T05:03:20.734111+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.23",
-      "tag": "v1.9.23",
+      "version": "1.9.24",
+      "tag": "v1.9.24",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Edit variations with a month dropdown and an optional comment.\n\n",
-      "sha256": "5aeb11be26a5fda7bd5b2e80b744acd249fd1c42db03ea352066bb3e352e3ca8"
+      "body": "\n- Default new variation rows to the current month.\n\n",
+      "sha256": "cfca11abcb1963b57ea55f8e6acd38cd81c2f2a6d396daea537d137fe3215ab7"
     },
     {
       "id": "as-qs-gf-relay",
