@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T04:26:55.827311+00:00",
+  "published_at": "2026-12-15T04:37:47.771312+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.18",
-      "tag": "v1.9.18",
+      "version": "1.9.19",
+      "tag": "v1.9.19",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Show net monthly variations across open and closed agreements beneath Recent Monthly Usage.\n\n",
-      "sha256": "ea9099c079c48371ddb468f13e7ce14cedb397fba9ae28fbeee7984f1a2e90b4"
+      "body": "\n- Add Delete month to Monthly AI Summaries so editors can clear that month\u2019s timelogs, dated notes and saved AI summary, then upload the corrected data.\n\n",
+      "sha256": "23544dcc57fa055aa3822e357c38688caee58ede7e6329bd72edfaa9f3ab1a19"
     },
     {
       "id": "as-qs-gf-relay",
