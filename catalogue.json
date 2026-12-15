@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T04:51:03.508865+00:00",
+  "published_at": "2026-12-15T04:57:57.765810+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.22",
-      "tag": "v1.9.22",
+      "version": "1.9.23",
+      "tag": "v1.9.23",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Make the entire portfolio filter cell clickable, including the space around the text.\n\n",
-      "sha256": "10ccd2f1efe884f288230968b99847758dbf1ee08bb2361af6e1c0ecd7da7eaf"
+      "body": "\n- Edit variations with a month dropdown and an optional comment.\n\n",
+      "sha256": "5aeb11be26a5fda7bd5b2e80b744acd249fd1c42db03ea352066bb3e352e3ca8"
     },
     {
       "id": "as-qs-gf-relay",
