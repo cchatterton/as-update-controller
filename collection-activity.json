@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T04:37:47.839555Z",
+  "published_at": "2026-12-15T04:44:01.719839Z",
   "window_days": 365,
   "repositories": {
     "cchatterton/AS-Relevansi": [
@@ -1060,6 +1060,10 @@
       }
     ],
     "cchatterton/as-ms-reporting": [
+      {
+        "tag": "v1.9.20",
+        "published_at": "2026-12-15T04:43:51Z"
+      },
       {
         "tag": "v1.9.19",
         "published_at": "2026-12-15T04:37:39Z"
