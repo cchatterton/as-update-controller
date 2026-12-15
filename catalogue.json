@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T03:17:35.710148+00:00",
+  "published_at": "2026-12-15T03:23:11.092492+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.7",
-      "tag": "v0.1.7",
+      "version": "0.1.8",
+      "tag": "v0.1.8",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Align audit paths with blocks visible in the WordPress editor. Old report paths require a fresh scan; changed or missing blocks no longer open the wrong target.",
-      "sha256": "e342eccdcc1f09440e683209ad1231952bc3c5cc72b97962dd05f5851f671533"
+      "body": "Treat WordPress preset references such as var:preset|spacing|50 as equivalent to their saved CSS variables. This removes false Inline CSS findings for native Spacer heights.",
+      "sha256": "39af45b9ffa0d3d357bdaa0e9bd6f90130e45d051f373028ff9850636a19683e"
     },
     {
       "id": "as-atomic-content",
