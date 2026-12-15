@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T01:51:36.267710+00:00",
+  "published_at": "2026-12-15T03:17:35.710148+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.6",
-      "tag": "v0.1.6",
+      "version": "0.1.7",
+      "tag": "v0.1.7",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Copy now adds declarations to Additional CSS in the editor while preserving the HTML inline style. Delete previews and validates a candidate block before changing editor state. Neither action writes post content directly.",
-      "sha256": "4ffad63388298426c2eb4caf570c1c59a80a495ba40df4a5f4c15258f320ce24"
+      "body": "Align audit paths with blocks visible in the WordPress editor. Old report paths require a fresh scan; changed or missing blocks no longer open the wrong target.",
+      "sha256": "e342eccdcc1f09440e683209ad1231952bc3c5cc72b97962dd05f5851f671533"
     },
     {
       "id": "as-atomic-content",
