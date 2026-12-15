@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T00:03:01.983201+00:00",
+  "published_at": "2026-12-15T00:08:13.235534+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.15",
-      "tag": "v1.9.15",
+      "version": "1.9.16",
+      "tag": "v1.9.16",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Include recorded delivery from closed agreements in Recent Monthly Usage and Usage Run Rate. Current Portfolio totals, Agreement Age and Pace Guidance still use open agreements.\n\n",
-      "sha256": "937e46ec2639fc062b04b1546c5070a3a9b8dd330264481ab8b569dccaac909e"
+      "body": "\n- Mark Usage Run Rate with an asterisk and explain the selected usage month below the selector.\n\n",
+      "sha256": "186acc0dfcea0a22a5446630cc770d1a2dbda3f4e2f21ac75f8f9add5224a489"
     },
     {
       "id": "as-qs-gf-relay",
