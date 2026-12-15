@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T05:28:33.637483+00:00",
+  "published_at": "2026-12-15T05:47:42.005475+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.28",
-      "tag": "v1.9.28",
+      "version": "1.9.29",
+      "tag": "v1.9.29",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Add a Month 13 closing variation to the editor and Pace Guidance while keeping 12 delivery months.\n- Book new renewal closing transfers in Month 13 and show a settled automatic-status agreement as Closed.\n\n",
-      "sha256": "45642d6b26c09102147d68496763149ce66c35e9a13519df1eb659a4d3412b5e"
+      "body": "\n- Use the same 12 months in the same order for Monthly AI Summaries and Report Entries, and remove All dates.\n\n",
+      "sha256": "4e2c020143fcb3e0cb8ace1718990dff66d161b4577301cd708f461dc7c2b247"
     },
     {
       "id": "as-qs-gf-relay",
