@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T01:05:14.860187+00:00",
+  "published_at": "2026-12-15T01:37:48.964384+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.4",
-      "tag": "v0.1.4",
+      "version": "0.1.5",
+      "tag": "v0.1.5",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Show block paths starting at one. Compare inline HTML style declarations to saved block attribute values and report only unmatched declarations. Protect mixed native and authored styles from one-click removal.",
-      "sha256": "7aaeb08f3c9e3313bf256cb7266be4f22bc8fb8080789ede27a7f93e85c810ce"
+      "body": "Use registered block defaults when matching inline CSS, including Spacer height. Match CSS url() values to block URLs and exclude the default centered Cover background position when its image matches.",
+      "sha256": "b083e3131c11991b3ae2bfb8b5f98bf69ac38093e1ce0c2f7884bcf97e81b6d3"
     },
     {
       "id": "as-atomic-content",
