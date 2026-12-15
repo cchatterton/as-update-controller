@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T21:52:58.827053+00:00",
+  "published_at": "2026-12-15T22:00:11.334022+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.32",
-      "tag": "v1.9.32",
+      "version": "1.9.33",
+      "tag": "v1.9.33",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Show Balanced Transfered on home page agreement tiles when the Month 13 variation is nonzero.\n\n",
-      "sha256": "a3ccddffbebfcacd4b7fc4f1697a5046e3b0bca669dd0ef1ba4f3a611175f63d"
+      "body": "\n- Set an agreement duration from 1 to 12 months in Finance. Existing agreements default to 12 months.\n- Use the selected term for TCV, pace, delivery reporting and closing transfers, and calculate the portfolio run rate across mixed durations.\n\n",
+      "sha256": "4c96eb2d3a24969808e0227f471abf738e6516ccb9ea2ea6b5019e047a6e9988"
     },
     {
       "id": "as-qs-gf-relay",
