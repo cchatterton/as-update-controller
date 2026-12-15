@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T00:26:28.377543+00:00",
+  "published_at": "2026-12-15T00:35:19.006314+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.1",
-      "tag": "v0.1.1",
+      "version": "0.1.2",
+      "tag": "v0.1.2",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Detect child inline styles inside blocks with native style settings, and smooth the scan progress bar while respecting reduced motion.",
-      "sha256": "ba428c284d4a92958d5cd3734621114d07cd046484e274a63956333cf190a63c"
+      "body": "Exclude native block dimensions such as Cover Minimum Height from Inline CSS findings and editor actions. Existing reports show a rescan notice.",
+      "sha256": "bc1ecf72224999dd840b259635b5badfad9a3e7b0706f7f774e96b52d9cd5c93"
     },
     {
       "id": "as-atomic-content",
