@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T05:11:46.325935+00:00",
+  "published_at": "2026-12-15T05:12:55.987309+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.25",
-      "tag": "v1.9.25",
+      "version": "1.9.26",
+      "tag": "v1.9.26",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Use the WordPress publication month as Month 1 of the agreement report and editor, including renewed agreements.\n\n",
-      "sha256": "8d1ae7cad1558fbe8f1c93977d7fc567ed3ee2aa8cdf59e4849399c4a8e6b0b2"
+      "body": "\n- Use matching boxed controls and abbreviated month-and-year labels in Monthly AI Summaries and Report Entries.\n\n",
+      "sha256": "81edfc6be71ac15d687fedb4dc00bcac373d262956590dea8810565e9e5552dd"
     },
     {
       "id": "as-qs-gf-relay",
