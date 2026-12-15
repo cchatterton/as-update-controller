@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T00:08:13.235534+00:00",
+  "published_at": "2026-12-15T00:26:28.377543+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.16",
-      "tag": "v1.9.16",
+      "version": "1.9.17",
+      "tag": "v1.9.17",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Mark Usage Run Rate with an asterisk and explain the selected usage month below the selector.\n\n",
-      "sha256": "186acc0dfcea0a22a5446630cc770d1a2dbda3f4e2f21ac75f8f9add5224a489"
+      "body": "\n- Place the usage note on the left of the Usage month selector in the Pace card.\n\n",
+      "sha256": "60a659069612f452c34f77e628c5dfd348e66cc15872c738014e8c09c0e63107"
     },
     {
       "id": "as-qs-gf-relay",
