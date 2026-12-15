@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T05:12:55.987309+00:00",
+  "published_at": "2026-12-15T05:20:13.984309+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.26",
-      "tag": "v1.9.26",
+      "version": "1.9.27",
+      "tag": "v1.9.27",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Use matching boxed controls and abbreviated month-and-year labels in Monthly AI Summaries and Report Entries.\n\n",
-      "sha256": "81edfc6be71ac15d687fedb4dc00bcac373d262956590dea8810565e9e5552dd"
+      "body": "\n- Start the 12-month agreement report in the earlier of the publication month and the first imported entry month.\n\n",
+      "sha256": "54e4005f70a66575a064e1ad14501a65b635408b9569fbb6ad4bbc90aef19759"
     },
     {
       "id": "as-qs-gf-relay",
