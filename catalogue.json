@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T22:00:11.334022+00:00",
+  "published_at": "2026-12-15T23:11:18.884105+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.33",
-      "tag": "v1.9.33",
+      "version": "1.9.34",
+      "tag": "v1.9.34",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Set an agreement duration from 1 to 12 months in Finance. Existing agreements default to 12 months.\n- Use the selected term for TCV, pace, delivery reporting and closing transfers, and calculate the portfolio run rate across mixed durations.\n\n",
-      "sha256": "4c96eb2d3a24969808e0227f471abf738e6516ccb9ea2ea6b5019e047a6e9988"
+      "body": "\n- Search for related users by name or email domain and add multiple selections at once.\n\n",
+      "sha256": "4f0826fc598fed6f3d67b60682722a65d767d110644774b6cf3456dc945617f8"
     },
     {
       "id": "as-qs-gf-relay",
