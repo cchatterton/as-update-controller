@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-15T03:39:06.040254+00:00",
+  "published_at": "2026-12-15T03:42:17.674018+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -84,14 +84,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.10",
-      "tag": "v0.1.10",
+      "version": "0.1.11",
+      "tag": "v0.1.11",
       "requires": "6.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Exclude the generated font-size:1em style on Font Awesome inline SVG icons from Inline CSS findings, while retaining other icon CSS and unrelated SVG styles.",
-      "sha256": "5e617e9048fec089cd112d2d8846f59ab735a33fa7a63cd168f0683a2e50d59d"
+      "body": "Compare Cover object-position and background-position with the saved Focal Point. Exclude matching native CSS while retaining differing positions and other inline declarations.",
+      "sha256": "7d10b86d903aaf180b3ecfb14cfc5b54f978439df1e764df6af771a22056c12c"
     },
     {
       "id": "as-atomic-content",
