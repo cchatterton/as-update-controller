@@ -2,12 +2,13 @@
 
 **Type:** Hosted
 **Status:** Current
-**Last updated:** 2026-12-05
-**Plugins:** 20
+**Last updated:** 2026-12-15
+**Plugins:** 21
 
 - **Admin Notices** (Beta) — Create simple admin notices using a post type and classic editor. Target all users, roles, or specific users.
 - **AlphaSys Gravity Forms JSON Field** (Beta) — Dynamically adds and populates a Gravity Forms JSON hidden field before submission feeds run.
 - **AS Atomic Content** (Beta) — ACF cards and rows with WordPress-native patterns under one Atoms menu.
+- **AS AI Block Audit** (Beta) — Find inline styles, hard-coded colours and pixel values in page blocks.
 - **Content Stream** — Network content stream queue and WPML capability discovery for AlphaSys multisite networks.
 - **AS Gated Content** (Beta) — Reusable gated content overlays powered by ACF Pro and Gravity Forms.
 - **Image Governance** (Beta) — Records image source, authority, usage, attribution, and lightweight collections.

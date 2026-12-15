@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 7,
+  "revision": 8,
   "catalogs": [
     {
       "id": "techn-27",
@@ -754,6 +754,19 @@
           "source": "github"
         },
         {
+          "id": "as-ai-block-audit",
+          "name": "AS AI Block Audit",
+          "description": "Find inline styles, hard-coded colours and pixel values in page blocks.",
+          "owner": "cchatterton",
+          "repo": "as-ai-block-audit",
+          "file": "as-ai-block-audit/as-ai-block-audit.php",
+          "slug": "as-ai-block-audit",
+          "asset": "as-ai-block-audit.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
           "id": "as-content-stream",
           "name": "Content Stream",
           "description": "Network content stream queue and WPML capability discovery for AlphaSys multisite networks.",
@@ -975,7 +988,7 @@
           "source": "github"
         }
       ],
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-15"
     },
     {
       "id": "alphasys-26",

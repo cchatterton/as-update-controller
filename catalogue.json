@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-14T10:15:57.644475+00:00",
+  "published_at": "2026-12-15T00:00:50.120483+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -69,6 +69,29 @@
       "controller_api": 0,
       "body": "- Initial GitHub release of the existing installed plugin.\n- Preserve the installed Gravity Forms JSON field and pre-submission population logic.\n- Set AlphaSys author metadata and prepare the package for the AlphaSys controller catalogue.\n\nReadiness: Beta. Feature code has not yet been migrated to the current plugin standards.\n",
       "sha256": "6c9934d5d3fe3e41986b8117bf2a417e20c7b3e82a3ecafba7c239e4a2bfa35b"
+    },
+    {
+      "id": "as-ai-block-audit",
+      "owner": "cchatterton",
+      "repo": "as-ai-block-audit",
+      "file": "as-ai-block-audit/as-ai-block-audit.php",
+      "slug": "as-ai-block-audit",
+      "asset": "as-ai-block-audit.zip",
+      "author": "AlphaSys",
+      "name": "AS AI Block Audit",
+      "description": "Find inline styles, hard-coded colours and pixel values in page blocks.",
+      "beta": true,
+      "exclusive": false,
+      "allowed_domains": [],
+      "include_subdomains": false,
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "requires": "6.0",
+      "requires_php": "7.4",
+      "dependencies": [],
+      "controller_api": 1,
+      "body": "Initial release: Inline CSS, Colours and Pixels reports; persistent background scans with progress; nested block links; and Inline Style copy/delete actions in the editor.",
+      "sha256": "c35c253be1446f2dbff21a93295c3f4b4c95bd718cdca78c6f9de0c795f1b3fb"
     },
     {
       "id": "as-atomic-content",
