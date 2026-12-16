@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-16T00:42:00.635117+00:00",
+  "published_at": "2026-12-16T00:43:44.226420+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.35",
-      "tag": "v1.9.35",
+      "version": "1.9.36",
+      "tag": "v1.9.36",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Keep Plan vs Actual month columns at the 12-month report width and align the chart beneath them for shorter agreements.\n\n",
-      "sha256": "38af1d8bb57370eba973f882fc9d471cab732fa203b6e78744724caa040bc14e"
+      "body": "\n- Update revenue pace with Usage Month. Use contracted revenue from open agreements in the selected month for Month and across the 12 months beginning with that month for Year.\n\n",
+      "sha256": "d85cf90fa29dc597cf3a76ce6124c6ead202a8c61225dd30869c771d408567a4"
     },
     {
       "id": "as-qs-gf-relay",
