@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-16T00:43:44.226420+00:00",
+  "published_at": "2026-12-16T00:46:12.612275+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.36",
-      "tag": "v1.9.36",
+      "version": "1.9.37",
+      "tag": "v1.9.37",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Update revenue pace with Usage Month. Use contracted revenue from open agreements in the selected month for Month and across the 12 months beginning with that month for Year.\n\n",
-      "sha256": "d85cf90fa29dc597cf3a76ce6124c6ead202a8c61225dd30869c771d408567a4"
+      "body": "\n- Align the Role and Category breakdown tables with Plan vs Actual for shorter agreements.\n\n",
+      "sha256": "a68a7f99da87782f594a771069c6d84ee7ad6ba1c37900be69bbb146594812f6"
     },
     {
       "id": "as-qs-gf-relay",
