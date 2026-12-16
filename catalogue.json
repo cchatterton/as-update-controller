@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-16T00:48:50.458874+00:00",
+  "published_at": "2026-12-16T00:49:53.453576+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.38",
-      "tag": "v1.9.38",
+      "version": "1.9.39",
+      "tag": "v1.9.39",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Add an unchecked-by-default Committed only option to Pace and shorten the Usage Month note.\n\n",
-      "sha256": "dfa6d746707daf4a78c077351648ccf4aab4d7fc92b0ec0694443bde8b94a9cc"
+      "body": "\n- Show the count of open agreements in the Portfolio table under MS Accounts.\n\n",
+      "sha256": "ecb0208fcabc7575c9470aba8d41593610c34621aa4b18f64a8b2d21f542d999"
     },
     {
       "id": "as-qs-gf-relay",
