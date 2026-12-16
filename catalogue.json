@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-16T00:49:53.453576+00:00",
+  "published_at": "2026-12-16T00:51:53.780451+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -219,14 +219,14 @@
       "exclusive": true,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "1.9.39",
-      "tag": "v1.9.39",
+      "version": "1.9.40",
+      "tag": "v1.9.40",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "\n- Show the count of open agreements in the Portfolio table under MS Accounts.\n\n",
-      "sha256": "ecb0208fcabc7575c9470aba8d41593610c34621aa4b18f64a8b2d21f542d999"
+      "body": "\n- Show a spinner beside Committed only while Pace updates.\n\n",
+      "sha256": "fe9f92d575ff9a1cfa38199f2e3941694f674212096a78befc0093960384760b"
     },
     {
       "id": "as-qs-gf-relay",
