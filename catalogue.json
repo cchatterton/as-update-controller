@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-30T09:35:21.701416+00:00",
+  "published_at": "2026-12-30T09:43:38.816923+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -467,14 +467,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.3.5",
-      "tag": "v0.3.5",
+      "version": "0.3.6",
+      "tag": "v0.3.6",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Display newly created relay tokens as selectable text so browser autofill cannot replace the one-time value.",
-      "sha256": "18dae01f18fd220a89ff9de8d0a2a823073a57a84ac2d69fc72209b542c462da"
+      "body": "Log incoming relay API requests, including rejected calls and missing upstream configuration, alongside outgoing rAIven exchanges. Unauthorized request bodies and credentials are not stored.",
+      "sha256": "182a4d562679e5789a4dc79a34400e5ecfa53ab2cc029e801ce62ed67c96dbd5"
     },
     {
       "id": "web-force-connect-27",
