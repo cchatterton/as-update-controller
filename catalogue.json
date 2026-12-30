@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-30T07:45:52.024126+00:00",
+  "published_at": "2026-12-30T09:35:21.701416+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -467,14 +467,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.3.4",
-      "tag": "v0.3.4",
+      "version": "0.3.5",
+      "tag": "v0.3.5",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Adds a client-neutral, token-authenticated REST chat relay. Administrators can create and revoke named relay tokens under rAIven \u2192 Relay access. Active token holders can use the chat endpoint without a WordPress login; the configured rAIven key stays on the server.\n",
-      "sha256": "0f2318f1b5cf3ff86d9108bc5bfe6fd237e1a0faa0fa485e158d10996a6efbb2"
+      "body": "Display newly created relay tokens as selectable text so browser autofill cannot replace the one-time value.",
+      "sha256": "18dae01f18fd220a89ff9de8d0a2a823073a57a84ac2d69fc72209b542c462da"
     },
     {
       "id": "web-force-connect-27",
