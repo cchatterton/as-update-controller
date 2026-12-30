@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-16T00:51:53.780451+00:00",
+  "published_at": "2026-12-30T07:45:52.024126+00:00",
   "plugins": [
     {
       "id": "AS-Relevansi",
@@ -467,14 +467,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.3.2",
-      "tag": "v0.3.2",
+      "version": "0.3.4",
+      "tag": "v0.3.4",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "Doubles the generation timeout from 60 seconds to 120 seconds for both native WordPress AI Client requests and direct connector generation. Model discovery remains at 15 seconds. Preserves the AlphaSys Update Controller integration introduced in v0.3.1.",
-      "sha256": "4f4ab4b871b583c3bbf9e2f6ae52b8f60c6d60c98a5b19a655f58363e64d6882"
+      "body": "Adds a client-neutral, token-authenticated REST chat relay. Administrators can create and revoke named relay tokens under rAIven \u2192 Relay access. Active token holders can use the chat endpoint without a WordPress login; the configured rAIven key stays on the server.\n",
+      "sha256": "0f2318f1b5cf3ff86d9108bc5bfe6fd237e1a0faa0fa485e158d10996a6efbb2"
     },
     {
       "id": "web-force-connect-27",
